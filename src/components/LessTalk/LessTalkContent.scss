@@ -22,13 +22,15 @@
     align-items: center;
     text-align: center;
     margin-bottom: 48px;
+  }
 
-    &__decor {
-      position: relative;
-      width: 200px;
-      height: 200px;
-      margin-top: 24px;
-    }
+  /* box for the decorative dog and paws; children are positioned inside it */
+  &__decor {
+    position: relative;
+    flex-shrink: 0;
+    width: 200px;
+    height: 200px;
+    margin-top: 24px;
 
     .decor-circle1,
     .decor-circle2,

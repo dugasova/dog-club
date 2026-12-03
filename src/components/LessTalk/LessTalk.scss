@@ -176,10 +176,14 @@
 
   &__content {
     position: relative;
-    width: min(560px, 95vw);
+    /* fit the 9:16 video into both the width and the height of the screen,
+       leaving room above it for the close button */
+    width: min(560px, 95vw, calc((100vh - 112px) * 9 / 16));
+    width: min(560px, 95vw, calc((100dvh - 112px) * 9 / 16));
     aspect-ratio: 9 / 16;
 
     iframe {
+      position: relative;
       width: 100%;
       height: 100%;
       border: none;
@@ -187,15 +191,64 @@
     }
   }
 
-  &__close {
+  &__loading {
     position: absolute;
-    top: -40px;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    border-radius: 12px;
+    background: var(--primary-dark);
+    color: var(--primary-color);
+  }
+
+  /* sits in the space below the video that the width formula leaves free */
+  &__fallback {
+    position: absolute;
+    top: 100%;
+    left: 0;
     right: 0;
-    background: none;
+    margin-top: 12px;
+    text-align: center;
+    color: var(--primary-color);
+    text-decoration: underline;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--primary-color-yellow);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-color-yellow);
+      outline-offset: 2px;
+    }
+  }
+
+  /* pinned to the screen corner so it is always reachable on phones */
+  &__close {
+    position: fixed;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.6);
     border: none;
+    border-radius: 50%;
     color: var(--primary-color);
     font-size: 32px;
-    cursor: pointer;
     line-height: 1;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-color-yellow);
+      outline-offset: 2px;
+    }
   }
 }
