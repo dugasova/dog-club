@@ -33,6 +33,15 @@
     text-decoration: none;
     color: var(--primary-dark);
   }
+
+  /* login / account buttons and language switch moved here from the header */
+  &-menu-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
 }
 
 .mobile-menu-close {

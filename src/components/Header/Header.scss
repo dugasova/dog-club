@@ -75,17 +75,20 @@
       transform 0.2s ease;
   }
 
-  &-auth-button:hover {
-    /* yellow gradient on hover */
-    background-image: linear-gradient(
-      90deg,
-      var(--primary-color-yellow),
-      var(--secondary-yellow-light)
-    );
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-    transform: translateY(-2px) scale(1.02);
-    color: var(--primary-color);
-    /* transform: translateY(-1px); */
+  /* touch screens keep :hover after a tap, so the lift effect is mouse-only */
+  @media (hover: hover) {
+    &-auth-button:hover {
+      /* yellow gradient on hover */
+      background-image: linear-gradient(
+        90deg,
+        var(--primary-color-yellow),
+        var(--secondary-yellow-light)
+      );
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      transform: translateY(-2px) scale(1.02);
+      color: var(--primary-color);
+      /* transform: translateY(-1px); */
+    }
   }
 
   &-auth-button:focus {
@@ -126,6 +129,14 @@
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+}
+
+/* Small screens: auth buttons and language switch are shown in the mobile menu */
+@media (max-width: 767px) {
+  .header > .header-auth,
+  .header > .language-button {
+    display: none;
   }
 }
 

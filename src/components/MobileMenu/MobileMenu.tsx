@@ -1,5 +1,6 @@
 import './MobileMenu.scss';
 
+import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 const Logo = '/icons/logo.svg';
 const CloseMobile = '/icons/closemobile.svg';
@@ -7,7 +8,12 @@ const Instagram = '/icons/instagram.svg';
 const Facebook = '/icons/facebook.svg';
 import { useTranslation } from 'react-i18next';
 
-export default function MobileMenu({ onClose }: { onClose?: () => void }) {
+interface MobileMenuProps {
+  onClose?: () => void;
+  children?: ReactNode;
+}
+
+export default function MobileMenu({ onClose, children }: MobileMenuProps) {
   const { t } = useTranslation();
   const menuItems = [
     { name: t('menu.lessTalk'), link: '/' },
@@ -35,6 +41,7 @@ export default function MobileMenu({ onClose }: { onClose?: () => void }) {
           ))}
         </ul>
       </nav>
+      {children && <div className="mobile-menu-actions">{children}</div>}
       <div className="social">
         <a href="https://www.instagram.com" className="social-link" onClick={() => onClose?.()}>
           <img src={Instagram} alt="Instagram" className="social-icon" />

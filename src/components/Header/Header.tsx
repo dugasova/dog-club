@@ -46,6 +46,47 @@ export default function Header({ onContactUsClick }: HeaderProps) {
 
   const totalItems = selectTotalItems(state);
 
+  const closeMobileMenu = () => setMobileOpen(false);
+
+  const renderAuth = (onAction?: () => void) =>
+    user?.email ? (
+      <div className="header-auth">
+        <Link to="/account" className="header-auth-button" onClick={onAction}>
+          {t('header.account')}
+        </Link>
+        <button
+          className="header-auth-button"
+          onClick={() => {
+            onAction?.();
+            void handleLogout();
+          }}
+        >
+          {t('header.logout')}
+        </button>
+      </div>
+    ) : (
+      <div className="header-auth">
+        <button
+          onClick={() => {
+            onAction?.();
+            goToLogin();
+          }}
+          className="header-auth-button"
+        >
+          {t('header.login')}
+        </button>
+        <button
+          onClick={() => {
+            onAction?.();
+            goToSignup();
+          }}
+          className="header-auth-button"
+        >
+          {t('header.signup')}
+        </button>
+      </div>
+    );
+
   return (
     <div className="header-wrapper">
       <div className="container">
@@ -55,25 +96,7 @@ export default function Header({ onContactUsClick }: HeaderProps) {
           </Link>
 
           <Menu />
-          {user?.email ? (
-            <div className="header-auth">
-              <Link to="/account" className="header-auth-button">
-                {t('header.account')}
-              </Link>
-              <button className="header-auth-button" onClick={handleLogout}>
-                {t('header.logout')}
-              </button>
-            </div>
-          ) : (
-            <div className="header-auth">
-              <button onClick={goToLogin} className="header-auth-button">
-                {t('header.login')}
-              </button>
-              <button onClick={goToSignup} className="header-auth-button">
-                {t('header.signup')}
-              </button>
-            </div>
-          )}
+          {renderAuth()}
           <LanguageButton />
           <div className="header-controls">
             <div className="header-basket">
@@ -98,7 +121,12 @@ export default function Header({ onContactUsClick }: HeaderProps) {
             </button>
           </div>
         </header>
-        {mobileOpen && <MobileMenu onClose={() => setMobileOpen(false)} />}
+        {mobileOpen && (
+          <MobileMenu onClose={closeMobileMenu}>
+            {renderAuth(closeMobileMenu)}
+            <LanguageButton />
+          </MobileMenu>
+        )}
       </div>
     </div>
   );

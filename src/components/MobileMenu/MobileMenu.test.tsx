@@ -17,6 +17,12 @@ const renderMenu = (props = {}) =>
   );
 
 describe('MobileMenu', () => {
+  it('renders the actions passed as children', () => {
+    renderMenu({ children: <button>extra-action</button> });
+
+    expect(screen.getByRole('button', { name: 'extra-action' })).toBeInTheDocument();
+  });
+
   it('renders all four navigation links', () => {
     renderMenu();
 

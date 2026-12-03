@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -45,9 +45,10 @@ vi.mock('../LanguageButton/LanguageButton', () => ({
   default: () => <button data-testid="lang-btn" />,
 }));
 vi.mock('../MobileMenu/MobileMenu', () => ({
-  default: ({ onClose }: { onClose?: () => void }) => (
+  default: ({ onClose, children }: { onClose?: () => void; children?: React.ReactNode }) => (
     <div data-testid="mobile-menu">
       <button onClick={onClose}>close-mobile</button>
+      {children}
     </div>
   ),
 }));
@@ -182,6 +183,31 @@ describe('Header', () => {
 
     await user.click(screen.getByRole('button', { name: 'close-mobile' }));
 
+    expect(screen.queryByTestId('mobile-menu')).not.toBeInTheDocument();
+  });
+
+  it('shows auth and language controls in the mobile menu', async () => {
+    const user = userEvent.setup();
+    renderHeader();
+
+    await user.click(screen.getByRole('button', { name: 'header.openMenu' }));
+    const menu = within(screen.getByTestId('mobile-menu'));
+
+    expect(menu.getByRole('button', { name: 'header.login' })).toBeInTheDocument();
+    expect(menu.getByRole('button', { name: 'header.signup' })).toBeInTheDocument();
+    expect(menu.getByTestId('lang-btn')).toBeInTheDocument();
+  });
+
+  it('closes the mobile menu and navigates when login is chosen in it', async () => {
+    const user = userEvent.setup();
+    renderHeader();
+
+    await user.click(screen.getByRole('button', { name: 'header.openMenu' }));
+    await user.click(
+      within(screen.getByTestId('mobile-menu')).getByRole('button', { name: 'header.login' }),
+    );
+
+    expect(navigate).toHaveBeenCalledWith('/login');
     expect(screen.queryByTestId('mobile-menu')).not.toBeInTheDocument();
   });
 });
