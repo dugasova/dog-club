@@ -1,5 +1,10 @@
+/* how far the dog sticks out above the footer on small screens */
+$pet-overlap: 110px;
+
 .footer {
   position: relative;
+  /* keep page content clear of the dog that peeks over the footer */
+  margin-top: $pet-overlap;
   padding: 30px;
   background-color: var(--secondary-light);
   display: flex;
@@ -9,7 +14,7 @@
 
   &-pet {
     position: absolute;
-    top: -17%;
+    top: -$pet-overlap;
     width: 128px;
     height: 145px;
   }
@@ -31,6 +36,8 @@
   }
 
   @media screen and (min-width: 900px) {
+    /* the dog sits inside the footer here, so no space is needed above it */
+    margin-top: 0;
     padding: 50px;
     display: flex;
     flex-direction: row;
