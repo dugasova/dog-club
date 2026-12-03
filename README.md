@@ -29,7 +29,7 @@ A pet food e-commerce SPA built with React, TypeScript and Vite. Users can brows
 
 ## Getting Started
 
-Requires Node.js 22 (see `.nvmrc`) and a Firebase project with Authentication and Firestore enabled.
+Requires Node.js 22 or newer (see `.nvmrc`; wrangler needs at least 22) and a Firebase project with Authentication and Firestore enabled.
 
 ```bash
 npm install
