@@ -176,7 +176,10 @@
 
   &__content {
     position: relative;
-    width: min(560px, 95vw);
+    /* fit the 9:16 video into both the width and the height of the screen,
+       leaving room above it for the close button */
+    width: min(560px, 95vw, calc((100vh - 112px) * 9 / 16));
+    width: min(560px, 95vw, calc((100dvh - 112px) * 9 / 16));
     aspect-ratio: 9 / 16;
 
     iframe {
@@ -187,15 +190,29 @@
     }
   }
 
+  /* pinned to the screen corner so it is always reachable on phones */
   &__close {
-    position: absolute;
-    top: -40px;
-    right: 0;
-    background: none;
+    position: fixed;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.6);
     border: none;
+    border-radius: 50%;
     color: var(--primary-color);
     font-size: 32px;
-    cursor: pointer;
     line-height: 1;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-color-yellow);
+      outline-offset: 2px;
+    }
   }
 }

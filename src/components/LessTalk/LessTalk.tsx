@@ -48,10 +48,16 @@ export default function LessTalk() {
             if (e.target === e.currentTarget) closeVideo();
           }}
         >
-          <div className="video-modal__content">
+          <div
+            className="video-modal__content"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('lesstalk.playVideo')}
+          >
             <button
+              type="button"
               className="video-modal__close"
-              onClick={() => closeVideo()}
+              onClick={closeVideo}
               aria-label={t('common.close')}
             >
               ×
