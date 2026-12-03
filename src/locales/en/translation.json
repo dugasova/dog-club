@@ -99,7 +99,7 @@
     "title": "Happy Customers",
     "customer1": {
       "name": "Christian & Tom",
-      "comment": "Love the overall wrkout experience!"
+      "comment": "Love the overall workout experience!"
     },
     "customer2": {
       "name": "Anna & Tobbty",
@@ -107,11 +107,11 @@
     },
     "customer3": {
       "name": "Sindy & Kitch",
-      "comment": "Love the overall wrkout experience!"
+      "comment": "Love the overall workout experience!"
     },
     "customer4": {
       "name": "Chris & Kitch",
-      "comment": "Love the overall wrkout experience!"
+      "comment": "Love the overall workout experience!"
     },
     "customer5": {
       "name": "Alina & Tony",
@@ -136,7 +136,7 @@
     },
     "form": {
       "name": "Your name",
-      "sms": "Yor sms",
+      "sms": "Your sms",
       "contactUs": "Contact us",
       "privacyAgree": "I agree to the privacy policy"
     }
