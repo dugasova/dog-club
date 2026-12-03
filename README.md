@@ -44,6 +44,20 @@ Fill in `.env` with the values from your Firebase project settings. The app stop
 - `VITE_REACT_APP_FIREBASE_PROJECT_ID`
 - `VITE_REACT_APP_APP_ID`
 
+## Deploy
+
+The site is a static Cloudflare Worker (see `wrangler.jsonc`). `wrangler deploy` runs `npm run build` itself before uploading `dist/`, so a stale or missing build is never deployed. Unknown paths fall back to `index.html`, so routes like `/account` survive a page reload.
+
+Vite inlines the Firebase settings at build time, so the variables listed above must exist wherever the build runs:
+
+- **Cloudflare Workers Builds:** add them under **Settings → Build → Build variables and secrets**. Runtime **Variables & Secrets** are not visible to the build, and the site would load as a blank page.
+- **From your machine:** the build reads them from `.env`.
+
+```bash
+npx wrangler login
+npx wrangler deploy
+```
+
 ## Scripts
 
 | Command                | Description                         |
