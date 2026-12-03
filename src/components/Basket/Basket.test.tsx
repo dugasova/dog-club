@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { CartItem } from '@/types';
 
@@ -11,7 +11,7 @@ const { placeOrder } = vi.hoisted(() => ({ placeOrder: vi.fn() }));
 const dispatch = vi.fn();
 const navigate = vi.fn();
 let cartItems: CartItem[] = [];
-let authUser: { email: string; uid: string } | null = null;
+let authUser: { email: string | null; uid: string } | null = null;
 
 const item = (overrides: Partial<CartItem> = {}): CartItem => ({
   id: 1,
@@ -55,6 +55,68 @@ describe('Basket', () => {
     placeOrder.mockReset();
     cartItems = [];
     authUser = null;
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('places only one order when checkout is clicked twice', async () => {
+    cartItems = [item({ id: 1 })];
+    authUser = { email: 'olha@example.com', uid: 'user-1' };
+    let finish!: () => void;
+    placeOrder.mockReturnValue(
+      new Promise<void>((resolve) => {
+        finish = resolve;
+      }),
+    );
+    const user = userEvent.setup();
+    render(<Basket />);
+
+    const checkout = screen.getByRole('button', { name: 'basket.checkout' });
+    await user.click(checkout);
+    await user.click(checkout);
+
+    expect(placeOrder).toHaveBeenCalledTimes(1);
+    expect(checkout).toBeDisabled();
+
+    finish();
+    expect(await screen.findByText('basket.modalSuccess')).toBeInTheDocument();
+  });
+
+  it('redirects to /login 3 seconds after a logged-out checkout', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    cartItems = [item({ id: 1 })];
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    render(<Basket />);
+
+    await user.click(screen.getByRole('button', { name: 'basket.checkout' }));
+    act(() => vi.advanceTimersByTime(3000));
+
+    expect(navigate).toHaveBeenCalledWith('/login');
+  });
+
+  it('unmounts cleanup: does not call navigate if the component unmounts before the 3-second delay', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    cartItems = [item({ id: 1 })];
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const { unmount } = render(<Basket />);
+    await user.click(screen.getByRole('button', { name: 'basket.checkout' }));
+    unmount();
+    act(() => vi.advanceTimersByTime(3000));
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('does not place an order when the user has no email', async () => {
+    cartItems = [item({ id: 1 })];
+    authUser = { email: null, uid: 'user-1' };
+    const user = userEvent.setup();
+    render(<Basket />);
+
+    await user.click(screen.getByRole('button', { name: 'basket.checkout' }));
+
+    expect(placeOrder).not.toHaveBeenCalled();
+    expect(await screen.findByText('basket.modalError')).toBeInTheDocument();
   });
 
   it('shows the empty basket view when there are no items', () => {
