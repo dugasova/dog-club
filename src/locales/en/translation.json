@@ -209,7 +209,10 @@
     "empty": "Your basket is empty",
     "modalRedirect": "You are not logged in. Redirecting to login in 3 seconds...",
     "modalSuccess": "Order placed successfully!",
-    "modalError": "Error placing order. Please try again."
+    "modalError": "Error placing order. Please try again.",
+    "decrease": "Decrease quantity of {{name}}",
+    "increase": "Increase quantity of {{name}}",
+    "rating": "Rating: {{rating}} out of {{max}}"
   },
   "empty": {
     "title": "Your Basket",

@@ -17,7 +17,7 @@ export default function EmptyBasket() {
       <p className="basket-empty__image">
         <img src={Cat} alt="" />
       </p>
-      <p className="basket-empty__emphiseze">{t('empty.empty')}</p>
+      <p className="basket-empty__emphasize">{t('empty.empty')}</p>
       <p className="basket-empty__desc">{t('empty.desc')}</p>
       <button onClick={handleGoToPurchases} className="basket-empty__btn">
         {t('basket.goToPurchases')}

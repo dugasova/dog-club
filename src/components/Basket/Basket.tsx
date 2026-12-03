@@ -1,13 +1,11 @@
 import './Basket.scss';
 
 import { useCallback, useEffect, useState } from 'react';
-
-import { useCart } from '@/context/useCart';
-const HomeIcon = '/icons/servicearrow.svg';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import { useAuth } from '@/context/useAuth';
+import { useCart } from '@/context/useCart';
 import { placeOrder } from '@/services/orders';
 import { selectTotalItems, selectTotalPrice } from '@/store/cart/selectors';
 import type { CartItem } from '@/types';
@@ -15,6 +13,10 @@ import { formatPrice } from '@/utils/formatPrice';
 
 import Modal from '../Modal/Modal';
 import EmptyBasket from './EmptyBasket';
+
+const ArrowIcon = '/icons/servicearrow.svg';
+const StarIcon = '/icons/strforfeed.svg';
+const MAX_RATING = 5;
 
 export default function Basket() {
   const { user } = useAuth();
@@ -111,35 +113,68 @@ export default function Basket() {
           {state.items.length === 0 ? (
             <EmptyBasket />
           ) : (
-            <ul className="basket-items-list">
-              {state.items.map((item: CartItem) => (
-                <li key={item.id} className="basket-item">
-                  <img src={item.imgSrc} alt={item.name} className="basket-item-image" />
-                  <div className="basket-item-details">
-                    <p className="basket-item-name">{item.name}</p>
-                    <p>{item.desc}</p>
-                    <p>{item.code}</p>
-                    <p>{item.rating}/5</p>
-                    <p className="basket-item-price">{formatPrice(item.price)}</p>
-                    <div className="basket-item-quantity-control">
-                      <button onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}>
-                        -
-                      </button>
-                      <span>{item.quantity}</span>
-                      <button onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}>
-                        +
-                      </button>
+            <>
+              <ul className="basket-items-list">
+                {state.items.map((item: CartItem) => (
+                  <li key={item.id} className="basket-item">
+                    <img src={item.imgSrc} alt={item.name} className="basket-item-image" />
+                    <div className="basket-item-details">
+                      <p className="basket-item-name">{item.name}</p>
+                      {item.desc !== item.name && <p>{item.desc}</p>}
+                      <p className="basket-item-code">
+                        {t('nutrition.code')}: {item.code}
+                      </p>
+                      <p
+                        className="basket-item-rating"
+                        role="img"
+                        aria-label={t('basket.rating', { rating: item.rating, max: MAX_RATING })}
+                      >
+                        {Array.from({ length: MAX_RATING }, (_, i) => (
+                          <img
+                            key={i}
+                            src={StarIcon}
+                            alt=""
+                            className={`basket-item-star${i < item.rating ? '' : ' basket-item-star--empty'}`}
+                          />
+                        ))}
+                      </p>
+                      <p className="basket-item-price">{formatPrice(item.price)}</p>
+                      <div className="basket-item-quantity-control">
+                        <button
+                          type="button"
+                          aria-label={t('basket.decrease', { name: item.name })}
+                          onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
+                        >
+                          -
+                        </button>
+                        <span aria-live="polite">{item.quantity}</span>
+                        <button
+                          type="button"
+                          aria-label={t('basket.increase', { name: item.name })}
+                          onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
+                        >
+                          +
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                  <button onClick={() => handleRemoveItem(item.id)} className="remove-item-button">
-                    {t('basket.remove')}
-                  </button>
-                </li>
-              ))}
-              <button className="remove-item-button btn-remove" onClick={handleRemoveAllItems}>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveItem(item.id)}
+                      className="remove-item-button"
+                    >
+                      {t('basket.remove')}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                className="remove-item-button btn-remove"
+                onClick={handleRemoveAllItems}
+              >
                 {t('basket.clearCart')}
               </button>
-            </ul>
+            </>
           )}
 
           {state.items.length > 0 && (
@@ -149,19 +184,23 @@ export default function Basket() {
               </h3>
 
               <div className="cart-footer__navigate">
-                <button className="cart-footer__navigate-btn btn-home" onClick={handleGoToHome}>
-                  <img src={HomeIcon} alt="" />
+                <button
+                  type="button"
+                  className="cart-footer__navigate-btn btn-home"
+                  onClick={handleGoToHome}
+                >
+                  <img src={ArrowIcon} alt="" />
                   {t('basket.goToHome')}
                 </button>
                 <button
+                  type="button"
                   onClick={handleGoToPurchases}
                   className="cart-footer__navigate-btn btn-purchases"
                 >
-                  <img src={HomeIcon} alt="" />
+                  <img src={ArrowIcon} alt="" />
                   {t('basket.goToPurchases')}
                 </button>
-                <button className="checkout-btn" onClick={handleCheckout}>
-                  {' '}
+                <button type="button" className="checkout-btn" onClick={handleCheckout}>
                   {t('basket.checkout')}
                 </button>
               </div>
