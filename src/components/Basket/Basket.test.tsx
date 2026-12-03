@@ -26,7 +26,10 @@ const item = (overrides: Partial<CartItem> = {}): CartItem => ({
 });
 
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({
+    t: (key: string, opts?: Record<string, unknown>) =>
+      opts ? `${key} ${JSON.stringify(opts)}` : key,
+  }),
 }));
 
 vi.mock('react-router-dom', () => ({
@@ -74,12 +77,38 @@ describe('Basket', () => {
     expect(screen.getByText('basket.totalPrice: $25.00')).toBeInTheDocument();
   });
 
+  it('shows the product code with a label and the rating as stars', () => {
+    cartItems = [item({ id: 1, rating: 3 })];
+    const { container } = render(<Basket />);
+
+    expect(screen.getByText('nutrition.code: KBL-1')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /^basket\.rating .*"rating":3/ })).toBeInTheDocument();
+    expect(container.querySelectorAll('.basket-item-star')).toHaveLength(5);
+    expect(container.querySelectorAll('.basket-item-star--empty')).toHaveLength(2);
+  });
+
+  it('does not repeat the description when it equals the name', () => {
+    cartItems = [item({ id: 1, name: 'Same text', desc: 'Same text' })];
+    render(<Basket />);
+
+    expect(screen.getAllByText('Same text')).toHaveLength(1);
+  });
+
+  it('keeps the clear cart button outside the items list', () => {
+    cartItems = [item({ id: 1 })];
+    const { container } = render(<Basket />);
+
+    const list = container.querySelector('.basket-items-list');
+    expect(list?.querySelectorAll(':scope > :not(li)')).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'basket.clearCart' })).toBeInTheDocument();
+  });
+
   it('increments the quantity when the plus button is clicked', async () => {
     cartItems = [item({ id: 1, quantity: 2 })];
     const user = userEvent.setup();
     render(<Basket />);
 
-    await user.click(screen.getByRole('button', { name: '+' }));
+    await user.click(screen.getByRole('button', { name: /^basket\.increase/ }));
 
     expect(dispatch).toHaveBeenCalledWith({ type: 'UPDATE_QUANTITY', id: 1, quantity: 3 });
   });
@@ -89,7 +118,7 @@ describe('Basket', () => {
     const user = userEvent.setup();
     render(<Basket />);
 
-    await user.click(screen.getByRole('button', { name: '-' }));
+    await user.click(screen.getByRole('button', { name: /^basket\.decrease/ }));
 
     expect(dispatch).toHaveBeenCalledWith({ type: 'UPDATE_QUANTITY', id: 1, quantity: 1 });
   });
@@ -99,7 +128,7 @@ describe('Basket', () => {
     const user = userEvent.setup();
     render(<Basket />);
 
-    await user.click(screen.getByRole('button', { name: '-' }));
+    await user.click(screen.getByRole('button', { name: /^basket\.decrease/ }));
 
     expect(dispatch).toHaveBeenCalledWith({ type: 'REMOVE_ITEM', id: 1 });
   });

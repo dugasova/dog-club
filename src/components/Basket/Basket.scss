@@ -29,8 +29,10 @@
         height: 20px;
         transition: transform 0.2s;
 
-        &:hover {
-          transform: scale(1.1);
+        @media (hover: hover) {
+          &:hover {
+            transform: scale(1.1);
+          }
         }
       }
     }
@@ -106,10 +108,26 @@
                 margin-bottom: 4px;
               }
 
+              &.basket-item-rating {
+                display: flex;
+                gap: 2px;
+                margin-top: 4px;
+              }
+
               &.basket-item-price {
                 color: var(--color-danger);
                 font-weight: 700;
                 margin-top: 6px;
+              }
+            }
+
+            .basket-item-star {
+              width: 14px;
+              height: 14px;
+
+              &--empty {
+                opacity: 0.25;
+                filter: grayscale(1);
               }
             }
 
@@ -154,22 +172,42 @@
               background-color: #c0b12b75;
             }
           }
-        }
 
-        .btn-remove {
-          width: 100%;
-          margin-top: 16px;
-          background-color: var(--secondary-yellow-light);
-          color: var(--primary-color);
-          border: none;
-          padding: 12px 0;
-          border-radius: 8px;
-          font-size: 16px;
-          align-self: center;
+          /* small screens: Remove goes under the quantity buttons, so the
+             product text gets the full width next to the image */
+          @media (max-width: 767px) {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            column-gap: 16px;
+            align-items: start;
 
-          &:hover {
-            background-color: var(--primary-color-yellow);
+            .basket-item-image {
+              grid-row: 1 / span 2;
+              margin-right: 0;
+            }
+
+            .remove-item-button {
+              grid-column: 2;
+              justify-self: start;
+              margin-top: 8px;
+            }
           }
+        }
+      }
+
+      .btn-remove {
+        width: 100%;
+        margin-top: 4px;
+        background-color: var(--secondary-yellow-light);
+        color: var(--primary-color);
+        border: none;
+        padding: 12px 0;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+
+        &:hover {
+          background-color: var(--primary-color-yellow);
         }
       }
 
@@ -190,6 +228,11 @@
           justify-content: space-between;
           gap: 12px;
           margin-top: 12px;
+
+          /* three buttons in one row are too narrow for their text on phones */
+          @media (max-width: 767px) {
+            flex-direction: column;
+          }
         }
       }
     }
@@ -233,12 +276,19 @@
     color: var(--color-text);
     box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
 
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+    /* the same arrow as "Go to Purchases", turned to point back */
+    img {
+      transform: rotate(180deg);
+    }
 
-      img {
-        transform: rotate(-15deg) scale(1.1);
+    @media (hover: hover) {
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+
+        img {
+          transform: rotate(165deg) scale(1.1);
+        }
       }
     }
 
@@ -253,12 +303,14 @@
     color: var(--primary-color);
     box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
 
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(255, 152, 0, 0.6);
+    @media (hover: hover) {
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 152, 0, 0.6);
 
-      img {
-        transform: rotate(15deg) scale(1.1);
+        img {
+          transform: rotate(15deg) scale(1.1);
+        }
       }
     }
 
@@ -288,9 +340,11 @@
   position: relative;
   overflow: hidden;
 
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+    }
   }
 
   &:active {
