@@ -33,6 +33,16 @@ describe('LessTalk', () => {
     expect(screen.getByTitle('Dog club video')).toBeInTheDocument();
   });
 
+  it('shows a loading message and a direct YouTube link with the video', async () => {
+    await openVideo();
+
+    expect(screen.getByRole('status')).toHaveTextContent('common.loading');
+    expect(screen.getByRole('link', { name: 'lesstalk.watchOnYoutube' })).toHaveAttribute(
+      'href',
+      'https://www.youtube.com/watch?v=nYMRS24mATg',
+    );
+  });
+
   it('closes the video with the close button', async () => {
     const user = await openVideo();
 

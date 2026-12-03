@@ -183,10 +183,46 @@
     aspect-ratio: 9 / 16;
 
     iframe {
+      position: relative;
       width: 100%;
       height: 100%;
       border: none;
       border-radius: 12px;
+    }
+  }
+
+  &__loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    border-radius: 12px;
+    background: var(--primary-dark);
+    color: var(--primary-color);
+  }
+
+  /* sits in the space below the video that the width formula leaves free */
+  &__fallback {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 12px;
+    text-align: center;
+    color: var(--primary-color);
+    text-decoration: underline;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--primary-color-yellow);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-color-yellow);
+      outline-offset: 2px;
     }
   }
 
