@@ -1,6 +1,6 @@
 import './Basket.scss';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
@@ -19,6 +19,9 @@ const StarIcon = '/icons/strforfeed.svg';
 const MAX_RATING = 5;
 
 export default function Basket() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [redirectTo, setRedirectTo] = useState<string | null>(null);
+  const submittingRef = useRef(false);
   const { user } = useAuth();
   const [modalMessage, setModalMessage] = useState<string | null>(null);
   const { t } = useTranslation();
@@ -62,6 +65,12 @@ export default function Basket() {
   }, []);
 
   useEffect(() => {
+    if (!redirectTo) return;
+    const timer = setTimeout(() => navigate(redirectTo), 3000);
+    return () => clearTimeout(timer);
+  }, [redirectTo, navigate]);
+
+  useEffect(() => {
     if (modalMessage) {
       const timer = setTimeout(() => {
         setModalMessage(null);
@@ -73,13 +82,22 @@ export default function Basket() {
   const sendOrderToFirebase = useCallback(async () => {
     if (!user) {
       showModal(`${t('basket.modalRedirect')}`);
-      setTimeout(() => navigate('/login'), 3000);
+      setRedirectTo('/login');
       return;
     }
 
+    if (!user.email) {
+      showModal(t('basket.modalError'));
+      return;
+    }
+
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    setIsSubmitting(true);
+
     try {
       await placeOrder({
-        email: `${user.email}`,
+        email: user.email,
         userId: user.uid,
         orderId: crypto.randomUUID(),
         items: state.items,
@@ -90,12 +108,15 @@ export default function Basket() {
 
       dispatch({ type: 'CLEAR_CART' });
       showModal(`${t('basket.modalSuccess')}`);
-      setTimeout(() => navigate('/account'), 3000);
+      setRedirectTo('/account');
     } catch (e) {
       console.error('Error adding document: ', e);
       showModal(t('basket.modalError'));
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
     }
-  }, [user, state.items, totalPrice, totalItems, t, navigate, dispatch, showModal]);
+  }, [user, state.items, totalPrice, totalItems, t, dispatch, showModal]);
 
   const handleCheckout = useCallback(() => {
     sendOrderToFirebase();
@@ -200,7 +221,12 @@ export default function Basket() {
                   <img src={ArrowIcon} alt="" />
                   {t('basket.goToPurchases')}
                 </button>
-                <button type="button" className="checkout-btn" onClick={handleCheckout}>
+                <button
+                  type="button"
+                  className="checkout-btn"
+                  onClick={handleCheckout}
+                  disabled={isSubmitting}
+                >
                   {t('basket.checkout')}
                 </button>
               </div>
