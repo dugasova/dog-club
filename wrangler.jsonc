@@ -1,6 +1,7 @@
 {
   "name": "dog-club",
   "compatibility_date": "2026-11-03",
+  "previews": {},
   "build": {
     "command": "npm run build",
   },
