@@ -144,9 +144,9 @@ describe('Basket', () => {
     const { container } = render(<Basket />);
 
     expect(screen.getByText('nutrition.code: KBL-1')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /^basket\.rating .*"rating":3/ })).toBeInTheDocument();
-    expect(container.querySelectorAll('.basket-item-star')).toHaveLength(5);
-    expect(container.querySelectorAll('.basket-item-star--empty')).toHaveLength(2);
+    expect(screen.getByRole('img', { name: /^rating\.label .*"rating":3/ })).toBeInTheDocument();
+    expect(container.querySelectorAll('.rating-stars__icon')).toHaveLength(5);
+    expect(container.querySelectorAll('.rating-stars__icon--faded')).toHaveLength(2);
   });
 
   it('does not repeat the description when it equals the name', () => {

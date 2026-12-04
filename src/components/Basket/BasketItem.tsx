@@ -3,8 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { CartItem } from '@/types';
 import { formatPrice } from '@/utils/formatPrice';
 
-const MAX_RATING = 5;
-const StarIcon = '/icons/strforfeed.svg';
+import RatingStars from '../RatingStars/RatingStars';
 
 interface BasketItemProps {
   item: CartItem;
@@ -23,20 +22,7 @@ export default function BasketItem({ item, onChangeQuantity, onRemove }: BasketI
         <p className="basket-item-code">
           {t('nutrition.code')}: {item.code}
         </p>
-        <p
-          className="basket-item-rating"
-          role="img"
-          aria-label={t('basket.rating', { rating: item.rating, max: MAX_RATING })}
-        >
-          {Array.from({ length: MAX_RATING }, (_, i) => (
-            <img
-              key={i}
-              src={StarIcon}
-              alt=""
-              className={`basket-item-star${i < item.rating ? '' : ' basket-item-star--empty'}`}
-            />
-          ))}
-        </p>
+        <RatingStars rating={item.rating} className="basket-item-rating" />
         <p className="basket-item-price">{formatPrice(item.price)}</p>
         <div className="basket-item-quantity-control">
           <button

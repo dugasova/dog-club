@@ -109,25 +109,14 @@
               }
 
               &.basket-item-rating {
-                display: flex;
-                gap: 2px;
                 margin-top: 4px;
+                --star-size: 14px;
               }
 
               &.basket-item-price {
                 color: var(--color-danger);
                 font-weight: 700;
                 margin-top: 6px;
-              }
-            }
-
-            .basket-item-star {
-              width: 14px;
-              height: 14px;
-
-              &--empty {
-                opacity: 0.25;
-                filter: grayscale(1);
               }
             }
 
