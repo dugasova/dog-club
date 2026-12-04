@@ -5,15 +5,17 @@
   flex-direction: column;
 
   &-title {
+    /* the arrow is placed from the heading, not the whole section,
+       so it stays put whatever the screen width or language */
+    position: relative;
     font-size: 32px;
     white-space: pre-line;
 
+    /* sits above the first line, its tip pointing down at the heading */
     &_arrow {
-      background-repeat: no-repeat;
-      background-position: center;
       position: absolute;
-      top: 10px;
-      left: 40%;
+      top: -50px;
+      left: 150px;
     }
   }
 
