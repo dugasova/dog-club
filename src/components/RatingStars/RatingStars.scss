@@ -1,0 +1,21 @@
+/* :where() keeps the wrapper defaults at zero specificity,
+   so a parent's className (gap, margin, alignment) always wins */
+:where(.rating-stars) {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+}
+
+/* a plain class on purpose: it has to beat the global `img { height: auto }` */
+.rating-stars__icon {
+  width: var(--star-size, 20px);
+  /* non-square icons (the bones in reviews) set their own height */
+  height: var(--star-height, var(--star-size, 20px));
+  object-fit: contain;
+
+  &--faded {
+    opacity: 0.25;
+    filter: grayscale(1);
+  }
+}

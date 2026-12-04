@@ -211,12 +211,14 @@
     "modalSuccess": "Order placed successfully!",
     "modalError": "Error placing order. Please try again.",
     "decrease": "Decrease quantity of {{name}}",
-    "increase": "Increase quantity of {{name}}",
-    "rating": "Rating: {{rating}} out of {{max}}"
+    "increase": "Increase quantity of {{name}}"
   },
   "empty": {
     "title": "Your Basket",
     "empty": "Empty!",
     "desc": "Your basket is empty"
+  },
+  "rating": {
+    "label": "Rating: {{rating}} out of {{max}}"
   }
 }

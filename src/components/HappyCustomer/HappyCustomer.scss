@@ -126,10 +126,14 @@
     align-items: center;
     margin-top: 2px;
     margin-bottom: 6px;
+    /* the bone icon is 32x14 */
+    --star-size: 32px;
+    --star-height: 14px;
 
     @media (min-width: 768px) {
       margin-top: 4px;
-      margin-bottom: 0;
+      /* keep the bones off the card's bottom edge, like on mobile */
+      margin-bottom: 10px;
     }
   }
 
@@ -187,10 +191,9 @@
     flex: 0 0 calc((100% - 16px) / 2);
   }
 
-  .rating-star {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
+  .happy-customer__rating {
+    --star-size: 24px;
+    --star-height: 24px;
   }
 }
 
@@ -199,9 +202,9 @@
     flex: 0 0 100%;
   }
 
-  .rating-star {
-    width: 20px;
-    height: 20px;
+  .happy-customer__rating {
+    --star-size: 20px;
+    --star-height: 20px;
   }
 
   .happy-customer__title {

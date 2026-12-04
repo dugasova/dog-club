@@ -67,15 +67,8 @@
   }
 
   &__stars {
-    display: flex;
-    align-items: center;
-  }
-
-  &__star {
-    width: 20px;
-    height: 20px;
-    margin-right: 2px;
-    vertical-align: middle;
+    margin: 16px 10px;
+    --star-size: 20px;
   }
 
   &__btn {

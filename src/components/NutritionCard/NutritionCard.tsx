@@ -1,11 +1,12 @@
 import './NutritionCard.scss';
 
 import { useTranslation } from 'react-i18next';
-const Star = '/icons/strforfeed.svg';
 
 import { useCart } from '@/context/useCart';
 import type { CardData } from '@/types';
 import { formatPrice } from '@/utils/formatPrice';
+
+import RatingStars from '../RatingStars/RatingStars';
 
 type NutritionCardProps = {
   card: CardData;
@@ -13,13 +14,6 @@ type NutritionCardProps = {
 
 export default function NutritionCard({ card }: NutritionCardProps) {
   const { t } = useTranslation();
-  const renderStars = (rating: number) => {
-    const stars = [];
-    for (let i = 0; i < rating; i++) {
-      stars.push(<img key={i} src={Star} alt="star" className="nutri-card__star" />);
-    }
-    return stars;
-  };
 
   const { dispatch } = useCart();
 
@@ -34,7 +28,7 @@ export default function NutritionCard({ card }: NutritionCardProps) {
       <p className="nutri-card__code">
         {t('nutrition.code')}: {card.code}
       </p>
-      <p className="nutri-card__stars">{renderStars(card.rating)}</p>
+      <RatingStars rating={card.rating} className="nutri-card__stars" />
       <p className="nutri-card__description">{t(card.desc)}</p>
       <p className="nutri-card__price">{formatPrice(card.price)}</p>
       <button className="nutri-card__btn" onClick={handleAddToCart}>

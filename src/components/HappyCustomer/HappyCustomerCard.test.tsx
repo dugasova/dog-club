@@ -1,13 +1,20 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import HappyCustomerCard from './HappyCustomerCard';
+
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (key: string) => key }),
+}));
+
+const bones = (container: HTMLElement) =>
+  Array.from(container.querySelectorAll('.rating-stars__icon'));
 
 describe('HappyCustomerCard', () => {
   it('renders the customer name, comment and photo', () => {
     render(
       <ul>
-        <HappyCustomerCard id={1} name="Olha" comment="Great food!" img="olha.png" rating="4/5" />
+        <HappyCustomerCard id={1} name="Olha" comment="Great food!" img="olha.png" rating={4} />
       </ul>,
     );
 
@@ -16,31 +23,21 @@ describe('HappyCustomerCard', () => {
     expect(screen.getByRole('img', { name: 'Olha' })).toHaveAttribute('src', 'olha.png');
   });
 
-  it('fills the number of stars matching the rating', () => {
-    render(
+  it('shows the rating as five bones, filled up to the rating', () => {
+    const { container } = render(
       <ul>
-        <HappyCustomerCard id={1} name="Olha" comment="Great food!" img="olha.png" rating="3/5" />
+        <HappyCustomerCard id={1} name="Olha" comment="Great food!" img="olha.png" rating={3} />
       </ul>,
     );
 
-    const stars = screen.getAllByRole('img', { name: 'star' });
-    expect(stars).toHaveLength(5);
-    expect(stars.slice(0, 3).every((star) => star.getAttribute('src')?.includes('%23FFAA00'))).toBe(
+    expect(screen.getByRole('img', { name: 'rating.label' })).toBeInTheDocument();
+    const icons = bones(container);
+    expect(icons).toHaveLength(5);
+    expect(icons.slice(0, 3).every((bone) => bone.getAttribute('src')?.includes('%23FFAA00'))).toBe(
       true,
     );
-    expect(stars.slice(3).every((star) => star.getAttribute('src')?.includes('%23F1F3FF'))).toBe(
+    expect(icons.slice(3).every((bone) => bone.getAttribute('src')?.includes('%23F1F3FF'))).toBe(
       true,
     );
-  });
-
-  it('treats an unparseable rating as zero filled stars', () => {
-    render(
-      <ul>
-        <HappyCustomerCard id={1} name="Olha" comment="Great food!" img="olha.png" rating="n/a" />
-      </ul>,
-    );
-
-    const stars = screen.getAllByRole('img', { name: 'star' });
-    expect(stars.every((star) => star.getAttribute('src')?.includes('%23F1F3FF'))).toBe(true);
   });
 });
