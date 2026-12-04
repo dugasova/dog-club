@@ -28,8 +28,8 @@ describe('NutritionCard', () => {
     dispatch.mockClear();
   });
 
-  it('renders the card details and a star for each rating point', () => {
-    render(
+  it('renders the card details and the rating as five stars', () => {
+    const { container } = render(
       <ul>
         <NutritionCard card={card} />
       </ul>,
@@ -38,7 +38,9 @@ describe('NutritionCard', () => {
     expect(screen.getByText('nutrition.code: KBL-1')).toBeInTheDocument();
     expect(screen.getByText('$25.00')).toBeInTheDocument();
     expect(screen.getByText(card.desc)).toBeInTheDocument();
-    expect(screen.getAllByRole('img', { name: 'star' })).toHaveLength(card.rating);
+    expect(screen.getByRole('img', { name: 'rating.label' })).toBeInTheDocument();
+    expect(container.querySelectorAll('.rating-stars__icon')).toHaveLength(5);
+    expect(container.querySelectorAll('.rating-stars__icon--faded')).toHaveLength(5 - card.rating);
   });
 
   it('dispatches an ADD_ITEM action with the card data when buying', async () => {
