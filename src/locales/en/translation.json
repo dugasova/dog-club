@@ -218,5 +218,8 @@
     "title": "Your Basket",
     "empty": "Empty!",
     "desc": "Your basket is empty"
+  },
+  "rating": {
+    "label": "Rating: {{rating}} out of {{max}}"
   }
 }

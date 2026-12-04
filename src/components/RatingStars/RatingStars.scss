@@ -1,0 +1,17 @@
+.rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+
+  &__icon {
+    width: var(--star-size, 20px);
+    height: var(--star-size, 20px);
+    object-fit: contain;
+
+    &--faded {
+      opacity: 0.25;
+      filter: grayscale(1);
+    }
+  }
+}
