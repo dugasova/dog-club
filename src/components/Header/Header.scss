@@ -1,9 +1,14 @@
+/* below this width the header collapses into the hamburger menu */
+$header-desktop: 900px;
+
 /* Mobile-first header styles */
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 20px;
+  /* padding, not margin: a margin collapses out of the sticky wrapper
+     and scrolls away, leaving the badge half off-screen on tablets */
+  padding-top: 20px;
 
   &-container_logo {
     cursor: pointer;
@@ -111,16 +116,23 @@
       display: none;
     }
 
+    /* low enough to stay inside the header when it is stuck to the top */
     &__count {
       position: absolute;
-      top: -15px;
-      right: -15px;
+      top: -8px;
+      right: -10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 10px;
       background-color: var(--secondary-yellow-light);
       color: white;
-      border-radius: 50%;
-      padding: 10px 10px;
-      font-size: 0.7em;
+      font-size: 12px;
       font-weight: bold;
+      line-height: 1;
     }
   }
 
@@ -132,8 +144,8 @@
   }
 }
 
-/* Small screens: auth buttons and language switch are shown in the mobile menu */
-@media (max-width: 767px) {
+/* Below $header-desktop: auth buttons and language switch are shown in the mobile menu */
+@media (max-width: #{$header-desktop - 1px}) {
   .header > .header-auth,
   .header > .language-button {
     display: none;
@@ -196,24 +208,26 @@
   }
 }
 
-/* Desktop and up */
+/* Sticky header on tablets and desktops (the hamburger itself switches at $header-desktop).
+   Stays above page content but below modals (z-index: 1000) */
 @media (min-width: 768px) {
+  .header-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Desktop and up */
+@media (min-width: $header-desktop) {
   .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-top: 0;
-    padding: 12px 16px;
     padding: 10px 0;
-
-    /* stays above page content but below modals (z-index: 1000) */
-    &-wrapper {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--primary-color);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
 
     &-hamburger {
       display: none;
@@ -257,18 +271,6 @@
       &__btn:hover {
         background-color: var(--secondary-yellow-light);
       }
-    }
-
-    &__count {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      background-color: red;
-      color: white;
-      border-radius: 50%;
-      padding: 2px 6px;
-      font-size: 0.7em;
-      font-weight: bold;
     }
   }
 }
