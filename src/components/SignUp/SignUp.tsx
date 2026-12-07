@@ -40,23 +40,38 @@ export default function SignUp() {
     <div className="signup-container">
       <form onSubmit={handleSubmit} className="signup-form">
         <h2>{t('signup.title')}</h2>
-        {error && <p className="error-message">{error}</p>}
+        {error && (
+          <p className="error-message" role="alert">
+            {error}
+          </p>
+        )}
+        <label htmlFor="signup-email">{t('auth.email')}</label>
         <input
+          id="signup-email"
           type="email"
-          placeholder="Email"
+          autoComplete="email"
+          placeholder="you@example.com"
           onChange={(e) => setEmail(e.target.value)}
           required
         />
+        <label htmlFor="signup-password">{t('auth.password')}</label>
         <input
+          id="signup-password"
           type="password"
-          placeholder="Password"
+          placeholder="••••••••"
+          autoComplete="new-password"
+          minLength={6}
+          aria-describedby="signup-password-hint"
           onChange={(e) => setPassword(e.target.value)}
           required
         />
+        <p id="signup-password-hint" className="signup-hint">
+          {t('auth.passwordHint')}
+        </p>
         <button className="signup-button" type="submit" disabled={isSubmitting}>
           {isSubmitting ? t('signup.submitting') : t('signup.button')}
         </button>
-        <p>
+        <p className="signup-help">
           {t('signup.alreadyMember')}{' '}
           <Link to="/login" className="signup-link">
             {t('signup.loginLink')}

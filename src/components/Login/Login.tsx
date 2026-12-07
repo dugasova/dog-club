@@ -40,20 +40,26 @@ export default function Login() {
     <div className="login-container">
       <form className="login-form" onSubmit={handleSubmit}>
         <h2>{t('login.title')}</h2>
-        {error && <p className="error-message">{error}</p>}
-        <label htmlFor="email">Email</label>
+        {error && (
+          <p className="error-message" role="alert">
+            {error}
+          </p>
+        )}
+        <label htmlFor="login-email">{t('auth.email')}</label>
         <input
-          id="email"
+          id="login-email"
           type="email"
+          autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
           required
         />
-        <label htmlFor="password">Password</label>
+        <label htmlFor="login-password">{t('auth.password')}</label>
         <input
-          id="password"
+          id="login-password"
           type="password"
+          autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="••••••••"
