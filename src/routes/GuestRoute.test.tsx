@@ -14,15 +14,16 @@ vi.mock('@/context/useAuth', () => ({
   useAuth: () => authState,
 }));
 
-const renderAt = (path: string) =>
+const renderAt = (entry: string | { pathname: string; state: unknown }) =>
   render(
-    <MemoryRouter initialEntries={[path]}>
+    <MemoryRouter initialEntries={[entry]}>
       <Routes>
         <Route element={<GuestRoute />}>
           <Route path="/login" element={<p>login page</p>} />
           <Route path="/signup" element={<p>signup page</p>} />
         </Route>
         <Route path="/account" element={<p>account page</p>} />
+        <Route path="/basket" element={<p>basket page</p>} />
       </Routes>
     </MemoryRouter>,
   );
@@ -58,5 +59,13 @@ describe('GuestRoute', () => {
     expect(screen.getByText('account page')).toBeInTheDocument();
     expect(screen.queryByText('login page')).not.toBeInTheDocument();
     expect(screen.queryByText('signup page')).not.toBeInTheDocument();
+  });
+
+  it('sends a logged-in user back to the page they came from', () => {
+    authState = { user: { email: 'user@example.com' }, loading: false };
+    renderAt({ pathname: '/login', state: { from: '/basket' } });
+
+    expect(screen.getByText('basket page')).toBeInTheDocument();
+    expect(screen.queryByText('account page')).not.toBeInTheDocument();
   });
 });

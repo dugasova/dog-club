@@ -7,10 +7,15 @@ import Login from './Login';
 const navigate = vi.fn();
 const logIn = vi.fn();
 
+let locationState: unknown = null;
+
 vi.mock('react-router-dom', () => ({
   useNavigate: () => navigate,
-  Link: ({ to, children }: { to: string; children: React.ReactNode }) => (
-    <a href={to}>{children}</a>
+  useLocation: () => ({ state: locationState }),
+  Link: ({ to, state, children }: { to: string; state?: unknown; children: React.ReactNode }) => (
+    <a href={to} data-state={JSON.stringify(state ?? null)}>
+      {children}
+    </a>
   ),
 }));
 
@@ -26,6 +31,7 @@ describe('Login', () => {
   beforeEach(() => {
     navigate.mockClear();
     logIn.mockReset();
+    locationState = null;
   });
 
   const fillAndSubmit = async (
@@ -45,7 +51,7 @@ describe('Login', () => {
     await fillAndSubmit(user);
 
     expect(logIn).toHaveBeenCalledWith('olha@example.com', 'secret123');
-    await waitFor(() => expect(navigate).toHaveBeenCalledWith('/account'));
+    await waitFor(() => expect(navigate).toHaveBeenCalledWith('/account', { replace: true }));
   });
 
   it('announces a translated error when login fails', async () => {
@@ -77,7 +83,7 @@ describe('Login', () => {
     expect(button).toBeDisabled();
 
     finish();
-    await waitFor(() => expect(navigate).toHaveBeenCalledWith('/account'));
+    await waitFor(() => expect(navigate).toHaveBeenCalledWith('/account', { replace: true }));
   });
 
   it('re-enables the button after a failed attempt', async () => {
@@ -99,5 +105,25 @@ describe('Login', () => {
       'autocomplete',
       'current-password',
     );
+  });
+
+  it('returns to the page the user came from', async () => {
+    locationState = { from: '/basket' };
+    logIn.mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    render(<Login />);
+
+    await fillAndSubmit(user);
+
+    await waitFor(() => expect(navigate).toHaveBeenCalledWith('/basket', { replace: true }));
+  });
+
+  it('passes the return address on to /signup', () => {
+    locationState = { from: '/basket' };
+    render(<Login />);
+
+    const link = screen.getByRole('link', { name: 'login.signupLink' });
+    expect(link).toHaveAttribute('href', '/signup');
+    expect(link).toHaveAttribute('data-state', JSON.stringify({ from: '/basket' }));
   });
 });
