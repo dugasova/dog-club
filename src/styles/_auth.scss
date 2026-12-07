@@ -77,14 +77,23 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
 
-  &:hover {
-    background: var(--secondary-yellow-light);
-    transform: translateY(-2px);
+  /* touch screens keep :hover after a tap, so the lift is mouse-only */
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: var(--secondary-yellow-light);
+      transform: translateY(-2px);
+    }
   }
 
-  &:active {
+  &:active:not(:disabled) {
     transform: translateY(0);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  /* while the request is in flight */
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
   }
 }
 
