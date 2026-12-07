@@ -93,7 +93,7 @@ describe('Basket', () => {
     await user.click(screen.getByRole('button', { name: 'basket.checkout' }));
     act(() => vi.advanceTimersByTime(3000));
 
-    expect(navigate).toHaveBeenCalledWith('/login');
+    expect(navigate).toHaveBeenCalledWith('/login', { state: { from: '/basket' } });
   });
 
   it('unmounts cleanup: does not call navigate if the component unmounts before the 3-second delay', async () => {
@@ -104,6 +104,21 @@ describe('Basket', () => {
     await user.click(screen.getByRole('button', { name: 'basket.checkout' }));
     unmount();
     act(() => vi.advanceTimersByTime(3000));
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('does not redirect to the account when placing the order fails', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    cartItems = [item({ id: 1 })];
+    authUser = { email: 'olha@example.com', uid: 'user-1' };
+    placeOrder.mockRejectedValue(new Error('network error'));
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    render(<Basket />);
+
+    await user.click(screen.getByRole('button', { name: 'basket.checkout' }));
+    expect(await screen.findByText('basket.modalError')).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(3000));
+
     expect(navigate).not.toHaveBeenCalled();
   });
 

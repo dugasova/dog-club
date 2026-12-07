@@ -7,6 +7,8 @@ import { useCart } from '@/context/useCart';
 import { placeOrder } from '@/services/orders';
 import { selectTotalItems, selectTotalPrice } from '@/store/cart/selectors';
 
+type Redirect = { to: string; state?: { from: string } };
+
 export function useCheckout() {
   const { user } = useAuth();
   const { state, dispatch } = useCart();
@@ -15,7 +17,7 @@ export function useCheckout() {
 
   const [modalMessage, setModalMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [redirectTo, setRedirectTo] = useState<string | null>(null);
+  const [redirectTo, setRedirectTo] = useState<Redirect | null>(null);
   const submittingRef = useRef(false);
 
   const totalPrice = selectTotalPrice(state);
@@ -35,14 +37,14 @@ export function useCheckout() {
 
   useEffect(() => {
     if (!redirectTo) return;
-    const timer = setTimeout(() => navigate(redirectTo), 3000);
+    const timer = setTimeout(() => navigate(redirectTo.to, { state: redirectTo.state }), 3000);
     return () => clearTimeout(timer);
   }, [redirectTo, navigate]);
 
   const checkout = useCallback(async () => {
     if (!user) {
       showModal(t('basket.modalRedirect'));
-      setRedirectTo('/login');
+      setRedirectTo({ to: '/login', state: { from: '/basket' } });
       return;
     }
 
@@ -68,7 +70,7 @@ export function useCheckout() {
 
       dispatch({ type: 'CLEAR_CART' });
       showModal(t('basket.modalSuccess'));
-      setRedirectTo('/account');
+      setRedirectTo({ to: '/account' });
     } catch (e) {
       console.error('Error adding document: ', e);
       showModal(t('basket.modalError'));
