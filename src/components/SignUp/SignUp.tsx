@@ -3,12 +3,14 @@ import './SignUp.scss';
 import type { FormEvent } from 'react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { useAuth } from '@/context/useAuth';
 import { authErrorKey } from '@/utils/authErrorKey';
+import { redirectTarget } from '@/utils/redirectTarget';
 
 export default function SignUp() {
+  const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -26,7 +28,7 @@ export default function SignUp() {
     setError('');
     try {
       await signUp(email, password);
-      navigate('/account');
+      navigate(redirectTarget(location.state), { replace: true });
     } catch (err) {
       setError(t(authErrorKey(err)));
       console.error(err);
@@ -73,7 +75,7 @@ export default function SignUp() {
         </button>
         <p className="signup-help">
           {t('signup.alreadyMember')}{' '}
-          <Link to="/login" className="signup-link">
+          <Link to="/login" state={location.state} className="signup-link">
             {t('signup.loginLink')}
           </Link>
         </p>

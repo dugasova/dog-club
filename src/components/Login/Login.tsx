@@ -2,12 +2,14 @@ import './Login.scss';
 
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { useAuth } from '@/context/useAuth';
 import { authErrorKey } from '@/utils/authErrorKey';
+import { redirectTarget } from '@/utils/redirectTarget';
 
 export default function Login() {
+  const location = useLocation();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submittingRef = useRef(false);
   const { logIn } = useAuth();
@@ -26,7 +28,7 @@ export default function Login() {
 
     try {
       await logIn(email, password);
-      navigate('/account');
+      navigate(redirectTarget(location.state), { replace: true });
     } catch (err) {
       setError(t(authErrorKey(err)));
       console.error(err);
@@ -69,7 +71,10 @@ export default function Login() {
           {isSubmitting ? t('login.submitting') : t('login.button')}
         </button>
         <p className="login-help">
-          {t('login.noAccount')} <Link to="/signup">{t('login.signupLink')}</Link>
+          {t('login.noAccount')}{' '}
+          <Link to="/signup" state={location.state}>
+            {t('login.signupLink')}
+          </Link>
         </p>
       </form>
     </div>
