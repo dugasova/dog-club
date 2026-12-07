@@ -42,7 +42,7 @@ describe('Login', () => {
   });
 
   it('shows an error message when login fails', async () => {
-    logIn.mockRejectedValue(new Error('invalid-credential'));
+    logIn.mockRejectedValue({ code: 'auth/invalid-credential' });
     const user = userEvent.setup();
     render(<Login />);
 
@@ -50,7 +50,7 @@ describe('Login', () => {
     await user.type(screen.getByLabelText('Password'), 'wrong-password');
     await user.click(screen.getByRole('button', { name: 'login.button' }));
 
-    expect(await screen.findByText('login.error')).toBeInTheDocument();
+    expect(await screen.findByText('auth.errors.invalidCredential')).toBeInTheDocument();
     expect(navigate).not.toHaveBeenCalled();
   });
 });

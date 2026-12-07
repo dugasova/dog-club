@@ -1,4 +1,15 @@
 {
+  "auth": {
+    "errors": {
+      "emailInUse": "This email is already registered. Try logging in.",
+      "weakPassword": "Password must be at least 6 characters.",
+      "invalidEmail": "Please enter a valid email.",
+      "invalidCredential": "Invalid email or password. Please try again.",
+      "tooManyRequests": "Too many attempts. Please wait a moment and try again.",
+      "network": "No connection. Check your internet and try again.",
+      "default": "Something went wrong. Please try again."
+    }
+  },
   "experts": {
     "title": "Our experts will take \ncare of your friend",
     "description": "Fill out the form so we can contact you!",
@@ -182,8 +193,7 @@
     "title": "Log in to your account",
     "noAccount": "Don't have an account?",
     "signupLink": "Sign up",
-    "button": "Log in",
-    "error": "Invalid email or password. Please try again."
+    "button": "Log in"
   },
   "signup": {
     "title": "Sign up",

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { useAuth } from '@/context/useAuth';
+import { authErrorKey } from '@/utils/authErrorKey';
 
 export default function Login() {
   const { logIn } = useAuth();
@@ -21,7 +22,7 @@ export default function Login() {
       await logIn(email, password);
       navigate('/account');
     } catch (err) {
-      setError(t('login.error'));
+      setError(t(authErrorKey(err)));
       console.error(err);
     }
   };
