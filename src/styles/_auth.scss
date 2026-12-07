@@ -22,7 +22,7 @@
     margin: 0;
     font-size: 1.6rem;
     text-align: center;
-    color: var(--menu-accent, #ffd166);
+    color: var(--primary-color-yellow);
   }
 
   label {
@@ -104,7 +104,7 @@
 
   a,
   .signup-link {
-    color: var(--menu-accent, #ffd166);
+    color: var(--primary-color-yellow);
     text-decoration: none;
     font-weight: 600;
 
