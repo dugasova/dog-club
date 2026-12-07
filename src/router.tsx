@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router-dom';
 
 import Layout from './layouts/Layout';
 import ErrorRoute from './routes/ErrorRoute';
+import GuestRoute from './routes/GuestRoute';
 import Home from './routes/Home';
 import ProtectedRoute from './routes/ProtectedRoute';
 
@@ -27,8 +28,13 @@ export const router = createBrowserRouter([
       { path: 'services', element: <ServicesRoute /> },
       { path: 'contact', element: <ContactsRoute /> },
       { path: 'basket', element: <BasketRoute /> },
-      { path: 'login', element: <LoginRoute /> },
-      { path: 'signup', element: <SignUpRoute /> },
+      {
+        element: <GuestRoute />,
+        children: [
+          { path: 'login', element: <LoginRoute /> },
+          { path: 'signup', element: <SignUpRoute /> },
+        ],
+      },
       {
         element: <ProtectedRoute />,
         children: [{ path: 'account', element: <AccountRoute /> }],
