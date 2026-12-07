@@ -1,3 +1,6 @@
+/* below this width the header collapses into the hamburger menu */
+$header-desktop: 900px;
+
 /* Mobile-first header styles */
 .header {
   display: flex;
@@ -132,8 +135,8 @@
   }
 }
 
-/* Small screens: auth buttons and language switch are shown in the mobile menu */
-@media (max-width: 767px) {
+/* Below $header-desktop: auth buttons and language switch are shown in the mobile menu */
+@media (max-width: #{$header-desktop - 1px}) {
   .header > .header-auth,
   .header > .language-button {
     display: none;
@@ -196,8 +199,20 @@
   }
 }
 
-/* Desktop and up */
+/* Sticky header on tablets and desktops (the hamburger itself switches at $header-desktop).
+   Stays above page content but below modals (z-index: 1000) */
 @media (min-width: 768px) {
+  .header-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Desktop and up */
+@media (min-width: $header-desktop) {
   .header {
     display: flex;
     justify-content: space-between;
@@ -205,15 +220,6 @@
     margin-top: 0;
     padding: 12px 16px;
     padding: 10px 0;
-
-    /* stays above page content but below modals (z-index: 1000) */
-    &-wrapper {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--primary-color);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
 
     &-hamburger {
       display: none;
