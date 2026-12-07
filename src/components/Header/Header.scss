@@ -6,7 +6,9 @@ $header-desktop: 900px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 20px;
+  /* padding, not margin: a margin collapses out of the sticky wrapper
+     and scrolls away, leaving the badge half off-screen on tablets */
+  padding-top: 20px;
 
   &-container_logo {
     cursor: pointer;
@@ -114,16 +116,23 @@ $header-desktop: 900px;
       display: none;
     }
 
+    /* low enough to stay inside the header when it is stuck to the top */
     &__count {
       position: absolute;
-      top: -15px;
-      right: -15px;
+      top: -8px;
+      right: -10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 10px;
       background-color: var(--secondary-yellow-light);
       color: white;
-      border-radius: 50%;
-      padding: 10px 10px;
-      font-size: 0.7em;
+      font-size: 12px;
       font-weight: bold;
+      line-height: 1;
     }
   }
 
@@ -218,7 +227,6 @@ $header-desktop: 900px;
     justify-content: space-between;
     align-items: center;
     margin-top: 0;
-    padding: 12px 16px;
     padding: 10px 0;
 
     &-hamburger {
@@ -263,18 +271,6 @@ $header-desktop: 900px;
       &__btn:hover {
         background-color: var(--secondary-yellow-light);
       }
-    }
-
-    &__count {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      background-color: red;
-      color: white;
-      border-radius: 50%;
-      padding: 2px 6px;
-      font-size: 0.7em;
-      font-weight: bold;
     }
   }
 }
