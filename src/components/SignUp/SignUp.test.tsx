@@ -42,7 +42,7 @@ describe('SignUp', () => {
   });
 
   it('shows the error message when sign up fails', async () => {
-    signUp.mockRejectedValue(new Error('Email already in use'));
+    signUp.mockRejectedValue({ code: 'auth/email-already-in-use' });
     const user = userEvent.setup();
     render(<SignUp />);
 
@@ -50,7 +50,7 @@ describe('SignUp', () => {
     await user.type(screen.getByPlaceholderText('Password'), 'secret123');
     await user.click(screen.getByRole('button', { name: 'signup.button' }));
 
-    expect(await screen.findByText('Email already in use')).toBeInTheDocument();
+    expect(await screen.findByText('auth.errors.emailInUse')).toBeInTheDocument();
     expect(navigate).not.toHaveBeenCalled();
   });
 

@@ -193,13 +193,15 @@
     "title": "Log in to your account",
     "noAccount": "Don't have an account?",
     "signupLink": "Sign up",
-    "button": "Log in"
+    "button": "Log in",
+    "submitting": "Logging in…"
   },
   "signup": {
     "title": "Sign up",
     "alreadyMember": "Already a member?",
     "loginLink": "Log in",
-    "button": "Sign up"
+    "button": "Sign up",
+    "submitting": "Creating account…"
   },
   "services": {
     "moreServices": "More services",
