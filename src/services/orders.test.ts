@@ -80,16 +80,27 @@ describe('placeOrder', () => {
 
 describe('subscribeToOrders', () => {
   it('subscribes to the correct Firestore document path', () => {
-    subscribeToOrders('user@example.com', vi.fn());
+    subscribeToOrders('user@example.com', vi.fn(), vi.fn());
 
     expect(mockDoc).toHaveBeenCalledWith({}, 'users', 'user@example.com');
-    expect(mockOnSnapshot).toHaveBeenCalledWith(docRef, expect.any(Function));
+    expect(mockOnSnapshot).toHaveBeenCalledWith(docRef, expect.any(Function), expect.any(Function));
+  });
+
+  it('passes onError to onSnapshot so listener errors reach the caller', () => {
+    const onError = vi.fn();
+    subscribeToOrders('user@example.com', vi.fn(), onError);
+
+    const errorCb = mockOnSnapshot.mock.calls[0][2] as (e: Error) => void;
+    const error = new Error('permission-denied');
+    errorCb(error);
+
+    expect(onError).toHaveBeenCalledWith(error);
   });
 
   it('calls onChange with savedFood orders when the snapshot contains data', () => {
     const onChange = vi.fn();
     const orders = [order({ orderId: 'order-1' }), order({ orderId: 'order-2' })];
-    subscribeToOrders('user@example.com', onChange);
+    subscribeToOrders('user@example.com', onChange, vi.fn());
 
     const snapshotCb = mockOnSnapshot.mock.calls[0][1] as (s: unknown) => void;
     snapshotCb({ data: () => ({ savedFood: orders }) });
@@ -99,7 +110,7 @@ describe('subscribeToOrders', () => {
 
   it('calls onChange with an empty array when savedFood is missing', () => {
     const onChange = vi.fn();
-    subscribeToOrders('user@example.com', onChange);
+    subscribeToOrders('user@example.com', onChange, vi.fn());
 
     const snapshotCb = mockOnSnapshot.mock.calls[0][1] as (s: unknown) => void;
     snapshotCb({ data: () => ({}) });
@@ -108,7 +119,7 @@ describe('subscribeToOrders', () => {
   });
 
   it('returns the unsubscribe function from onSnapshot', () => {
-    const unsubscribe = subscribeToOrders('user@example.com', vi.fn());
+    const unsubscribe = subscribeToOrders('user@example.com', vi.fn(), vi.fn());
 
     expect(unsubscribe).toBe(mockUnsubscribe);
   });

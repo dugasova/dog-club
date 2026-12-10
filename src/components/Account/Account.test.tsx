@@ -69,7 +69,11 @@ describe('Account', () => {
 
     render(<Account />);
 
-    expect(subscribeToOrders).toHaveBeenCalledWith('user@example.com', expect.any(Function));
+    expect(subscribeToOrders).toHaveBeenCalledWith(
+      'user@example.com',
+      expect.any(Function),
+      expect.any(Function),
+    );
   });
 
   it('renders an order card when orders arrive from the subscription', () => {
@@ -155,11 +159,39 @@ describe('Account', () => {
     });
 
     render(<Account />);
+
+    act(() => capturedCallback([]));
     expect(screen.getByText('account.noOrders')).toBeInTheDocument();
 
     act(() => capturedCallback([order()]));
 
     expect(screen.queryByText('account.noOrders')).not.toBeInTheDocument();
     expect(screen.getByText('account.orderFrom: user@example.com')).toBeInTheDocument();
+  });
+
+  it('shows a loading status until the first snapshot arrives', () => {
+    authUser = { email: 'user@example.com', uid: 'user-1' };
+
+    render(<Account />);
+
+    expect(screen.getByRole('status')).toHaveTextContent('common.loading');
+    expect(screen.queryByText('account.noOrders')).not.toBeInTheDocument();
+  });
+
+  it('shows an error alert when the subscription fails', () => {
+    authUser = { email: 'user@example.com', uid: 'user-1' };
+    let capturedOnError: (e: Error) => void;
+    subscribeToOrders.mockImplementation(
+      (_email: string, _cb: (o: Order[]) => void, onError: (e: Error) => void) => {
+        capturedOnError = onError;
+        return mockUnsubscribe;
+      },
+    );
+
+    render(<Account />);
+    act(() => capturedOnError(new Error('permission-denied')));
+
+    expect(screen.getByRole('alert')).toHaveTextContent('account.loadError');
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 });

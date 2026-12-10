@@ -46,10 +46,15 @@ export const placeOrder = (order: NewOrder) =>
 export const subscribeToOrders = (
   email: string,
   onChange: (orders: Order[]) => void,
+  onError: (error: Error) => void,
 ): Unsubscribe =>
-  onSnapshot(doc(db, 'users', email), (snapshot) => {
-    onChange(snapshot.data()?.savedFood || []);
-  });
+  onSnapshot(
+    doc(db, 'users', email),
+    (snapshot) => {
+      onChange(snapshot.data()?.savedFood || []);
+    },
+    onError,
+  );
 
 export const deleteOrder = (email: string, orders: Order[], orderId: string) => {
   const remainingOrders = orders.filter((order) => order.orderId !== orderId);

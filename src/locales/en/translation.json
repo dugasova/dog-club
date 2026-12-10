@@ -47,7 +47,8 @@
     "signup": "Sign up",
     "contactUs": "Contact Us",
     "basket": "Basket",
-    "openMenu": "Open menu"
+    "openMenu": "Open menu",
+    "loadError": "Couldn't load your orders. Please refresh the page."
   },
   "menu": {
     "lessTalk": "Less talk",
