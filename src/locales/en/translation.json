@@ -175,8 +175,9 @@
     "more": "Show more",
     "less": "Show less",
     "code": "code",
-    "found": "No results found for ",
-    "placeholder": "Search food..."
+    "found": "No results found for",
+    "placeholder": "Search food...",
+    "pageTitle": "Nutrition"
   },
   "account": {
     "title": "Your Account",

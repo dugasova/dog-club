@@ -29,7 +29,7 @@ export default function NutritionCard({ card }: NutritionCardProps) {
         {t('nutrition.code')}: {card.code}
       </p>
       <RatingStars rating={card.rating} className="nutri-card__stars" />
-      <p className="nutri-card__description">{t(card.desc)}</p>
+      <p className="nutri-card__description">{card.desc}</p>
       <p className="nutri-card__price">{formatPrice(card.price)}</p>
       <button className="nutri-card__btn" onClick={handleAddToCart}>
         {t('nutrition.buy')}
