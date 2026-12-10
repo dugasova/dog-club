@@ -1,132 +1,23 @@
 import './Account.scss';
 
-import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import { useOrders } from '@/components/Account/useOrders';
 import { useAuth } from '@/context/useAuth';
-import { deleteOrder, type Order, type OrderItem } from '@/services/orders';
-import { formatPrice } from '@/utils/formatPrice';
+import { deleteOrder } from '@/services/orders';
+
+import OrderCard from './OrderCard';
+import { useOrders } from './useOrders';
 
 export default function Account() {
-  const [confirmingId, setConfirmingId] = useState<string | null>(null);
-  const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [deleteErrorId, setDeleteErrorId] = useState<string | null>(null);
-
-  // only one confirmation is open at a time, so a single ref is enough
-  const cancelButtonRef = useRef<HTMLButtonElement>(null);
-
   const { user } = useAuth();
-  const { orders, loadError } = useOrders(user?.email);
-  const { t, i18n } = useTranslation();
+  const email = user?.email;
+  const { orders, loadError } = useOrders(email);
+  const { t } = useTranslation();
 
-  const dateFormat = new Intl.DateTimeFormat(i18n.language, {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  });
-
-  // the clicked button disappears, so move focus to the safe choice
-  useEffect(() => {
-    if (confirmingId) cancelButtonRef.current?.focus();
-  }, [confirmingId]);
-
-  const handleDeleteOrder = async (orderId: string) => {
-    if (!user?.email) return;
-    setDeletingId(orderId);
-    setDeleteErrorId(null);
-    try {
-      await deleteOrder(user.email, orderId);
-      setConfirmingId(null);
-    } catch (e) {
-      console.error(e);
-      setDeleteErrorId(orderId);
-    } finally {
-      setDeletingId(null);
-    }
-  };
-
-  const handleStartConfirm = (orderId: string) => {
-    setConfirmingId(orderId);
-    setDeleteErrorId(null);
-  };
-
-  const handleCancelConfirm = () => {
-    setConfirmingId(null);
-    setDeleteErrorId(null);
-  };
-
-  const renderOrder = (order: Order) => {
-    const orderDate = order.createdAt
-      ? dateFormat.format(new Date(order.createdAt.seconds * 1000))
-      : t('account.noDate');
-    const isConfirming = confirmingId === order.orderId;
-    const isDeleting = deletingId === order.orderId;
-    const hasDeleteError = deleteErrorId === order.orderId;
-
-    return (
-      <div key={order.orderId} className="order-card">
-        <h2 className="order-card__title">{t('account.orderOf', { date: orderDate })}</h2>
-        <p className="order-card__info">
-          <strong>{t('account.totalPrice')}:</strong> {formatPrice(order.totalPrice || 0)}
-        </p>
-        <p className="order-card__info">
-          <strong>{t('account.totalItems')}:</strong> {order.totalItems || 0}
-        </p>
-        <h3 className="order-card__subtitle">{t('account.items')}:</h3>
-        <ul className="order-card__items">
-          {order.items && order.items.length > 0 ? (
-            order.items.map((item: OrderItem, itemIndex: number) => (
-              <li key={item.id ?? itemIndex} className="order-card__item-detail">
-                <p>
-                  {item.desc} (x{item.quantity}) - {formatPrice(item.price || 0)}{' '}
-                  {t('account.each')}
-                </p>
-              </li>
-            ))
-          ) : (
-            <li>{t('account.noItems')}</li>
-          )}
-        </ul>
-        {isConfirming ? (
-          <div className="order-card__confirm">
-            <p className="order-card__confirm-text">{t('account.confirmDelete')}</p>
-            <div className="order-card__confirm-actions">
-              <button
-                type="button"
-                className="order-card__delete-button"
-                onClick={() => handleDeleteOrder(order.orderId)}
-                disabled={isDeleting}
-              >
-                {isDeleting ? t('account.deleting') : t('account.confirmButton')}
-              </button>
-              <button
-                type="button"
-                ref={cancelButtonRef}
-                className="order-card__cancel-button"
-                onClick={handleCancelConfirm}
-                disabled={isDeleting}
-              >
-                {t('account.cancelButton')}
-              </button>
-            </div>
-          </div>
-        ) : (
-          <button
-            type="button"
-            className="order-card__delete-button"
-            onClick={() => handleStartConfirm(order.orderId)}
-          >
-            {t('account.button')}
-          </button>
-        )}
-        {hasDeleteError && (
-          <p role="alert" className="order-card__error">
-            {t('account.deleteError')}
-          </p>
-        )}
-      </div>
-    );
+  // errors are not caught here: OrderCard needs the rejection to show its message
+  const handleDelete = async (orderId: string) => {
+    if (email) await deleteOrder(email, orderId);
   };
 
   // only one of these states is shown at a time
@@ -144,9 +35,9 @@ export default function Account() {
       );
     }
 
-    // newest first; orders without a date go to the end
-
-    return orders.map(renderOrder);
+    return orders.map((order) => (
+      <OrderCard key={order.orderId} order={order} onDelete={handleDelete} />
+    ));
   };
 
   return (
