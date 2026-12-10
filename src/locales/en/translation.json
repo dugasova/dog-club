@@ -47,8 +47,7 @@
     "signup": "Sign up",
     "contactUs": "Contact Us",
     "basket": "Basket",
-    "openMenu": "Open menu",
-    "loadError": "Couldn't load your orders. Please refresh the page."
+    "openMenu": "Open menu"
   },
   "menu": {
     "lessTalk": "Less talk",
@@ -191,7 +190,13 @@
     "noOrders": "No order found for your account.",
     "noItems": "No items found for this order.",
     "each": "each",
-    "noDate": "N/A"
+    "noDate": "N/A",
+    "loadError": "Couldn't load your orders. Please refresh the page.",
+    "confirmDelete": "Delete this order?",
+    "confirmButton": "Delete",
+    "cancelButton": "Cancel",
+    "deleting": "Deleting…",
+    "deleteError": "Couldn't delete the order. Please try again."
   },
   "login": {
     "title": "Log in to your account",

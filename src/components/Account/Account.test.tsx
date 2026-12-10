@@ -114,21 +114,6 @@ describe('Account', () => {
     expect(screen.getByText('account.noItems')).toBeInTheDocument();
   });
 
-  it('calls deleteOrder with the correct arguments when the delete button is clicked', async () => {
-    authUser = { email: 'user@example.com', uid: 'user-1' };
-    const testOrder = order();
-    subscribeToOrders.mockImplementation((_email: string, cb: (o: Order[]) => void) => {
-      cb([testOrder]);
-      return mockUnsubscribe;
-    });
-    const user = userEvent.setup();
-    render(<Account />);
-
-    await user.click(screen.getByRole('button', { name: 'account.button' }));
-
-    expect(deleteOrder).toHaveBeenCalledWith('user@example.com', [testOrder], testOrder.orderId);
-  });
-
   it('unsubscribes from orders when the component unmounts', () => {
     authUser = { email: 'user@example.com', uid: 'user-1' };
 
@@ -193,5 +178,99 @@ describe('Account', () => {
 
     expect(screen.getByRole('alert')).toHaveTextContent('account.loadError');
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  describe('deleting an order', () => {
+    const renderWithOrders = (orders: Order[]) => {
+      authUser = { email: 'user@example.com', uid: 'user-1' };
+      subscribeToOrders.mockImplementation((_email: string, cb: (o: Order[]) => void) => {
+        cb(orders);
+        return mockUnsubscribe;
+      });
+      const user = userEvent.setup();
+      render(<Account />);
+      return user;
+    };
+
+    it('asks for confirmation instead of deleting right away', async () => {
+      const user = renderWithOrders([order()]);
+
+      await user.click(screen.getByRole('button', { name: 'account.button' }));
+
+      expect(screen.getByText('account.confirmDelete')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'account.cancelButton' })).toHaveFocus();
+      expect(deleteOrder).not.toHaveBeenCalled();
+    });
+
+    it('closes the confirmation without deleting when Cancel is clicked', async () => {
+      const user = renderWithOrders([order()]);
+
+      await user.click(screen.getByRole('button', { name: 'account.button' }));
+      await user.click(screen.getByRole('button', { name: 'account.cancelButton' }));
+
+      expect(screen.queryByText('account.confirmDelete')).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'account.button' })).toBeInTheDocument();
+      expect(deleteOrder).not.toHaveBeenCalled();
+    });
+
+    it('calls deleteOrder with the email and order id after confirming', async () => {
+      const user = renderWithOrders([order()]);
+
+      await user.click(screen.getByRole('button', { name: 'account.button' }));
+      await user.click(screen.getByRole('button', { name: 'account.confirmButton' }));
+
+      expect(deleteOrder).toHaveBeenCalledWith('user@example.com', 'order-1');
+    });
+
+    it('disables both buttons and shows a deleting label while the request is pending', async () => {
+      let finish!: () => void;
+      deleteOrder.mockReturnValue(new Promise<void>((resolve) => (finish = resolve)));
+      const user = renderWithOrders([order()]);
+
+      await user.click(screen.getByRole('button', { name: 'account.button' }));
+      await user.click(screen.getByRole('button', { name: 'account.confirmButton' }));
+
+      expect(screen.getByRole('button', { name: 'account.deleting' })).toBeDisabled();
+      expect(screen.getByRole('button', { name: 'account.cancelButton' })).toBeDisabled();
+
+      await act(async () => finish());
+
+      expect(screen.queryByText('account.confirmDelete')).not.toBeInTheDocument();
+    });
+
+    it('shows an error and keeps the confirmation open when deleting fails', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      deleteOrder.mockRejectedValue(new Error('network'));
+      const user = renderWithOrders([order()]);
+
+      await user.click(screen.getByRole('button', { name: 'account.button' }));
+      await user.click(screen.getByRole('button', { name: 'account.confirmButton' }));
+
+      expect(await screen.findByRole('alert')).toHaveTextContent('account.deleteError');
+      expect(screen.getByRole('button', { name: 'account.confirmButton' })).toBeEnabled();
+    });
+
+    it('hides the delete error when the confirmation is cancelled', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      deleteOrder.mockRejectedValue(new Error('network'));
+      const user = renderWithOrders([order()]);
+
+      await user.click(screen.getByRole('button', { name: 'account.button' }));
+      await user.click(screen.getByRole('button', { name: 'account.confirmButton' }));
+      await screen.findByRole('alert');
+      await user.click(screen.getByRole('button', { name: 'account.cancelButton' }));
+
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    });
+
+    it('opens the confirmation only on the card that was clicked', async () => {
+      const user = renderWithOrders([order({ orderId: 'order-1' }), order({ orderId: 'order-2' })]);
+
+      const [firstDelete] = screen.getAllByRole('button', { name: 'account.button' });
+      await user.click(firstDelete);
+
+      expect(screen.getAllByText('account.confirmDelete')).toHaveLength(1);
+      expect(screen.getAllByRole('button', { name: 'account.button' })).toHaveLength(1);
+    });
   });
 });

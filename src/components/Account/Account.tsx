@@ -1,6 +1,6 @@
 import './Account.scss';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useAuth } from '@/context/useAuth';
@@ -11,6 +11,13 @@ export default function Account() {
   // null while the first snapshot hasn't arrived yet
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [loadError, setLoadError] = useState(false);
+  const [confirmingId, setConfirmingId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [deleteErrorId, setDeleteErrorId] = useState<string | null>(null);
+
+  // only one confirmation is open at a time, so a single ref is enough
+  const cancelButtonRef = useRef<HTMLButtonElement>(null);
+
   const { user } = useAuth();
   const { t } = useTranslation();
 
@@ -19,20 +26,42 @@ export default function Account() {
     return subscribeToOrders(user.email, setOrders, () => setLoadError(true));
   }, [user?.email]);
 
+  // the clicked button disappears, so move focus to the safe choice
+  useEffect(() => {
+    if (confirmingId) cancelButtonRef.current?.focus();
+  }, [confirmingId]);
+
   const handleDeleteOrder = async (orderId: string) => {
     if (!user?.email) return;
+    setDeletingId(orderId);
+    setDeleteErrorId(null);
     try {
-      // the orders argument goes away in step 2
-      await deleteOrder(user.email, orders ?? [], orderId);
+      await deleteOrder(user.email, orderId);
+      setConfirmingId(null);
     } catch (e) {
       console.error(e);
+      setDeleteErrorId(orderId);
+    } finally {
+      setDeletingId(null);
     }
+  };
+  const handleStartConfirm = (orderId: string) => {
+    setConfirmingId(orderId);
+    setDeleteErrorId(null);
+  };
+
+  const handleCancelConfirm = () => {
+    setConfirmingId(null);
+    setDeleteErrorId(null);
   };
 
   const renderOrder = (order: Order) => {
     const orderDate = order.createdAt
       ? new Date(order.createdAt.seconds * 1000).toLocaleString()
       : t('account.noDate');
+    const isConfirming = confirmingId === order.orderId;
+    const isDeleting = deletingId === order.orderId;
+    const hasDeleteError = deleteErrorId === order.orderId;
 
     return (
       <div key={order.orderId} className="order-card">
@@ -63,12 +92,43 @@ export default function Account() {
             <li>{t('account.noItems')}</li>
           )}
         </ul>
-        <button
-          className="order-card__delete-button"
-          onClick={() => handleDeleteOrder(order.orderId)}
-        >
-          {t('account.button')}
-        </button>
+        {isConfirming ? (
+          <div className="order-card__confirm">
+            <p className="order-card__confirm-text">{t('account.confirmDelete')}</p>
+            <div className="order-card__confirm-actions">
+              <button
+                type="button"
+                className="order-card__delete-button"
+                onClick={() => handleDeleteOrder(order.orderId)}
+                disabled={isDeleting}
+              >
+                {isDeleting ? t('account.deleting') : t('account.confirmButton')}
+              </button>
+              <button
+                type="button"
+                ref={cancelButtonRef}
+                className="order-card__cancel-button"
+                onClick={handleCancelConfirm}
+                disabled={isDeleting}
+              >
+                {t('account.cancelButton')}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="order-card__delete-button"
+            onClick={() => handleStartConfirm(order.orderId)}
+          >
+            {t('account.button')}
+          </button>
+        )}
+        {hasDeleteError && (
+          <p role="alert" className="order-card__error">
+            {t('account.deleteError')}
+          </p>
+        )}
         <hr className="order-card__divider" />
       </div>
     );
