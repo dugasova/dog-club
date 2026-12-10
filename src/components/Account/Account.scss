@@ -10,7 +10,8 @@
     font-weight: 700;
     text-align: center;
     margin-bottom: 4px;
-    color: var(--menu-accent);
+    // brand orange, same as the auth headings
+    color: var(--primary-color-yellow);
   }
 
   &-subtitle {
@@ -37,7 +38,13 @@
   &__title {
     margin: 0 0 8px 0;
     font-size: 1.2rem;
-    color: var(--menu-accent);
+    color: var(--primary-color-yellow);
+  }
+
+  &__subtitle {
+    margin: 12px 0 0;
+    font-size: 1rem;
+    color: var(--primary-dark);
   }
 
   &__info {
@@ -78,7 +85,7 @@
     cursor: pointer;
     font-size: 0.9rem;
     transition: background-color 0.2s;
-    color: white;
+    color: var(--primary-color);
 
     &:disabled {
       opacity: 0.6;
@@ -139,10 +146,40 @@
 }
 
 .no-orders {
-  text-align: center;
-  color: var(--primary-color-yellow);
-  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
   padding: 40px 0;
+  text-align: center;
+
+  &__text {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--color-text);
+  }
+
+  &__link {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    background-color: var(--menu-accent);
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--primary-color-yellow);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-dark);
+      outline-offset: 2px;
+    }
+  }
 }
 
 @media (max-width: 768px) {

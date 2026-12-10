@@ -2,6 +2,7 @@ import './Account.scss';
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 import { useAuth } from '@/context/useAuth';
 import { deleteOrder, type Order, type OrderItem, subscribeToOrders } from '@/services/orders';
@@ -19,7 +20,12 @@ export default function Account() {
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
 
   const { user } = useAuth();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const dateFormat = new Intl.DateTimeFormat(i18n.language, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
 
   useEffect(() => {
     if (!user?.email) return;
@@ -45,6 +51,7 @@ export default function Account() {
       setDeletingId(null);
     }
   };
+
   const handleStartConfirm = (orderId: string) => {
     setConfirmingId(orderId);
     setDeleteErrorId(null);
@@ -57,7 +64,7 @@ export default function Account() {
 
   const renderOrder = (order: Order) => {
     const orderDate = order.createdAt
-      ? new Date(order.createdAt.seconds * 1000).toLocaleString()
+      ? dateFormat.format(new Date(order.createdAt.seconds * 1000))
       : t('account.noDate');
     const isConfirming = confirmingId === order.orderId;
     const isDeleting = deletingId === order.orderId;
@@ -65,23 +72,18 @@ export default function Account() {
 
     return (
       <div key={order.orderId} className="order-card">
-        <h3 className="order-card__title">
-          {t('account.orderFrom')}: {order.email}
-        </h3>
-        <p className="order-card__info">
-          <strong>{t('account.date')}:</strong> {orderDate}
-        </p>
+        <h2 className="order-card__title">{t('account.orderOf', { date: orderDate })}</h2>
         <p className="order-card__info">
           <strong>{t('account.totalPrice')}:</strong> {formatPrice(order.totalPrice || 0)}
         </p>
         <p className="order-card__info">
           <strong>{t('account.totalItems')}:</strong> {order.totalItems || 0}
         </p>
-        <h4>{t('account.items')}:</h4>
+        <h3 className="order-card__subtitle">{t('account.items')}:</h3>
         <ul className="order-card__items">
           {order.items && order.items.length > 0 ? (
             order.items.map((item: OrderItem, itemIndex: number) => (
-              <li key={itemIndex} className="order-card__item-detail">
+              <li key={item.id ?? itemIndex} className="order-card__item-detail">
                 <p>
                   {item.desc} (x{item.quantity}) - {formatPrice(item.price || 0)}{' '}
                   {t('account.each')}
@@ -129,7 +131,6 @@ export default function Account() {
             {t('account.deleteError')}
           </p>
         )}
-        <hr className="order-card__divider" />
       </div>
     );
   };
@@ -138,8 +139,23 @@ export default function Account() {
   const renderOrders = () => {
     if (loadError) return <p role="alert">{t('account.loadError')}</p>;
     if (orders === null) return <p role="status">{t('common.loading')}</p>;
-    if (orders.length === 0) return <p className="no-orders">{t('account.noOrders')}</p>;
-    return orders.map(renderOrder);
+    if (orders.length === 0) {
+      return (
+        <div className="no-orders">
+          <p className="no-orders__text">{t('account.noOrders')}</p>
+          <Link to="/happy-customer" className="no-orders__link">
+            {t('account.shopLink')}
+          </Link>
+        </div>
+      );
+    }
+
+    // newest first; orders without a date go to the end
+    const sortedOrders = [...orders].sort(
+      (a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0),
+    );
+
+    return sortedOrders.map(renderOrder);
   };
 
   return (

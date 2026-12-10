@@ -182,12 +182,11 @@
     "title": "Your Account",
     "desc": "Your Orders",
     "button": "Delete Order",
-    "orderFrom": "Order From",
-    "date": "Date",
+    "orderOf": "Order of {{date}}",
     "totalPrice": "Total Price",
     "totalItems": "Total Goods",
     "items": "Goods",
-    "noOrders": "No order found for your account.",
+    "noOrders": "You have no orders yet.",
     "noItems": "No items found for this order.",
     "each": "each",
     "noDate": "N/A",
@@ -196,7 +195,8 @@
     "confirmButton": "Delete",
     "cancelButton": "Cancel",
     "deleting": "Deleting…",
-    "deleteError": "Couldn't delete the order. Please try again."
+    "deleteError": "Couldn't delete the order. Please try again.",
+    "shopLink": "Go to shop"
   },
   "login": {
     "title": "Log in to your account",
