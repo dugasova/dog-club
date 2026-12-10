@@ -2,9 +2,9 @@ import {
   arrayUnion,
   doc,
   onSnapshot,
+  runTransaction,
   setDoc,
   type Unsubscribe,
-  updateDoc,
 } from 'firebase/firestore';
 
 import { db } from '../firestore';
@@ -46,15 +46,23 @@ export const placeOrder = (order: NewOrder) =>
 export const subscribeToOrders = (
   email: string,
   onChange: (orders: Order[]) => void,
+  onError: (error: Error) => void,
 ): Unsubscribe =>
-  onSnapshot(doc(db, 'users', email), (snapshot) => {
-    onChange(snapshot.data()?.savedFood || []);
-  });
+  onSnapshot(
+    doc(db, 'users', email),
+    (snapshot) => {
+      onChange(snapshot.data()?.savedFood || []);
+    },
+    onError,
+  );
 
-export const deleteOrder = (email: string, orders: Order[], orderId: string) => {
-  const remainingOrders = orders.filter((order) => order.orderId !== orderId);
-  return updateDoc(doc(db, 'users', email), { savedFood: remainingOrders });
-};
+export const deleteOrder = (email: string, orderId: string) =>
+  runTransaction(db, async (tx) => {
+    const ref = doc(db, 'users', email);
+    const snapshot = await tx.get(ref);
+    const orders: Order[] = snapshot.data()?.savedFood ?? [];
+    tx.update(ref, { savedFood: orders.filter((order) => order.orderId !== orderId) });
+  });
 
 export const createUserDocument = (email: string) =>
   setDoc(doc(db, 'users', email), { savedFood: [] });

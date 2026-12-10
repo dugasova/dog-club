@@ -3,20 +3,29 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { NewOrder, Order } from './orders';
 import { deleteOrder, placeOrder, subscribeToOrders } from './orders';
 
-const { mockDoc, mockOnSnapshot, mockUpdateDoc, mockSetDoc, mockArrayUnion, mockUnsubscribe } =
-  vi.hoisted(() => ({
-    mockDoc: vi.fn(),
-    mockOnSnapshot: vi.fn(),
-    mockUpdateDoc: vi.fn(),
-    mockArrayUnion: vi.fn(),
-    mockUnsubscribe: vi.fn(),
-    mockSetDoc: vi.fn(),
-  }));
+const {
+  mockDoc,
+  mockOnSnapshot,
+  mockRunTransaction,
+  mockSetDoc,
+  mockArrayUnion,
+  mockUnsubscribe,
+  mockTx,
+} = vi.hoisted(() => ({
+  mockDoc: vi.fn(),
+  mockOnSnapshot: vi.fn(),
+  mockRunTransaction: vi.fn(),
+  mockArrayUnion: vi.fn(),
+  mockUnsubscribe: vi.fn(),
+  mockSetDoc: vi.fn(),
+  // fake transaction handed to the runTransaction callback
+  mockTx: { get: vi.fn(), update: vi.fn() },
+}));
 
 vi.mock('firebase/firestore', () => ({
   doc: mockDoc,
   onSnapshot: mockOnSnapshot,
-  updateDoc: mockUpdateDoc,
+  runTransaction: mockRunTransaction,
   arrayUnion: mockArrayUnion,
   setDoc: mockSetDoc,
 }));
@@ -39,7 +48,9 @@ const order = (overrides: Partial<Order> = {}): Order => ({
 beforeEach(() => {
   vi.clearAllMocks();
   mockDoc.mockReturnValue(docRef);
-  mockUpdateDoc.mockResolvedValue(undefined);
+  mockRunTransaction.mockImplementation(
+    (_db: unknown, updateFn: (tx: typeof mockTx) => Promise<unknown>) => updateFn(mockTx),
+  );
   mockArrayUnion.mockImplementation((data: unknown) => ({ __arrayUnion: data }));
   mockOnSnapshot.mockImplementation(() => mockUnsubscribe);
 });
@@ -80,16 +91,27 @@ describe('placeOrder', () => {
 
 describe('subscribeToOrders', () => {
   it('subscribes to the correct Firestore document path', () => {
-    subscribeToOrders('user@example.com', vi.fn());
+    subscribeToOrders('user@example.com', vi.fn(), vi.fn());
 
     expect(mockDoc).toHaveBeenCalledWith({}, 'users', 'user@example.com');
-    expect(mockOnSnapshot).toHaveBeenCalledWith(docRef, expect.any(Function));
+    expect(mockOnSnapshot).toHaveBeenCalledWith(docRef, expect.any(Function), expect.any(Function));
+  });
+
+  it('passes onError to onSnapshot so listener errors reach the caller', () => {
+    const onError = vi.fn();
+    subscribeToOrders('user@example.com', vi.fn(), onError);
+
+    const errorCb = mockOnSnapshot.mock.calls[0][2] as (e: Error) => void;
+    const error = new Error('permission-denied');
+    errorCb(error);
+
+    expect(onError).toHaveBeenCalledWith(error);
   });
 
   it('calls onChange with savedFood orders when the snapshot contains data', () => {
     const onChange = vi.fn();
     const orders = [order({ orderId: 'order-1' }), order({ orderId: 'order-2' })];
-    subscribeToOrders('user@example.com', onChange);
+    subscribeToOrders('user@example.com', onChange, vi.fn());
 
     const snapshotCb = mockOnSnapshot.mock.calls[0][1] as (s: unknown) => void;
     snapshotCb({ data: () => ({ savedFood: orders }) });
@@ -99,7 +121,7 @@ describe('subscribeToOrders', () => {
 
   it('calls onChange with an empty array when savedFood is missing', () => {
     const onChange = vi.fn();
-    subscribeToOrders('user@example.com', onChange);
+    subscribeToOrders('user@example.com', onChange, vi.fn());
 
     const snapshotCb = mockOnSnapshot.mock.calls[0][1] as (s: unknown) => void;
     snapshotCb({ data: () => ({}) });
@@ -108,49 +130,69 @@ describe('subscribeToOrders', () => {
   });
 
   it('returns the unsubscribe function from onSnapshot', () => {
-    const unsubscribe = subscribeToOrders('user@example.com', vi.fn());
+    const unsubscribe = subscribeToOrders('user@example.com', vi.fn(), vi.fn());
 
     expect(unsubscribe).toBe(mockUnsubscribe);
   });
 });
 
 describe('deleteOrder', () => {
-  it('writes to the correct Firestore document path', async () => {
-    await deleteOrder('user@example.com', [order()], order().orderId);
+  // what Firestore holds at the moment the transaction reads the document
+  const storedOrders = (orders: Order[] | undefined) =>
+    mockTx.get.mockResolvedValue({
+      data: () => (orders === undefined ? undefined : { savedFood: orders }),
+    });
 
+  it('runs a transaction on the user document', async () => {
+    storedOrders([order()]);
+
+    await deleteOrder('user@example.com', 'order-1');
+
+    expect(mockRunTransaction).toHaveBeenCalledWith({}, expect.any(Function));
     expect(mockDoc).toHaveBeenCalledWith({}, 'users', 'user@example.com');
+    expect(mockTx.get).toHaveBeenCalledWith(docRef);
   });
 
-  it('removes only the target order when two orders share the same timestamp', async () => {
-    const sameTime = { seconds: 100, nanoseconds: 0 };
-    const keep = order({ orderId: 'keep', createdAt: sameTime });
-    const remove = order({ orderId: 'remove', createdAt: sameTime });
+  it('removes only the target order and keeps the rest', async () => {
+    const keep = order({ orderId: 'keep' });
+    const remove = order({ orderId: 'remove' });
+    storedOrders([keep, remove]);
 
-    await deleteOrder('user@example.com', [keep, remove], remove.orderId);
+    await deleteOrder('user@example.com', 'remove');
 
-    expect(mockUpdateDoc).toHaveBeenCalledWith(docRef, { savedFood: [keep] });
+    expect(mockTx.update).toHaveBeenCalledWith(docRef, { savedFood: [keep] });
   });
 
-  it('removes the target order and saves the remainder', async () => {
-    const keep = order({ orderId: 'keep', createdAt: { seconds: 200, nanoseconds: 0 } });
-    const remove = order({ orderId: 'remove', createdAt: { seconds: 100, nanoseconds: 0 } });
+  it('keeps an order that was added elsewhere after the page loaded', async () => {
+    // the page only knew about "remove"; "fromOtherTab" exists only in Firestore
+    const remove = order({ orderId: 'remove' });
+    const fromOtherTab = order({ orderId: 'fromOtherTab' });
+    storedOrders([remove, fromOtherTab]);
 
-    await deleteOrder('user@example.com', [keep, remove], remove.orderId);
+    await deleteOrder('user@example.com', 'remove');
 
-    expect(mockUpdateDoc).toHaveBeenCalledWith(docRef, { savedFood: [keep] });
+    expect(mockTx.update).toHaveBeenCalledWith(docRef, { savedFood: [fromOtherTab] });
   });
 
   it('saves an empty array when deleting the only order', async () => {
-    const only = order();
+    storedOrders([order()]);
 
-    await deleteOrder('user@example.com', [only], only.orderId);
+    await deleteOrder('user@example.com', 'order-1');
 
-    expect(mockUpdateDoc).toHaveBeenCalledWith(docRef, { savedFood: [] });
+    expect(mockTx.update).toHaveBeenCalledWith(docRef, { savedFood: [] });
   });
 
-  it('returns the promise from updateDoc', () => {
-    const result = deleteOrder('user@example.com', [order()], order().orderId);
+  it('saves an empty array when the document has no orders', async () => {
+    storedOrders(undefined);
 
-    expect(result).toBe(mockUpdateDoc.mock.results[0].value);
+    await deleteOrder('user@example.com', 'order-1');
+
+    expect(mockTx.update).toHaveBeenCalledWith(docRef, { savedFood: [] });
+  });
+
+  it('rejects when the transaction fails', async () => {
+    mockRunTransaction.mockRejectedValueOnce(new Error('network'));
+
+    await expect(deleteOrder('user@example.com', 'order-1')).rejects.toThrow('network');
   });
 });
