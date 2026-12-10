@@ -4,14 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
+import { useOrders } from '@/components/Account/useOrders';
 import { useAuth } from '@/context/useAuth';
-import { deleteOrder, type Order, type OrderItem, subscribeToOrders } from '@/services/orders';
+import { deleteOrder, type Order, type OrderItem } from '@/services/orders';
 import { formatPrice } from '@/utils/formatPrice';
 
 export default function Account() {
-  // null while the first snapshot hasn't arrived yet
-  const [orders, setOrders] = useState<Order[] | null>(null);
-  const [loadError, setLoadError] = useState(false);
   const [confirmingId, setConfirmingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [deleteErrorId, setDeleteErrorId] = useState<string | null>(null);
@@ -20,17 +18,13 @@ export default function Account() {
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
 
   const { user } = useAuth();
+  const { orders, loadError } = useOrders(user?.email);
   const { t, i18n } = useTranslation();
 
   const dateFormat = new Intl.DateTimeFormat(i18n.language, {
     dateStyle: 'medium',
     timeStyle: 'short',
   });
-
-  useEffect(() => {
-    if (!user?.email) return;
-    return subscribeToOrders(user.email, setOrders, () => setLoadError(true));
-  }, [user?.email]);
 
   // the clicked button disappears, so move focus to the safe choice
   useEffect(() => {
@@ -151,11 +145,8 @@ export default function Account() {
     }
 
     // newest first; orders without a date go to the end
-    const sortedOrders = [...orders].sort(
-      (a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0),
-    );
 
-    return sortedOrders.map(renderOrder);
+    return orders.map(renderOrder);
   };
 
   return (
