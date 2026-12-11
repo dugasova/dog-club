@@ -1,0 +1,22 @@
+// Layout breakpoints shared by all components.
+// Use the mixins instead of writing @media by hand, so "from" and "below"
+// for the same breakpoint can never overlap.
+
+$tablet: 768px; // 2 → 3 columns, wider paddings
+$nav: 900px; // header switches from the burger menu to the full nav
+$desktop: 1024px; // 4 columns, widest layout
+
+// From this width up: @include from($tablet) { ... }
+@mixin from($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+// Below this width: @include below($tablet) { ... }
+// .02px instead of 1px, so a zoomed window at e.g. 767.5px still matches one side
+@mixin below($bp) {
+  @media (max-width: ($bp - 0.02px)) {
+    @content;
+  }
+}

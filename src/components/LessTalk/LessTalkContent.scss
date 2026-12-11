@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 .lesstalk-page {
   position: relative;
   background: url('../../assets/background/firstbg.svg') no-repeat center/cover;
@@ -99,7 +101,7 @@
   }
 }
 
-@media (min-width: 768px) {
+@include from($tablet) {
   .lesstalk-page {
     &__hero {
       flex-direction: row;

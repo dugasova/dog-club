@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 .sorting {
   position: fixed;
   top: 0;
@@ -30,7 +32,7 @@
     border-radius: 40px;
     padding: 40px;
     position: relative;
-    @media (min-width: 768px) {
+    @include from($tablet) {
       width: 500px;
     }
     /* Establish stacking context */

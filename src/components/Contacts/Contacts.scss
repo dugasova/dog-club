@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 .contacts {
   padding: 4rem 1rem;
   background-color: var(--color-bg-surface);
@@ -32,7 +34,7 @@
     justify-content: center;
     gap: 3rem;
 
-    @media (min-width: 768px) {
+    @include from($tablet) {
       justify-content: space-around;
     }
   }
@@ -43,7 +45,7 @@
     margin-bottom: 1.5rem;
     text-align: center;
 
-    @media (min-width: 768px) {
+    @include from($tablet) {
       text-align: left;
     }
   }
@@ -92,7 +94,7 @@
     gap: 1.5rem;
     margin-top: 1.5rem;
 
-    @media (min-width: 768px) {
+    @include from($tablet) {
       justify-content: flex-start;
     }
 

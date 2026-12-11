@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 .account {
   &-container {
     max-width: 900px;
@@ -182,7 +184,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@include below($tablet) {
   .account-container {
     padding: 16px 12px;
   }
