@@ -68,4 +68,14 @@ describe('MobileMenu', () => {
 
     await expect(user.click(screen.getByRole('button'))).resolves.not.toThrow();
   });
+
+  it('opens social links in a new tab safely', () => {
+    renderMenu();
+
+    for (const name of ['Instagram', 'Facebook']) {
+      const link = screen.getByRole('link', { name });
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+  });
 });
