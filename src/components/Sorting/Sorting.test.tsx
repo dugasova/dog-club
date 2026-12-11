@@ -22,7 +22,7 @@ describe('Sorting', () => {
   });
 
   it('renders the sorting title and all options', () => {
-    render(<Sorting handleClick={vi.fn()} />);
+    render(<Sorting onClose={vi.fn()} />);
 
     expect(screen.getByRole('heading', { name: 'sorting.title' })).toBeInTheDocument();
     expect(screen.getByText('sorting.options.Cheaper first')).toBeInTheDocument();
@@ -31,7 +31,7 @@ describe('Sorting', () => {
 
   it('marks the active sort option', () => {
     sortOption = 'By name';
-    render(<Sorting handleClick={vi.fn()} />);
+    render(<Sorting onClose={vi.fn()} />);
 
     expect(screen.getByText('sorting.options.By name').closest('li')).toHaveClass(
       'sorting-item--active',
@@ -42,33 +42,71 @@ describe('Sorting', () => {
   });
 
   it('selects an option and closes the panel when an item is clicked', async () => {
-    const handleClick = vi.fn();
+    const onClose = vi.fn();
     const user = userEvent.setup();
-    render(<Sorting handleClick={handleClick} />);
+    render(<Sorting onClose={onClose} />);
 
     await user.click(screen.getByText('sorting.options.Cheaper first'));
 
     expect(setSortOption).toHaveBeenCalledWith('Cheaper first');
-    expect(handleClick).toHaveBeenCalledTimes(1);
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   it('closes the panel when clicking outside the sorting list', async () => {
-    const handleClick = vi.fn();
+    const onClose = vi.fn();
     const user = userEvent.setup();
-    render(<Sorting handleClick={handleClick} />);
+    render(<Sorting onClose={onClose} />);
 
     await user.click(screen.getByRole('heading', { name: 'sorting.title' }).closest('.sorting')!);
 
-    expect(handleClick).toHaveBeenCalledTimes(1);
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   it('does not close the panel when clicking inside the sorting list', async () => {
-    const handleClick = vi.fn();
+    const onClose = vi.fn();
     const user = userEvent.setup();
-    render(<Sorting handleClick={handleClick} />);
+    render(<Sorting onClose={onClose} />);
 
     await user.click(screen.getByRole('heading', { name: 'sorting.title' }));
 
-    expect(handleClick).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('is announced as a modal dialog labelled by its title', () => {
+    render(<Sorting onClose={vi.fn()} />);
+
+    const dialog = screen.getByRole('dialog', { name: 'sorting.title' });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(screen.getByRole('heading', { level: 2, name: 'sorting.title' })).toBeInTheDocument();
+  });
+
+  it('marks only the active option with aria-current', () => {
+    sortOption = 'By name';
+    render(<Sorting onClose={vi.fn()} />);
+
+    expect(screen.getByRole('button', { name: 'sorting.options.By name' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: 'sorting.options.Popularity' })).not.toHaveAttribute(
+      'aria-current',
+    );
+  });
+
+  it('moves focus to the active option when it opens', () => {
+    sortOption = 'Cheaper first';
+    render(<Sorting onClose={vi.fn()} />);
+
+    expect(screen.getByRole('button', { name: 'sorting.options.Cheaper first' })).toHaveFocus();
+  });
+
+  it('closes on Escape', async () => {
+    const onClose = vi.fn();
+    const user = userEvent.setup();
+    render(<Sorting onClose={onClose} />);
+
+    await user.keyboard('{Escape}');
+
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

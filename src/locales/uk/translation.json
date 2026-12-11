@@ -177,7 +177,8 @@
     "code": "код",
     "notFound": "Нічого не знайдено за запитом «{{query}}»",
     "placeholder": "Пошук їжі...",
-    "pageTitle": "Харчування"
+    "pageTitle": "Харчування",
+    "searchLabel": "Пошук корму"
   },
   "account": {
     "title": "Ваш обліковий запис",

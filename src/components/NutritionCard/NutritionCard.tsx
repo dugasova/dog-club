@@ -21,17 +21,15 @@ export default function NutritionCard({ card }: NutritionCardProps) {
     dispatch({ type: 'ADD_ITEM', item: { ...card, name: card.desc } });
   };
   return (
-    <li className="nutri-card-item" key={card.code}>
-      <p>
-        <img className="nutri-card-img" src={card.imgSrc} alt="nutrition card" />
-      </p>
+    <li className="nutri-card-item">
+      <img className="nutri-card-img" src={card.imgSrc} alt="" />
       <p className="nutri-card__code">
         {t('nutrition.code')}: {card.code}
       </p>
       <RatingStars rating={card.rating} className="nutri-card__stars" />
       <p className="nutri-card__description">{card.desc}</p>
       <p className="nutri-card__price">{formatPrice(card.price)}</p>
-      <button className="nutri-card__btn" onClick={handleAddToCart}>
+      <button className="nutri-card__btn" type="button" onClick={handleAddToCart}>
         {t('nutrition.buy')}
       </button>
     </li>

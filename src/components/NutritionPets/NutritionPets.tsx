@@ -1,6 +1,6 @@
 import './NutritionPets.scss';
 
-import { type ChangeEvent, useMemo, useState } from 'react';
+import { type ChangeEvent, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useNutrition } from '@/context/useNutrition';
@@ -15,8 +15,9 @@ const SortingArrow = '/icons/sorting-arrow.svg';
 const PAGE_SIZE = 8;
 
 export default function NutritionPets() {
+  const sortButtonRef = useRef<HTMLButtonElement>(null);
   const [displayCount, setDisplayCount] = useState(PAGE_SIZE);
-  const [sort, setSort] = useState(false);
+  const [isSortOpen, setIsSortOpen] = useState(false);
   const [search, setSearch] = useState('');
   const { cardsData, sortOption } = useNutrition();
   const { t } = useTranslation();
@@ -37,8 +38,12 @@ export default function NutritionPets() {
   const handleShowLess = () => setDisplayCount((prev) => Math.max(PAGE_SIZE, prev - PAGE_SIZE));
   const visibleCards = searchList.slice(0, displayCount);
 
-  const handleClick = () => {
-    setSort((prev) => !prev);
+  const openSort = () => setIsSortOpen(true);
+
+  // the dialog is about to disappear, so give focus back to the button that opened it
+  const closeSort = () => {
+    setIsSortOpen(false);
+    sortButtonRef.current?.focus();
   };
 
   // a new query starts from the first page again
@@ -53,8 +58,16 @@ export default function NutritionPets() {
         <h1 className="nutri-title">{t('nutrition.pageTitle')}</h1>
         <div className="nutri-sort">
           <NutritionSearch search={search} onSearchChange={handleSearchChange} />
-          <button className="nutri-sorting__btn" onClick={handleClick}>
-            <img className="nutri-sorting__arrow" src={SortingArrow} alt="sorting arrow" />
+          <button
+            type="button"
+            ref={sortButtonRef}
+            className="nutri-sorting__btn"
+            onClick={openSort}
+            aria-label={t('sorting.title')}
+            aria-haspopup="dialog"
+            aria-expanded={isSortOpen}
+          >
+            <img className="nutri-sorting__arrow" src={SortingArrow} alt="" />
           </button>
           <p className="nutri-sorting__description">{t(`sorting.options.${sortOption}`)}</p>
         </div>
@@ -83,7 +96,7 @@ export default function NutritionPets() {
               </button>
             )}
           </div>
-          <div>{sort && <Sorting handleClick={handleClick} />}</div>
+          {isSortOpen && <Sorting onClose={closeSort} />}
         </div>
       </div>
     </div>

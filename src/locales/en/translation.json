@@ -177,7 +177,8 @@
     "code": "code",
     "notFound": "No results found for “{{query}}”",
     "placeholder": "Search food...",
-    "pageTitle": "Nutrition"
+    "pageTitle": "Nutrition",
+    "searchLabel": "Search food"
   },
   "account": {
     "title": "Your Account",

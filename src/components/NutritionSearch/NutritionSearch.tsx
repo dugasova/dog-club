@@ -13,9 +13,10 @@ export default function NutritionSearch({ search, onSearchChange }: NutritionSea
   return (
     <input
       id="search"
-      type="text"
+      type="search"
       className="nutrition-search"
       placeholder={t('nutrition.placeholder')}
+      aria-label={t('nutrition.searchLabel')}
       value={search}
       onChange={onSearchChange}
     />
