@@ -1,9 +1,6 @@
-import { useState } from 'react';
-const Logo = '/icons/logo.svg';
-const BasketImg = '/icons/basket.svg';
-const Hamburger = '/icons/hamburger.svg';
 import './Header.scss';
 
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -14,6 +11,10 @@ import { selectTotalItems } from '@/store/cart/selectors';
 import LanguageButton from '../LanguageButton/LanguageButton';
 import Menu from '../Menu/Menu';
 import MobileMenu from '../MobileMenu/MobileMenu';
+
+const Logo = '/icons/logo.svg';
+const BasketImg = '/icons/basket.svg';
+const Hamburger = '/icons/hamburger.svg';
 
 interface HeaderProps {
   onContactUsClick: () => void;
@@ -125,6 +126,16 @@ export default function Header({ onContactUsClick }: HeaderProps) {
           <MobileMenu onClose={closeMobileMenu}>
             {renderAuth(closeMobileMenu)}
             <LanguageButton />
+            <button
+              type="button"
+              className="mobile-menu-contact"
+              onClick={() => {
+                closeMobileMenu();
+                onContactUsClick();
+              }}
+            >
+              {t('header.contactUs')}
+            </button>
           </MobileMenu>
         )}
       </div>

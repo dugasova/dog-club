@@ -11,13 +11,12 @@ export default function Layout() {
 
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
-  const toggleContactModal = () => {
-    setIsContactModalOpen((prev) => !prev);
-  };
+  const openContactModal = () => setIsContactModalOpen(true);
+  const closeContactModal = () => setIsContactModalOpen(false);
 
   return (
     <>
-      <Header onContactUsClick={toggleContactModal} />
+      <Header onContactUsClick={openContactModal} />
       <main>
         <Suspense fallback={<p role="status">{t('common.loading')}</p>}>
           <Outlet />
@@ -27,7 +26,7 @@ export default function Layout() {
       <footer>
         <Footer />
       </footer>
-      <ContactModal isOpen={isContactModalOpen} onClose={toggleContactModal} />
+      <ContactModal isOpen={isContactModalOpen} onClose={closeContactModal} />
     </>
   );
 }
