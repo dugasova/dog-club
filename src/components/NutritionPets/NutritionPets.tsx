@@ -1,26 +1,28 @@
 import './NutritionPets.scss';
 
-import React, { useState } from 'react';
-
-import NutritionCard from '../NutritionCard/NutritionCard';
-const SortingArrow = '/icons/sorting-arrow.svg';
+import { type ChangeEvent, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useNutrition } from '@/context/useNutrition';
-import useNutriSearch from '@/hooks/useNutriSearch';
-import { SearchActionType } from '@/store/search/action';
+import { searchCards } from '@/utils/searchCards';
 
+import NutritionCard from '../NutritionCard/NutritionCard';
 import NutritionSearch from '../NutritionSearch/NutritionSearch';
 import Sorting from '../Sorting/Sorting';
 
+const SortingArrow = '/icons/sorting-arrow.svg';
+// cards shown at first and added by each "Show more"; a multiple of the 4-column grid
+const PAGE_SIZE = 8;
+
 export default function NutritionPets() {
-  const INITIAL_DISPLAY_COUNT = 8;
-  const [displayCount, setDisplayCount] = useState(INITIAL_DISPLAY_COUNT);
-  const [sort, setSort] = useState(false);
+  const sortButtonRef = useRef<HTMLButtonElement>(null);
+  const [displayCount, setDisplayCount] = useState(PAGE_SIZE);
+  const [isSortOpen, setIsSortOpen] = useState(false);
+  const [search, setSearch] = useState('');
   const { cardsData, sortOption } = useNutrition();
   const { t } = useTranslation();
 
-  const translatedCards = React.useMemo(
+  const translatedCards = useMemo(
     () =>
       cardsData.map((card) => ({
         ...card,
@@ -29,41 +31,51 @@ export default function NutritionPets() {
     [cardsData, t],
   );
 
-  const { stateSearch, dispatchSearch } = useNutriSearch(translatedCards);
+  // derived on every change, so it can never be out of sync with the query or the language
+  const searchList = useMemo(() => searchCards(translatedCards, search), [translatedCards, search]);
 
-  const handleShowMore = () => {
-    setDisplayCount((prevCount) => prevCount + 6);
-  };
-  const handleShowLess = () => {
-    setDisplayCount((prev) => Math.max(INITIAL_DISPLAY_COUNT, prev - 6));
-  };
-  const visibleCards = stateSearch.searchList.slice(0, displayCount);
+  const handleShowMore = () => setDisplayCount((prev) => prev + PAGE_SIZE);
+  const handleShowLess = () => setDisplayCount((prev) => Math.max(PAGE_SIZE, prev - PAGE_SIZE));
+  const visibleCards = searchList.slice(0, displayCount);
 
-  const handleClick = () => {
-    setSort((prev) => !prev);
+  const openSort = () => setIsSortOpen(true);
+
+  // the dialog is about to disappear, so give focus back to the button that opened it
+  const closeSort = () => {
+    setIsSortOpen(false);
+    sortButtonRef.current?.focus();
+  };
+
+  // a new query starts from the first page again
+  const handleSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setSearch(e.target.value);
+    setDisplayCount(PAGE_SIZE);
   };
 
   return (
     <div className="nutri">
       <div className="container">
-        <h1 className="nutri-title">Nutrition</h1>
+        <h1 className="nutri-title">{t('nutrition.pageTitle')}</h1>
         <div className="nutri-sort">
-          <NutritionSearch
-            search={stateSearch.search}
-            onSearchChange={(e) =>
-              dispatchSearch({ type: SearchActionType.SEARCH_SET, payload: e.target.value })
-            }
-          />
-          <button className="nutri-sorting__btn" onClick={handleClick}>
-            <img className="nutri-sorting__arrow" src={SortingArrow} alt="sorting arrow" />
+          <NutritionSearch search={search} onSearchChange={handleSearchChange} />
+          <button
+            type="button"
+            ref={sortButtonRef}
+            className="nutri-sorting__btn"
+            onClick={openSort}
+            aria-label={t('sorting.title')}
+            aria-haspopup="dialog"
+            aria-expanded={isSortOpen}
+          >
+            <img className="nutri-sorting__arrow" src={SortingArrow} alt="" />
           </button>
           <p className="nutri-sorting__description">{t(`sorting.options.${sortOption}`)}</p>
         </div>
 
         <div className="nutri-card">
-          {stateSearch.searchList.length === 0 && stateSearch.search.length > 0 ? (
+          {searchList.length === 0 && search.length > 0 ? (
             <p className="nutri-card__not-found">
-              {t('nutrition.found')} "{stateSearch.search}"
+              {t('nutrition.notFound', { query: search.trim() })}
             </p>
           ) : (
             <ul className="nutri-card-list">
@@ -73,18 +85,18 @@ export default function NutritionPets() {
             </ul>
           )}
           <div className="nutri-display-buttons">
-            {displayCount < stateSearch.searchList.length && (
+            {displayCount < searchList.length && (
               <button className="nutri-button" onClick={handleShowMore}>
                 {t('nutrition.more')}
               </button>
             )}
-            {displayCount > INITIAL_DISPLAY_COUNT && (
+            {displayCount > PAGE_SIZE && (
               <button className="nutri-button" onClick={handleShowLess}>
                 {t('nutrition.less')}
               </button>
             )}
           </div>
-          <div>{sort && <Sorting handleClick={handleClick} />}</div>
+          {isSortOpen && <Sorting onClose={closeSort} />}
         </div>
       </div>
     </div>

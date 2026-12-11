@@ -1,31 +1,39 @@
 import './Sorting.scss';
 
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type SortOption, useNutrition } from '@/context/useNutrition';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 type SortingProps = {
-  handleClick: () => void;
+  onClose: () => void;
 };
 
 const SortingBtn = '/icons/sortblack.svg';
-export default function Sorting({ handleClick }: SortingProps) {
-  useEscapeKey(handleClick);
+
+const sortingItems: SortOption[] = [
+  'Popularity',
+  'Cheaper first',
+  'More expensive first',
+  'By name',
+  'New ones first',
+];
+
+export default function Sorting({ onClose }: SortingProps) {
+  useEscapeKey(onClose);
   const { sortOption, setSortOption } = useNutrition();
   const { t } = useTranslation();
+  const activeOptionRef = useRef<HTMLButtonElement>(null);
 
-  const sortingItems: SortOption[] = [
-    'Popularity',
-    'Cheaper first',
-    'More expensive first',
-    'By name',
-    'New ones first',
-  ];
+  // start keyboard users on the option that is already selected
+  useEffect(() => {
+    activeOptionRef.current?.focus();
+  }, []);
 
   const handleSortItemClick = (item: SortOption) => {
     setSortOption(item);
-    handleClick();
+    onClose();
   };
 
   return (
@@ -33,27 +41,36 @@ export default function Sorting({ handleClick }: SortingProps) {
       className="sorting"
       role="presentation"
       onClick={(e) => {
-        if (e.target === e.currentTarget) handleClick();
+        if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="sorting-backdrop">
-        <h3 className="sorting-title">{t('sorting.title')}</h3>
+      <div
+        className="sorting-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sorting-title"
+      >
+        <h2 id="sorting-title" className="sorting-title">
+          {t('sorting.title')}
+        </h2>
         <ul className="sorting-list">
-          {sortingItems.map((item) => (
-            <li
-              key={item}
-              className={`sorting-item ${item === sortOption ? 'sorting-item--active' : ''}`}
-            >
-              <button
-                type="button"
-                className="sorting__btn"
-                onClick={() => handleSortItemClick(item)}
-              >
-                {t(`sorting.options.${item}`)}
-                <img src={SortingBtn} alt="" className="sorting__img" />
-              </button>
-            </li>
-          ))}
+          {sortingItems.map((item) => {
+            const isActive = item === sortOption;
+            return (
+              <li key={item} className={`sorting-item ${isActive ? 'sorting-item--active' : ''}`}>
+                <button
+                  type="button"
+                  ref={isActive ? activeOptionRef : undefined}
+                  className="sorting__btn"
+                  aria-current={isActive ? 'true' : undefined}
+                  onClick={() => handleSortItemClick(item)}
+                >
+                  {t(`sorting.options.${item}`)}
+                  <img src={SortingBtn} alt="" className="sorting__img" />
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </div>

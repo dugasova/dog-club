@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
 import React, { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { CardData as InitialCardData } from '../data';
 import { NutritionContext, type SortOption } from './useNutrition';
 
 export const NutritionProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [sortOption, setSortOption] = useState<SortOption>('Popularity');
+  const { t, i18n } = useTranslation();
 
   const cardsData = useMemo(() => {
     const sortedData = [...InitialCardData];
@@ -21,7 +23,7 @@ export const NutritionProvider: React.FC<{ children: ReactNode }> = ({ children 
         sortedData.sort((a, b) => b.price - a.price);
         break;
       case 'By name':
-        sortedData.sort((a, b) => a.desc.localeCompare(b.desc));
+        sortedData.sort((a, b) => t(a.desc).localeCompare(t(b.desc), i18n.language));
         break;
       case 'New ones first':
         sortedData.sort((a, b) => b.id - a.id);
@@ -30,7 +32,7 @@ export const NutritionProvider: React.FC<{ children: ReactNode }> = ({ children 
         break;
     }
     return sortedData;
-  }, [sortOption]);
+  }, [sortOption, t, i18n.language]);
 
   return (
     <NutritionContext.Provider value={{ cardsData, sortOption, setSortOption }}>

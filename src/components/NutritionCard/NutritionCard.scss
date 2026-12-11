@@ -1,4 +1,8 @@
 .nutri-card {
+  &-img {
+    margin: 12px;
+  }
+
   &-list {
     display: flex;
     flex-wrap: wrap;
@@ -34,11 +38,14 @@
     transition:
       transform 0.3s ease,
       box-shadow 0.3s ease;
-    cursor: pointer;
 
-    &:hover {
-      transform: translateY(-5px) scale(1.02);
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    // the card itself isn't clickable, so the lift is only a mouse hint;
+    // touch screens would keep it "stuck" after a tap
+    @media (hover: hover) {
+      &:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      }
     }
 
     @media (min-width: 768px) {
@@ -77,10 +84,23 @@
     color: var(--primary-color);
     padding: 15px 25px;
     border-radius: 10px;
+    display: inline-grid;
+    max-width: 100%;
     cursor: pointer;
   }
 
-  &__btn:hover {
-    background-color: var(--secondary-yellow-light);
+  &__btn-label {
+    grid-area: 1 / 1;
+
+    // the inactive label still takes up space but is invisible
+    &[aria-hidden='true'] {
+      visibility: hidden;
+    }
+  }
+
+  @media (hover: hover) {
+    &__btn:hover {
+      background-color: var(--secondary-yellow-light);
+    }
   }
 }

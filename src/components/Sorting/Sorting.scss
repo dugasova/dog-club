@@ -9,9 +9,6 @@
   align-items: center;
   z-index: 1000;
   background-color: var(--color-overlay);
-  /* Ensure it's on top */
-  @media (min-width: 768px) {
-  }
 
   &-title {
     font-family: 'Roboto';
@@ -45,13 +42,15 @@
     margin-bottom: 10px;
     color: var(--primary-dark);
 
-    &:hover {
-      color: var(--primary-color-yellow);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--primary-color-yellow);
 
-      .sorting__img {
-        filter: invert(81%) sepia(30%) saturate(692%) hue-rotate(3deg) brightness(102%)
-          contrast(101%);
-        /* --primary-color-yellow */
+        .sorting__img {
+          filter: invert(81%) sepia(30%) saturate(692%) hue-rotate(3deg) brightness(102%)
+            contrast(101%);
+          /* --primary-color-yellow */
+        }
       }
     }
   }
