@@ -4,6 +4,9 @@
   border-radius: 20px;
   position: relative; // For background paw prints
   overflow-y: auto;
+  // The paw prints stick out past the edges (left/right: -30px). With overflow-y: auto
+  // the browser makes overflow-x auto as well, so they caused a horizontal scrollbar.
+  overflow-x: hidden;
   max-width: 500px; // Adjusted for the image design
   width: 90%; // Responsive width
   max-height: 90vh; // Ensure it doesn't exceed viewport height
