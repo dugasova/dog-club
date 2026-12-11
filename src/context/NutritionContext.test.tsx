@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { NutritionProvider } from './NutritionContext';
 import { type SortOption, useNutrition } from './useNutrition';
@@ -14,6 +14,20 @@ const { mockCards } = vi.hoisted(() => ({
 }));
 
 vi.mock('../data', () => ({ CardData: mockCards }));
+
+// per-test translations; anything missing falls back to the key, like i18next does
+let translations: Record<string, string> = {};
+
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({
+    t: (key: string) => translations[key] ?? key,
+    i18n: { language: 'en' },
+  }),
+}));
+
+beforeEach(() => {
+  translations = {};
+});
 
 const sortOptions: SortOption[] = [
   'Popularity',
@@ -78,6 +92,17 @@ describe('NutritionProvider', () => {
     await user.click(screen.getByRole('button', { name: 'By name' }));
 
     expect(screen.getByTestId('order')).toHaveTextContent('2,1,3');
+  });
+
+  it('sorts "By name" using the translated names the user sees', async () => {
+    // untranslated order would be Apple(2), Banana(1), Cherry(3)
+    translations = { 'Apple kibble': 'Zucchini kibble' };
+    const user = userEvent.setup();
+    renderConsumer();
+
+    await user.click(screen.getByRole('button', { name: 'By name' }));
+
+    expect(screen.getByTestId('order')).toHaveTextContent('1,3,2');
   });
 
   it('sorts by id descending for "New ones first"', async () => {

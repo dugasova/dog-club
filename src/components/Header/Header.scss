@@ -2,6 +2,13 @@
 $header-desktop: 900px;
 
 /* Mobile-first header styles */
+.header-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--primary-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
 .header {
   display: flex;
   justify-content: space-between;
@@ -205,18 +212,6 @@ $header-desktop: 900px;
       width: 28px;
       height: 28px;
     }
-  }
-}
-
-/* Sticky header on tablets and desktops (the hamburger itself switches at $header-desktop).
-   Stays above page content but below modals (z-index: 1000) */
-@media (min-width: 768px) {
-  .header-wrapper {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--primary-color);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   }
 }
 
