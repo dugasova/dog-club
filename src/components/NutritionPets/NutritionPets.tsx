@@ -62,7 +62,7 @@ export default function NutritionPets() {
         <div className="nutri-card">
           {searchList.length === 0 && search.length > 0 ? (
             <p className="nutri-card__not-found">
-              {t('nutrition.found')} "{search}"
+              {t('nutrition.notFound', { query: search.trim() })}
             </p>
           ) : (
             <ul className="nutri-card-list">

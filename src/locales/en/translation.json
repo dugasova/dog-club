@@ -175,7 +175,7 @@
     "more": "Show more",
     "less": "Show less",
     "code": "code",
-    "found": "No results found for",
+    "notFound": "No results found for “{{query}}”",
     "placeholder": "Search food...",
     "pageTitle": "Nutrition"
   },
