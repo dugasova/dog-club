@@ -1,12 +1,13 @@
 import './MobileMenu.scss';
 
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router-dom';
+
 const Logo = '/icons/logo.svg';
 const CloseMobile = '/icons/closemobile.svg';
 const Instagram = '/icons/instagram.svg';
 const Facebook = '/icons/facebook.svg';
-import { useTranslation } from 'react-i18next';
 
 interface MobileMenuProps {
   onClose?: () => void;
@@ -26,8 +27,8 @@ export default function MobileMenu({ onClose, children }: MobileMenuProps) {
     <div className="mobile">
       <header className="mobile-menu-header">
         <img src={Logo} alt="logo" className="mobile-menu-logo" />
-        <button className="mobile-menu-close" onClick={() => onClose?.()}>
-          <img src={CloseMobile} alt="close menu" className="mobile-menu-close__icon" />
+        <button className="mobile-menu-close" type="button" onClick={() => onClose?.()}>
+          <img src={CloseMobile} alt={t('common.close')} className="mobile-menu-close__icon" />
         </button>
       </header>
       <nav className="mobile-menu">
@@ -43,10 +44,22 @@ export default function MobileMenu({ onClose, children }: MobileMenuProps) {
       </nav>
       {children && <div className="mobile-menu-actions">{children}</div>}
       <div className="social">
-        <a href="https://www.instagram.com" className="social-link" onClick={() => onClose?.()}>
+        <a
+          href="https://www.instagram.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="social-link"
+          onClick={() => onClose?.()}
+        >
           <img src={Instagram} alt="Instagram" className="social-icon" />
         </a>
-        <a href="https://www.facebook.com" className="social-link" onClick={() => onClose?.()}>
+        <a
+          href="https://www.facebook.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="social-link"
+          onClick={() => onClose?.()}
+        >
           <img src={Facebook} alt="Facebook" className="social-icon" />
         </a>
       </div>
