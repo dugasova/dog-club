@@ -1,4 +1,8 @@
 .nutri-card {
+  &-img {
+    margin: 12px;
+  }
+
   &-list {
     display: flex;
     flex-wrap: wrap;

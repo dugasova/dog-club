@@ -58,4 +58,12 @@ describe('NutritionCard', () => {
       item: { ...card, name: card.desc },
     });
   });
+
+  it('links the buy button to the product name', () => {
+    render(<NutritionCard card={card} />);
+
+    expect(screen.getByRole('button', { name: 'nutrition.buy' })).toHaveAccessibleDescription(
+      'Chicken kibble for dogs',
+    );
+  });
 });
