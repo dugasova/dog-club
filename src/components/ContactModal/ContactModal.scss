@@ -1,4 +1,5 @@
-.contact-modal-backdrop {
+@use '../../styles/breakpoints' as *;
+.modal-backdrop.contact-modal-backdrop {
   background-color: var(--secondary-light);
   padding: 40px;
   border-radius: 20px;
@@ -45,6 +46,9 @@
   .contact-modal-content {
     z-index: 1;
     position: relative; // To ensure z-index applies
+  }
+  @include below($tablet) {
+    padding: 24px 16px;
   }
 }
 
