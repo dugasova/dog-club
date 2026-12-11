@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 .basket-empty {
   display: flex;
   flex-direction: column;
@@ -54,7 +56,7 @@
 }
 
 /* responsive adjustments */
-@media (max-width: 768px) {
+@include below($tablet) {
   .basket-empty {
     padding: 32px 16px;
 
@@ -77,6 +79,7 @@
   }
 }
 
+// one-off: small phones need tighter spacing around the illustration
 @media (max-width: 480px) {
   .basket-empty {
     padding: 24px 12px;

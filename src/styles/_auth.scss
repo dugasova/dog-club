@@ -52,6 +52,7 @@
     }
   }
 
+  // one-off: small phones need tighter padding around the form
   @media (max-width: 480px) {
     padding: 24px 20px;
     gap: 16px;

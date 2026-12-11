@@ -1,5 +1,4 @@
-/* below this width the header collapses into the hamburger menu */
-$header-desktop: 900px;
+@use '../../styles/breakpoints' as *;
 
 /* Mobile-first header styles */
 .header-wrapper {
@@ -151,8 +150,8 @@ $header-desktop: 900px;
   }
 }
 
-/* Below $header-desktop: auth buttons and language switch are shown in the mobile menu */
-@media (max-width: #{$header-desktop - 1px}) {
+/* Below $nav: auth buttons and language switch are shown in the mobile menu */
+@include below($nav) {
   .header > .header-auth,
   .header > .language-button {
     display: none;
@@ -216,7 +215,7 @@ $header-desktop: 900px;
 }
 
 /* Desktop and up */
-@media (min-width: $header-desktop) {
+@include from($nav) {
   .header {
     display: flex;
     justify-content: space-between;

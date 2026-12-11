@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 /* how far the dog sticks out above the footer on small screens */
 $pet-overlap: 110px;
 
@@ -35,7 +37,7 @@ $pet-overlap: 110px;
     display: none;
   }
 
-  @media screen and (min-width: 900px) {
+  @include from($nav) {
     /* the dog sits inside the footer here, so no space is needed above it */
     margin-top: 0;
     padding: 50px;
@@ -115,7 +117,7 @@ $pet-overlap: 110px;
   color: var(--primary-color-yellow);
   margin-bottom: 20px;
 
-  @media screen and (min-width: 768px) {
+  @include from($tablet) {
     max-width: 400px;
 
     .footer {
@@ -138,7 +140,7 @@ $pet-overlap: 110px;
 }
 
 /* Tablet and Mobile-specific adjustments for reordering main footer sections */
-@media screen and (max-width: 899px) {
+@include below($nav) {
   .footer {
     & > .footer-content {
       order: 2;
@@ -175,7 +177,7 @@ $pet-overlap: 110px;
 }
 
 /* Tablet and Desktop specific adjustments to show/hide logos */
-@media screen and (min-width: 900px) {
+@include from($nav) {
   .form-group-sms {
     width: 320px;
     padding: 12px 10px;

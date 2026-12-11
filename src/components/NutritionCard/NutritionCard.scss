@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 .nutri-card {
   &-img {
     margin: 12px;
@@ -9,7 +11,7 @@
     justify-content: center;
     gap: 20px;
 
-    @media (min-width: 768px) {
+    @include from($tablet) {
       justify-content: flex-start;
     }
   }
@@ -48,12 +50,12 @@
       }
     }
 
-    @media (min-width: 768px) {
+    @include from($tablet) {
       width: calc(33.333% - 14px);
       /* 3 items per row on tablet */
     }
 
-    @media (min-width: 1024px) {
+    @include from($desktop) {
       width: calc(25% - 15px);
       /* 4 items per row on desktop */
     }

@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 .basket {
   width: 100%;
   padding: 40px 20px;
@@ -164,7 +166,7 @@
 
           /* small screens: Remove goes under the quantity buttons, so the
              product text gets the full width next to the image */
-          @media (max-width: 767px) {
+          @include below($tablet) {
             display: grid;
             grid-template-columns: 80px 1fr;
             column-gap: 16px;
@@ -219,7 +221,7 @@
           margin-top: 12px;
 
           /* three buttons in one row are too narrow for their text on phones */
-          @media (max-width: 767px) {
+          @include below($tablet) {
             flex-direction: column;
           }
         }

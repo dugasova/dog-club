@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 .happy-customer {
   display: flex;
   flex-direction: column;
@@ -33,7 +35,7 @@
       scroll-snap-align: center;
     }
 
-    @media (min-width: 768px) {
+    @include from($tablet) {
       display: none;
     }
   }
@@ -41,7 +43,7 @@
   &__wrapper {
     display: none;
 
-    @media (min-width: 768px) {
+    @include from($tablet) {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -56,7 +58,7 @@
   &__dots-wrapper {
     display: none;
 
-    @media (min-width: 768px) {
+    @include from($tablet) {
       display: block;
     }
   }
@@ -104,7 +106,7 @@
     bottom: 0;
     padding: 6px 8px 4px;
 
-    @media (min-width: 768px) {
+    @include from($tablet) {
       padding: 0;
     }
   }
@@ -113,7 +115,7 @@
     font-size: 13px;
     margin: 2px 0;
 
-    @media (min-width: 768px) {
+    @include from($tablet) {
       font-size: inherit;
       margin: revert;
     }
@@ -130,7 +132,7 @@
     --star-size: 32px;
     --star-height: 14px;
 
-    @media (min-width: 768px) {
+    @include from($tablet) {
       margin-top: 4px;
       /* keep the bones off the card's bottom edge, like on mobile */
       margin-bottom: 10px;
@@ -143,7 +145,7 @@
     font-weight: 600;
     margin: 6px 0 4px 0;
 
-    @media (min-width: 768px) {
+    @include from($tablet) {
       font-size: 24px;
       margin: 16px 0 8px 0;
     }
@@ -186,7 +188,7 @@
   color: var(--primary-color-yellow);
 }
 
-@media (max-width: 900px) {
+@include below($nav) {
   .happy-customer__item {
     flex: 0 0 calc((100% - 16px) / 2);
   }
@@ -197,6 +199,7 @@
   }
 }
 
+// one-off: two review cards side by side get too narrow below this width
 @media (max-width: 540px) {
   .happy-customer__item {
     flex: 0 0 100%;

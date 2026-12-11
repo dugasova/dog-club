@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 .takingcare {
   position: relative;
   background-image: none;
@@ -90,7 +92,7 @@
   }
 }
 
-@media screen and (min-width: 768px) {
+@include from($tablet) {
   .takingcare {
     background-image: url('../../assets/background/firstbg.svg');
     background-repeat: no-repeat;
@@ -195,7 +197,8 @@
     }
   }
 }
-@media screen and (min-width: 1093px) {
+// one-off: the 72px hero title only fits on one line from this width
+@media (min-width: 1093px) {
   .takingcare-content {
     &_title {
       font-size: 72px;
