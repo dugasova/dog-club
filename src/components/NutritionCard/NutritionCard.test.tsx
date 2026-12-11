@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import NutritionCard from './NutritionCard';
 
@@ -16,7 +16,11 @@ const card = {
 };
 
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({
+    // keep the interpolated name visible so tests can check it
+    t: (key: string, options?: { name?: string }) =>
+      options?.name ? `${key}: ${options.name}` : key,
+  }),
 }));
 
 vi.mock('@/context/useCart', () => ({
@@ -65,5 +69,75 @@ describe('NutritionCard', () => {
     expect(screen.getByRole('button', { name: 'nutrition.buy' })).toHaveAccessibleDescription(
       'Chicken kibble for dogs',
     );
+  });
+
+  describe('feedback after adding to cart', () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    // fireEvent is synchronous, so it doesn't wait on the fake clock like userEvent does
+    const setup = () =>
+      render(
+        <ul>
+          <NutritionCard card={card} />
+        </ul>,
+      );
+    const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+
+    it('starts with the buy label and an empty status', () => {
+      setup();
+
+      expect(screen.getByRole('button', { name: 'nutrition.buy' })).toBeInTheDocument();
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    });
+
+    it('switches the label to "added" and announces the product after a click', () => {
+      setup();
+
+      click('nutrition.buy');
+
+      expect(screen.getByRole('button', { name: 'nutrition.added' })).toBeInTheDocument();
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'nutrition.addedStatus: Chicken kibble for dogs',
+      );
+    });
+
+    it('goes back to the buy label after 2 seconds', () => {
+      setup();
+
+      click('nutrition.buy');
+      act(() => vi.advanceTimersByTime(1999));
+      expect(screen.getByRole('button', { name: 'nutrition.added' })).toBeInTheDocument();
+
+      act(() => vi.advanceTimersByTime(1));
+
+      expect(screen.getByRole('button', { name: 'nutrition.buy' })).toBeInTheDocument();
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    });
+
+    it('still adds another item when clicked while showing "added"', () => {
+      setup();
+
+      click('nutrition.buy');
+      click('nutrition.added');
+
+      expect(dispatch).toHaveBeenCalledTimes(2);
+    });
+
+    it('clears the timer when the card unmounts', () => {
+      const { unmount } = setup();
+
+      click('nutrition.buy');
+      expect(vi.getTimerCount()).toBe(1);
+
+      unmount();
+
+      expect(vi.getTimerCount()).toBe(0);
+    });
   });
 });

@@ -84,7 +84,18 @@
     color: var(--primary-color);
     padding: 15px 25px;
     border-radius: 10px;
+    display: inline-grid;
+    max-width: 100%;
     cursor: pointer;
+  }
+
+  &__btn-label {
+    grid-area: 1 / 1;
+
+    // the inactive label still takes up space but is invisible
+    &[aria-hidden='true'] {
+      visibility: hidden;
+    }
   }
 
   @media (hover: hover) {

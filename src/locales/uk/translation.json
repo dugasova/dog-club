@@ -171,14 +171,16 @@
     "desc3": "Сухий корм для собак малих порід Savory 3 кг (ягня)",
     "desc4": "Canin Maine Coon Kitten",
     "desc5": "Пакетики Urinary S/O Feline з помірною калорійністю",
-    "buy": "Додати до кошика",
+    "buy": "Додати",
     "more": "Показати більше",
     "less": "Показати менше",
     "code": "код",
     "notFound": "Нічого не знайдено за запитом «{{query}}»",
     "placeholder": "Пошук їжі...",
     "pageTitle": "Харчування",
-    "searchLabel": "Пошук корму"
+    "searchLabel": "Пошук корму",
+    "added": "Додано ✓",
+    "addedStatus": "{{name}} додано до кошика"
   },
   "account": {
     "title": "Ваш обліковий запис",

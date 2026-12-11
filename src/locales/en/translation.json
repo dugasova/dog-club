@@ -178,7 +178,9 @@
     "notFound": "No results found for “{{query}}”",
     "placeholder": "Search food...",
     "pageTitle": "Nutrition",
-    "searchLabel": "Search food"
+    "searchLabel": "Search food",
+    "added": "Added ✓",
+    "addedStatus": "{{name}} added to cart"
   },
   "account": {
     "title": "Your Account",
