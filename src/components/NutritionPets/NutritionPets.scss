@@ -2,10 +2,8 @@
   padding-bottom: 32px;
   display: flex;
   flex-direction: column;
-  min-height: 100vh; // Ensure it takes at least full viewport height
 
   .container {
-    flex-grow: 1; // Allow the container to take available space
     display: flex;
     flex-direction: column;
   }
@@ -16,6 +14,8 @@
 
   &-sort {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 20px;
   }
 
@@ -61,8 +61,10 @@
   cursor: pointer;
   transition: all 0.3s ease-in-out;
 
-  &:hover {
-    background-color: transparent;
-    color: var(--primary-color-yellow);
+  @media (hover: hover) {
+    &:hover {
+      background-color: transparent;
+      color: var(--primary-color-yellow);
+    }
   }
 }

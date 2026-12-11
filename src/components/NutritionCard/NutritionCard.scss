@@ -38,11 +38,14 @@
     transition:
       transform 0.3s ease,
       box-shadow 0.3s ease;
-    cursor: pointer;
 
-    &:hover {
-      transform: translateY(-5px) scale(1.02);
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    // the card itself isn't clickable, so the lift is only a mouse hint;
+    // touch screens would keep it "stuck" after a tap
+    @media (hover: hover) {
+      &:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      }
     }
 
     @media (min-width: 768px) {
@@ -84,7 +87,9 @@
     cursor: pointer;
   }
 
-  &__btn:hover {
-    background-color: var(--secondary-yellow-light);
+  @media (hover: hover) {
+    &__btn:hover {
+      background-color: var(--secondary-yellow-light);
+    }
   }
 }
