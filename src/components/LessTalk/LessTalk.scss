@@ -182,6 +182,16 @@
       transform: rotate(130deg);
     }
 
+    /* food bowl over the bottom edge of the blob, in front of the dog's paws */
+    &-sheltland__bowl {
+      position: absolute;
+      z-index: 1;
+      top: calc(100% - 70px);
+      left: 200px;
+      width: 110px;
+      height: auto;
+    }
+
     &-sheltland__btn {
       position: absolute;
       background-image: url('./../../assets/background/video.png');
