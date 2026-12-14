@@ -1,14 +1,15 @@
 import './Footer.scss';
 
-import { NavLink } from 'react-router-dom';
-const Logo = '/icons/logo.svg';
-const FacebookIcon = '/icons/facebook.svg';
-const InstagramIcon = '/icons/instagram.svg';
 import { useTranslation } from 'react-i18next';
+import { NavLink } from 'react-router-dom';
 
 import Dog from '@/assets/dogs/footerdog.png';
 
 import FooterForm from './FooterForm';
+
+const Logo = '/icons/logo.svg';
+const FacebookIcon = '/icons/facebook.svg';
+const InstagramIcon = '/icons/instagram.svg';
 
 export default function Footer() {
   const { t } = useTranslation();
@@ -16,10 +17,24 @@ export default function Footer() {
     <div className="footer">
       <div className="footer-content">
         <div className="footer-content-social">
-          <img src={Logo} alt="phone icon" className="footer-content-icon footer-original-logo" />
+          <img src={Logo} alt="DogClub" className="footer-content-icon footer-original-logo" />
           <div className="footer-content-contacts">
-            <img src={FacebookIcon} alt="facebook icon" className="footer-content-icon" />
-            <img src={InstagramIcon} alt="instagram icon" className="footer-content-icon" />
+            <a
+              href="https://www.facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-content-link"
+            >
+              <img src={FacebookIcon} alt="Facebook" className="footer-content-icon" />
+            </a>
+            <a
+              href="https://www.instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-content-link"
+            >
+              <img src={InstagramIcon} alt="Instagram" className="footer-content-icon" />
+            </a>
           </div>
         </div>
       </div>
@@ -69,9 +84,9 @@ export default function Footer() {
       </div>
       <FooterForm />
       <div className="footer-pet">
-        <img src={Dog} alt="Dog" />
+        <img src={Dog} alt="" />
       </div>
-      <img src={Logo} alt="logo icon" className="footer-content-icon footer-mobile-logo" />
+      <img src={Logo} alt="DogClub" className="footer-content-icon footer-mobile-logo" />
     </div>
   );
 }
