@@ -86,12 +86,14 @@
       display: none;
     }
 
-    &:hover,
-    &.active {
-      color: var(--primary-color-yellow);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--primary-color-yellow);
+      }
     }
 
     &.active {
+      color: var(--primary-color-yellow);
       font-weight: 700;
     }
   }
@@ -207,9 +209,10 @@
     transition:
       background-color 0.2s ease,
       transform 0.2s ease;
-
-    &:hover {
-      background-color: var(--secondary-yellow-light);
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--secondary-yellow-light);
+      }
     }
 
     &:active {

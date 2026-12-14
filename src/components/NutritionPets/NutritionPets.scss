@@ -103,8 +103,10 @@
         border-left: 1px solid var(--secondary-gray);
       }
 
-      &:hover:not(.nutri-sorting-bar__option--active) {
-        color: var(--primary-color-yellow);
+      @media (hover: hover) {
+        &:hover:not(.nutri-sorting-bar__option--active) {
+          color: var(--primary-color-yellow);
+        }
       }
 
       &:focus-visible {
