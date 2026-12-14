@@ -22,9 +22,11 @@
 
   &-sorting {
     &__description {
-      font-family: 'Roboto';
+      /* sits right after the sort icon, like a label of the same button */
+      margin: 0 0 0 -8px;
+      font-family: 'Roboto', sans-serif;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 400;
       color: var(--primary-dark);
     }
 
