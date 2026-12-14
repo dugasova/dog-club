@@ -6,19 +6,13 @@ import { useTranslation } from 'react-i18next';
 import { type SortOption, useNutrition } from '@/context/useNutrition';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 
+import { sortingItems } from './sortingItems';
+
 type SortingProps = {
   onClose: () => void;
 };
 
 const SortingBtn = '/icons/sortblack.svg';
-
-const sortingItems: SortOption[] = [
-  'Popularity',
-  'Cheaper first',
-  'More expensive first',
-  'By name',
-  'New ones first',
-];
 
 export default function Sorting({ onClose }: SortingProps) {
   useEscapeKey(onClose);

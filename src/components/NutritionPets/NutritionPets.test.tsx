@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -30,9 +30,10 @@ const card = (id: number, desc: string): CardData => ({
 const manyCards = Array.from({ length: 20 }, (_, i) => card(i + 1, `Food ${i + 1}`));
 
 let cardsData: CardData[] = [card(1, 'Banana kibble')];
+const setSortOption = vi.fn();
 
 vi.mock('@/context/useNutrition', () => ({
-  useNutrition: () => ({ cardsData, sortOption: 'Popularity', setSortOption: vi.fn() }),
+  useNutrition: () => ({ cardsData, sortOption: 'Popularity', setSortOption }),
 }));
 
 vi.mock('@/context/useCart', () => ({
@@ -44,6 +45,7 @@ const visibleCardCount = (container: HTMLElement) =>
 
 beforeEach(() => {
   cardsData = [card(1, 'Banana kibble')];
+  setSortOption.mockClear();
 });
 
 describe('NutritionPets', () => {
@@ -163,6 +165,28 @@ describe('NutritionPets search', () => {
   });
 });
 
+describe('NutritionPets sorting bar', () => {
+  it('marks the current option as pressed and applies another one on click', async () => {
+    const user = userEvent.setup();
+    render(<NutritionPets />);
+    const bar = within(screen.getByRole('group', { name: 'sorting.title:' }));
+
+    expect(bar.getByRole('button', { name: 'sorting.options.Popularity' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(bar.getByRole('button', { name: 'sorting.options.By name' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+
+    await user.click(bar.getByRole('button', { name: 'sorting.options.By name' }));
+
+    expect(setSortOption).toHaveBeenCalledWith('By name');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
+
 describe('NutritionPets sort dialog', () => {
   it('reports its state on the sort button with aria-expanded', async () => {
     const user = userEvent.setup();
@@ -194,7 +218,9 @@ describe('NutritionPets sort dialog', () => {
     const sortButton = screen.getByRole('button', { name: 'sorting.title' });
 
     await user.click(sortButton);
-    await user.click(screen.getByRole('button', { name: 'sorting.options.By name' }));
+    await user.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: 'sorting.options.By name' }),
+    );
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(sortButton).toHaveFocus();

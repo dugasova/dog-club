@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 .nutri {
   padding-bottom: 32px;
   display: flex;
@@ -18,6 +20,17 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 20px;
+
+    @include from($tablet) {
+      margin-bottom: 24px;
+
+      /* let the search give way, so the sorting bar fits on the same row */
+      .nutrition-search {
+        flex: 1 1 240px;
+        width: auto;
+        min-width: 0;
+      }
+    }
   }
 
   &-sorting {
@@ -36,6 +49,73 @@
       background-color: transparent;
       cursor: pointer;
       align-self: center;
+    }
+
+    /* phones only: the button opens the sorting sheet */
+    &__btn,
+    &__description {
+      @include from($tablet) {
+        display: none;
+      }
+    }
+  }
+
+  /* tablet and up: segmented control with every option */
+  &-sorting-bar {
+    display: none;
+
+    @include from($tablet) {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-left: auto;
+    }
+
+    &__label {
+      font-family: 'Rowdies', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      color: var(--primary-color-yellow);
+    }
+
+    &__group {
+      display: flex;
+      border: 1px solid var(--secondary-gray);
+    }
+
+    &__option {
+      height: 34px;
+      padding: 0 7px;
+      border: none;
+      background-color: transparent;
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      white-space: nowrap;
+      color: var(--primary-dark);
+      cursor: pointer;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+
+      & + & {
+        border-left: 1px solid var(--secondary-gray);
+      }
+
+      &:hover:not(.nutri-sorting-bar__option--active) {
+        color: var(--primary-color-yellow);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--primary-color-yellow);
+        outline-offset: 2px;
+      }
+
+      &--active {
+        background-color: var(--primary-color-yellow);
+        color: var(--primary-color);
+      }
     }
   }
 }
