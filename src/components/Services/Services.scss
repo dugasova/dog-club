@@ -115,8 +115,10 @@
       padding: 0;
       cursor: pointer;
 
-      &:hover {
-        color: var(--secondary-yellow-light);
+      @media (hover: hover) {
+        &:hover {
+          color: var(--secondary-yellow-light);
+        }
       }
     }
   }

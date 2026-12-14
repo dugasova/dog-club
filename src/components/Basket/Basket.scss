@@ -136,8 +136,10 @@
                 border-radius: 6px;
                 transition: background-color 0.2s;
 
-                &:hover {
-                  background-color: #eae2c0;
+                @media (hover: hover) {
+                  &:hover {
+                    background-color: #eae2c0;
+                  }
                 }
               }
 
@@ -159,8 +161,10 @@
             font-size: 14px;
             transition: background-color 0.2s;
 
-            &:hover {
-              background-color: #c0b12b75;
+            @media (hover: hover) {
+              &:hover {
+                background-color: #c0b12b75;
+              }
             }
           }
 
@@ -197,8 +201,10 @@
         font-size: 16px;
         cursor: pointer;
 
-        &:hover {
-          background-color: var(--primary-color-yellow);
+        @media (hover: hover) {
+          &:hover {
+            background-color: var(--primary-color-yellow);
+          }
         }
       }
 
@@ -258,8 +264,10 @@
     transition: inherit;
   }
 
-  &:hover::before {
-    left: 100%;
+  @media (hover: hover) {
+    &:hover::before {
+      left: 100%;
+    }
   }
 
   &.btn-home {
@@ -332,13 +340,13 @@
   overflow: hidden;
 
   @media (hover: hover) {
-    &:hover {
+    &:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
     }
   }
 
-  &:active {
+  &:active:not(:disabled) {
     transform: translateY(0);
     box-shadow: 0 2px 10px rgba(76, 175, 80, 0.4);
   }
@@ -347,10 +355,5 @@
     background: linear-gradient(135deg, #ccc 0%, #999 100%);
     cursor: not-allowed;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-
-    &:hover {
-      transform: none;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    }
   }
 }

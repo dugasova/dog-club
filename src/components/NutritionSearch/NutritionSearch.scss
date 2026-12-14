@@ -3,7 +3,12 @@
   border-radius: 10px;
 }
 
-.nutrition-search:hover,
+@media (hover: hover) {
+  .nutrition-search:hover {
+    border: 1px solid var(--secondary-yellow-light);
+  }
+}
+
 .nutrition-search:focus {
   border: 1px solid var(--secondary-yellow-light);
 }

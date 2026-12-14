@@ -183,8 +183,10 @@ ul {
   cursor: pointer;
 }
 
-.btn:hover {
-  background-color: var(--secondary-yellow-light);
+@media (hover: hover) {
+  .btn:hover {
+    background-color: var(--secondary-yellow-light);
+  }
 }
 // =========Form========
 .contact-form {

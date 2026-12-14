@@ -83,8 +83,10 @@
     text-decoration: none;
     transition: color 0.3s ease;
 
-    &:hover {
-      color: var(--primary-color-yellow);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--primary-color-yellow);
+      }
     }
   }
 
@@ -103,8 +105,10 @@
       height: 36px;
       transition: transform 0.3s ease;
 
-      &:hover {
-        transform: translateY(-3px);
+      @media (hover: hover) {
+        &:hover {
+          transform: translateY(-3px);
+        }
       }
     }
   }
@@ -172,8 +176,10 @@
     transition: background-color 0.3s ease;
     align-self: flex-start;
 
-    &:hover {
-      background-color: var(--secondary-yellow-light);
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--secondary-yellow-light);
+      }
     }
   }
 }
