@@ -27,6 +27,12 @@ describe('ContactModal', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('is a dialog named by its title', () => {
+    render(<ContactModal isOpen={true} onClose={vi.fn()} />);
+
+    expect(screen.getByRole('dialog', { name: 'experts.title' })).toBeInTheDocument();
+  });
+
   it('shows validation errors when submitting an empty form', async () => {
     const user = userEvent.setup();
     render(<ContactModal isOpen={true} onClose={vi.fn()} />);
