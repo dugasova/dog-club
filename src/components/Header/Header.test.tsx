@@ -163,6 +163,19 @@ describe('Header', () => {
     expect(onContactUsClick).toHaveBeenCalledTimes(1);
   });
 
+  it('has a contact button in the mobile menu that closes the menu and opens the form', async () => {
+    const onContactUsClick = vi.fn();
+    const user = userEvent.setup();
+    render(<Header onContactUsClick={onContactUsClick} />);
+
+    await user.click(screen.getByRole('button', { name: 'header.openMenu' }));
+    const mobileMenu = screen.getByTestId('mobile-menu');
+    await user.click(within(mobileMenu).getByRole('button', { name: 'header.contactUs' }));
+
+    expect(screen.queryByTestId('mobile-menu')).not.toBeInTheDocument();
+    expect(onContactUsClick).toHaveBeenCalledTimes(1);
+  });
+
   it('opens the mobile menu when the hamburger button is clicked', async () => {
     const user = userEvent.setup();
     renderHeader();

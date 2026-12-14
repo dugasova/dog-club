@@ -68,9 +68,9 @@ export default function Services() {
       </div>
 
       {showModal && (
-        <Modal handleClick={closeServiceDescriptionModal}>
+        <Modal handleClick={closeServiceDescriptionModal} labelledBy="service-modal-title">
           <div className="service-description-modal">
-            <h2>{t('services.modalTitle')}</h2>
+            <h2 id="service-modal-title">{t('services.modalTitle')}</h2>
             <p>{selectedServiceDescription}</p>
           </div>
         </Modal>

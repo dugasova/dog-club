@@ -18,6 +18,11 @@
     max-width: 80%;
     max-height: 80%;
     overflow-y: auto;
+
+    // the dialog gets focus only so screen readers start inside it; no ring around the whole box
+    &:focus {
+      outline: none;
+    }
   }
 
   &-close-btn {
