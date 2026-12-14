@@ -147,8 +147,10 @@
       transition: background-color 0.3s ease;
       margin-top: 20px;
 
-      &:hover {
-        background-color: var(--primary-color-yellow); // A slightly darker orange
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--primary-color-yellow); // A slightly darker orange
+        }
       }
     }
   }

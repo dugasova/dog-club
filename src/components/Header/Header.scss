@@ -274,8 +274,10 @@
         cursor: pointer;
       }
 
-      &__btn:hover {
-        background-color: var(--secondary-yellow-light);
+      @media (hover: hover) {
+        &__btn:hover {
+          background-color: var(--secondary-yellow-light);
+        }
       }
     }
   }

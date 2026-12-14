@@ -41,8 +41,10 @@
       border-color 200ms ease,
       box-shadow 200ms ease;
 
-    &:hover {
-      border-color: var(--menu-accent, #ffd166);
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--menu-accent, #ffd166);
+      }
     }
 
     &:focus {
@@ -109,8 +111,10 @@
     text-decoration: none;
     font-weight: 600;
 
-    &:hover {
-      text-decoration: underline;
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+      }
     }
   }
 }
