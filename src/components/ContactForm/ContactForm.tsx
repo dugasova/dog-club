@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
@@ -18,6 +18,14 @@ export default function ContactForm({
 }: ContactFormProps) {
   const { t } = useTranslation();
   const [submittedName, setSubmittedName] = useState('');
+  const id = useId();
+  const ids = {
+    name: `${id}-name`,
+    petName: `${id}-petName`,
+    phone: `${id}-phone`,
+    email: `${id}-email`,
+    privacy: `${id}-privacy`,
+  };
 
   const {
     control,
@@ -43,51 +51,107 @@ export default function ContactForm({
     <>
       <form className={formClassName} onSubmit={handleSubmit(onSubmit)}>
         <div className="form-group">
-          <img src="/icons/people.svg" alt="name icon" className="input-icon" />
+          <img src="/icons/people.svg" alt="" className="input-icon" />
+          <label htmlFor={ids.name} className="visually-hidden">
+            {t('experts.form.yourName')}
+          </label>
           <Controller
             name="name"
             control={control}
             render={({ field }) => (
-              <input id="name" type="text" {...field} placeholder={t('experts.form.yourName')} />
+              <input
+                id={ids.name}
+                aria-invalid={errors.name ? true : undefined}
+                aria-describedby={errors.name ? `${ids.name}-error` : undefined}
+                type="text"
+                {...field}
+                placeholder={t('experts.form.yourName')}
+              />
             )}
           />
-          {errors.name && <span className="error-text">{errors.name.message}</span>}
+          {errors.name && (
+            <span id={`${ids.name}-error`} className="error-text">
+              {errors.name.message}
+            </span>
+          )}
         </div>
 
         <div className="form-group">
-          <img src="/icons/dog-barking.svg" alt="pet icon" className="input-icon" />
+          <img src="/icons/dog-barking.svg" alt="" className="input-icon" />
+          <label htmlFor={ids.petName} className="visually-hidden">
+            {t('experts.form.petName')}
+          </label>
           <Controller
             name="petName"
             control={control}
             render={({ field }) => (
-              <input id="petName" type="text" {...field} placeholder={t('experts.form.petName')} />
+              <input
+                id={ids.petName}
+                aria-invalid={errors.petName ? true : undefined}
+                aria-describedby={errors.petName ? `${ids.petName}-error` : undefined}
+                type="text"
+                {...field}
+                placeholder={t('experts.form.petName')}
+              />
             )}
           />
-          {errors.petName && <span className="error-text">{errors.petName.message}</span>}
+          {errors.petName && (
+            <span id={`${ids.petName}-error`} className="error-text">
+              {errors.petName.message}
+            </span>
+          )}
         </div>
 
         <div className="form-group">
-          <img src="/icons/phone.svg" alt="phone icon" className="input-icon" />
+          <img src="/icons/phone.svg" alt="" className="input-icon" />
+          <label htmlFor={ids.phone} className="visually-hidden">
+            {t('experts.form.yourPhone')}
+          </label>
           <Controller
             name="phone"
             control={control}
             render={({ field }) => (
-              <input id="phone" type="tel" {...field} placeholder={t('experts.form.yourPhone')} />
+              <input
+                id={ids.phone}
+                aria-invalid={errors.phone ? true : undefined}
+                aria-describedby={errors.phone ? `${ids.phone}-error` : undefined}
+                type="tel"
+                {...field}
+                placeholder={t('experts.form.yourPhone')}
+              />
             )}
           />
-          {errors.phone && <span className="error-text">{errors.phone.message}</span>}
+          {errors.phone && (
+            <span id={`${ids.phone}-error`} className="error-text">
+              {errors.phone.message}
+            </span>
+          )}
         </div>
 
         <div className="form-group">
-          <img src="/icons/email.svg" alt="email icon" className="input-icon" />
+          <img src="/icons/email.svg" alt="" className="input-icon" />
+          <label htmlFor={ids.email} className="visually-hidden">
+            {t('experts.form.yourEmail')}
+          </label>
           <Controller
             name="email"
             control={control}
             render={({ field }) => (
-              <input id="email" type="email" {...field} placeholder={t('experts.form.yourEmail')} />
+              <input
+                id={ids.email}
+                aria-invalid={errors.email ? true : undefined}
+                aria-describedby={errors.email ? `${ids.email}-error` : undefined}
+                type="email"
+                {...field}
+                placeholder={t('experts.form.yourEmail')}
+              />
             )}
           />
-          {errors.email && <span className="error-text">{errors.email.message}</span>}
+          {errors.email && (
+            <span id={`${ids.email}-error`} className="error-text">
+              {errors.email.message}
+            </span>
+          )}
         </div>
 
         <button type="submit" disabled={isSubmitting} className={submitClassName}>
@@ -103,15 +167,21 @@ export default function ContactForm({
                 <input
                   className="experts-form-checkbox"
                   type="checkbox"
-                  id="privacy"
+                  id={ids.privacy}
+                  aria-invalid={errors.privacy ? true : undefined}
+                  aria-describedby={errors.privacy ? `${ids.privacy}-error` : undefined}
                   checked={value}
                   {...field}
                 />
               )}
             />
-            <label htmlFor="privacy">{t('experts.form.privacyAgree')}</label>
+            <label htmlFor={ids.privacy}>{t('experts.form.privacyAgree')}</label>
           </div>
-          {errors.privacy && <span className="error-text">{errors.privacy.message}</span>}
+          {errors.privacy && (
+            <span id={`${ids.privacy}-error`} className="error-text">
+              {errors.privacy.message}
+            </span>
+          )}
         </div>
       </form>
 

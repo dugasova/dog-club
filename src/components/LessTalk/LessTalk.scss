@@ -81,9 +81,10 @@
     transition:
       background-color 0.2s ease,
       transform 0.2s ease;
-
-    &:hover {
-      background-color: var(--secondary-yellow-light);
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--secondary-yellow-light);
+      }
     }
 
     &:active {
