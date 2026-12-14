@@ -175,6 +175,18 @@
     margin-bottom: 16px;
   }
 
+  // same look as the "Contact Us" button in the desktop header
+  .mobile-menu-contact {
+    width: 100%;
+    margin: 8px 0 20px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--primary-color-yellow);
+    color: var(--primary-color);
+    cursor: pointer;
+  }
+
   .mobile-menu-logo {
     width: 100px;
     height: auto;

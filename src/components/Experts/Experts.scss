@@ -1,35 +1,7 @@
 @use '../../styles/breakpoints' as *;
 
+// Shared by the home "experts" section and the Contacts page (both render ExpertsForm).
 .experts {
-  position: relative;
-  background-image: url('../../assets/background/experts.svg');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  padding: 100px 0;
-  display: flex;
-  flex-direction: column;
-
-  @include from($tablet) {
-    flex-direction: row;
-    padding: 50px 0;
-
-    justify-content: center;
-    align-items: center;
-  }
-
-  &-deco {
-    display: none;
-
-    @include from($tablet) {
-      display: block;
-      position: static;
-      top: auto;
-      left: auto;
-      flex-shrink: 0;
-    }
-  }
-
   &-content,
   &-form {
     display: flex;
@@ -87,10 +59,261 @@
     font-weight: 400;
     white-space: pre-line;
   }
+}
 
-  ::placeholder {
-    color: var(--primary-color-yellow);
-    font-size: 20px;
+// The Contacts card is ~700px wide: the desktop 64px title would wrap word by word.
+.contacts__form-wrapper .experts-content .experts-title {
+  @include from($desktop) {
+    font-size: 44px;
+  }
+}
+
+// Home page section: lavender background under a white wave, dog on the left.
+section.experts {
+  position: relative;
+  padding: 72px 0 24px;
+  background: linear-gradient(180deg, var(--secondary-light-blue) 65%, var(--primary-color) 100%);
+
+  @include from($tablet) {
+    padding: 140px 0 60px;
+  }
+
+  // White area above the wave edge; the lavender background shows below it.
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 56px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H1440V40C1200 150 960 160 720 100C480 40 240 30 0 130Z'/%3E%3C/svg%3E")
+      no-repeat;
+    background-size: 100% 100%;
+
+    @include from($tablet) {
+      height: 160px;
+    }
+  }
+
+  > .container {
+    position: relative;
+  }
+
+  .experts-deco {
+    display: none;
+
+    @include from($desktop) {
+      display: block;
+      position: absolute;
+      z-index: 1;
+      top: 230px;
+      left: 0;
+      width: 360px;
+    }
+  }
+
+  .experts-deco-dog {
+    width: 100%;
+  }
+}
+
+// Centered form with outlined fields: home section and Contacts page.
+section.experts,
+.contacts__form-wrapper {
+  .experts-content {
+    gap: 0;
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .experts-title {
+    font-size: 32px;
+    line-height: 1.25;
+
+    @include from($tablet) {
+      font-size: 44px;
+    }
+
+    @include from($desktop) {
+      font-size: 64px;
+    }
+  }
+
+  .experts-description {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--secondary-gray);
+
+    @include from($tablet) {
+      margin-top: 12px;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .experts-form {
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+    max-width: 600px;
+    margin-top: 24px;
+
+    @include from($tablet) {
+      gap: 24px;
+      margin-top: 44px;
+    }
+  }
+
+  // The error text lives inside .form-group, so the outline is drawn by ::before
+  // around the first grid row only; the error sits below it.
+  .form-group {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 40px auto;
+    align-items: center;
+    column-gap: 12px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 0;
+    font-size: 16px;
+
+    @include from($tablet) {
+      grid-template-rows: 48px auto;
+      padding: 0 40px;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      border: 1px solid var(--secondary-yellow-light);
+      border-radius: 8px;
+      pointer-events: none;
+      transition: border-color 0.2s ease;
+
+      @include from($tablet) {
+        height: 48px;
+      }
+    }
+
+    &:focus-within::before {
+      border-color: var(--primary-color-yellow);
+    }
+
+    &:has(.error-text)::before {
+      border-color: var(--color-danger);
+    }
+
+    input {
+      min-width: 0;
+      height: 100%;
+      padding: 0;
+      font-size: inherit;
+      letter-spacing: inherit;
+      color: var(--primary-dark);
+
+      &:focus {
+        outline: none;
+      }
+
+      &::placeholder {
+        color: var(--primary-color-yellow);
+        opacity: 1;
+      }
+    }
+  }
+
+  .input-icon {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+  }
+
+  .error-text {
+    grid-column: 1 / -1;
+    padding-top: 4px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-align: left;
+    color: var(--color-danger);
+  }
+
+  .experts-form-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    margin: 0;
+    padding: 0 24px;
+    border-radius: 4px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+
+    @include from($tablet) {
+      height: 52px;
+      padding: 0 32px;
+      font-size: 18px;
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+  }
+
+  .experts-form-privacy-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: -8px;
+
+    @include from($tablet) {
+      margin-top: -14px;
+    }
+
+    .error-text {
+      padding-top: 0;
+    }
+  }
+
+  .experts-form-privacy {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+
+    label {
+      cursor: pointer;
+    }
+  }
+
+  .experts-form-checkbox {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
   }
 }
 

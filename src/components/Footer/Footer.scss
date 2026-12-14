@@ -1,110 +1,269 @@
 @use '../../styles/breakpoints' as *;
 
-/* how far the dog sticks out above the footer on small screens */
-$pet-overlap: 110px;
-
+// Mobile: one centered column, the dog peeks over the top edge of the footer.
 .footer {
   position: relative;
-  /* keep page content clear of the dog that peeks over the footer */
-  margin-top: $pet-overlap;
-  padding: 30px;
-  background-color: var(--secondary-light);
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  gap: 24px;
+  /* keep page content clear of the dog that peeks over the footer */
+  margin-top: 160px;
+  padding: 16px 20px 32px;
+  background-color: var(--secondary-light);
+  text-align: center;
 
   &-pet {
     position: absolute;
-    top: -$pet-overlap;
-    width: 128px;
-    height: 145px;
+    bottom: 100%;
+    left: 50%;
+    width: 130px;
+    transform: translateX(-50%);
+
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+
+  /* logo, links, social icons, form */
+  .footer-mobile-logo {
+    order: 1;
+    width: 92px;
+  }
+
+  &-content-reference {
+    order: 2;
   }
 
   &-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    order: 3;
+  }
+
+  &-to-contact {
+    order: 4;
+    width: 100%;
+  }
+
+  .footer-original-logo {
+    display: none;
   }
 
   &-content-social {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 32px;
   }
 
-  .footer-mobile-logo {
-    display: none;
-  }
-
-  @include from($nav) {
-    /* the dog sits inside the footer here, so no space is needed above it */
-    margin-top: 0;
-    padding: 50px;
+  &-content-contacts {
     display: flex;
-    flex-direction: row;
-    justify-content: space-around;
+    gap: 16px;
 
-    /* Reset order for desktop */
-    & > .footer-content {
-      order: 0;
-    }
-
-    & > .footer-content-reference {
-      order: 0;
-    }
-
-    & > .footer-to-contact {
-      order: 0;
-    }
-
-    & > .footer-pet {
-      order: 0;
-    }
-
-    .footer-pet {
-      position: static;
-      width: 290px;
-      height: 300px;
-      top: auto;
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
+    .footer-content-icon {
+      width: 28px;
+      height: 28px;
     }
   }
 
   &-nav-items {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
   }
 
-  &-content-contacts {
-    display: flex;
-    gap: 16px;
-    margin-top: 16px;
+  /* the links reuse the header classes; drop the header look here */
+  .header-nav-link {
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--primary-dark);
+    transition: color 0.2s ease;
+
+    &::after {
+      display: none;
+    }
+
+    &:hover,
+    &.active {
+      color: var(--primary-color-yellow);
+    }
+
+    &.active {
+      font-weight: 700;
+    }
   }
 
   &-to-contact {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
+
+    .form-group {
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 40px;
+      padding: 0 24px;
+      border: 1px solid var(--secondary-yellow-light);
+      border-radius: 8px;
+      transition: border-color 0.2s ease;
+
+      &:focus-within {
+        border-color: var(--primary-color-yellow);
+      }
+    }
+
+    .input-icon {
+      width: 24px;
+      height: 24px;
+      margin: 0;
+    }
+
+    input[type='text'] {
+      min-width: 0;
+      height: 100%;
+      padding: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--primary-dark);
+
+      &:focus {
+        outline: none;
+      }
+
+      &::placeholder {
+        font-size: 16px;
+        color: var(--primary-color-yellow);
+        opacity: 1;
+      }
+    }
+
+    .experts-form-privacy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--secondary-gray);
+
+      label {
+        cursor: pointer;
+      }
+    }
+
+    .experts-form-checkbox {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      padding: 0;
+    }
   }
 
   &-to-contact__btn {
-    padding: 15px 30px;
-    align-self: center;
-    margin-top: 16px;
-    margin-bottom: 16px;
-    cursor: pointer;
-  }
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    margin: 0;
+    padding: 0 24px;
+    border-radius: 4px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
 
-  &-to-contact__btn:hover {
-    background-color: var(--secondary-yellow-light);
+    &:hover {
+      background-color: var(--secondary-yellow-light);
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+}
+
+// Tablet: logo | links on top, the form below them, the dog on the right.
+@include from($tablet) {
+  .footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'brand nav'
+      'form form';
+    align-items: start;
+    gap: 32px;
+    margin-top: 80px;
+    padding: 32px 260px 32px 24px;
+    text-align: left;
+
+    &-pet {
+      left: auto;
+      right: 20px;
+      bottom: 0;
+      width: 220px;
+      transform: none;
+    }
+
+    .footer-mobile-logo {
+      display: none;
+    }
+
+    .footer-original-logo {
+      display: block;
+      width: 190px;
+    }
+
+    &-content {
+      grid-area: brand;
+    }
+
+    &-content-social {
+      align-items: flex-start;
+    }
+
+    &-content-contacts .footer-content-icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    &-content-reference {
+      grid-area: nav;
+    }
+
+    &-to-contact {
+      grid-area: form;
+    }
+
+    .header-nav-link {
+      font-size: 18px;
+      letter-spacing: 0.06em;
+    }
+  }
+}
+
+// Desktop: logo | links | form | dog in one row, aligned to the page container.
+@include from($desktop) {
+  .footer {
+    grid-template-columns: 1fr 1fr 320px 1fr;
+    grid-template-areas: 'brand nav form .';
+    min-height: 240px;
+    /* same content width as .container (1288px minus 24px paddings) */
+    padding: 32px max(24px, calc((100% - 1240px) / 2));
+
+    &-pet {
+      right: max(20px, calc((100% - 1240px) / 2));
+      width: 290px;
+    }
   }
 }
 
@@ -137,65 +296,4 @@ $pet-overlap: 110px;
 ::placeholder {
   color: var(--primary-color-yellow);
   font-size: 20px;
-}
-
-/* Tablet and Mobile-specific adjustments for reordering main footer sections */
-@include below($nav) {
-  .footer {
-    & > .footer-content {
-      order: 2;
-      /* Logo and social icons appear after links */
-    }
-
-    & > .footer-content-reference {
-      order: 1;
-      /* Links appear first */
-    }
-
-    & > .footer-to-contact {
-      order: 3;
-      /* Inputs appear after logo/social */
-    }
-
-    & > .footer-pet {
-      order: 4;
-      /* Pet image appears last */
-    }
-
-    /* Mobile-specific logo adjustments */
-    .footer-original-logo {
-      display: none;
-      /* Hide the original logo on mobile */
-    }
-
-    .footer-mobile-logo {
-      display: block;
-      /* Show the mobile-specific logo */
-      // order: 5; /* Place it after the pet image */
-    }
-  }
-}
-
-/* Tablet and Desktop specific adjustments to show/hide logos */
-@include from($nav) {
-  .form-group-sms {
-    width: 320px;
-    padding: 12px 10px;
-  }
-
-  .footer {
-    &-name {
-      width: 300px;
-    }
-
-    .footer-original-logo {
-      display: block;
-      /* Show original logo on desktop */
-    }
-
-    .footer-mobile-logo {
-      display: none;
-      /* Hide mobile logo on desktop */
-    }
-  }
 }

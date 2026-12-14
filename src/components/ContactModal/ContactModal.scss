@@ -1,4 +1,8 @@
-.contact-modal-backdrop {
+@use '../../styles/breakpoints' as *;
+
+// two classes beat the generic .modal-backdrop from Modal.scss,
+// whatever order the files are loaded in
+.modal-backdrop.contact-modal-backdrop {
   background-color: var(--secondary-light);
   padding: 40px;
   border-radius: 20px;
@@ -29,7 +33,7 @@
   &::after {
     content: '';
     position: absolute;
-    bottom: -20px;
+    bottom: 20px;
     right: -30px;
     width: 100px;
     height: 100px;
@@ -46,6 +50,10 @@
     z-index: 1;
     position: relative; // To ensure z-index applies
   }
+
+  @include below($tablet) {
+    padding: 24px 16px;
+  }
 }
 
 .contact-modal-content {
@@ -55,12 +63,16 @@
 
   .contact-modal-title {
     font-family: 'Rowdies', sans-serif;
-    font-size: 40px;
+    font-size: 32px;
     font-weight: bold;
     color: var(--primary-dark);
     margin-bottom: 10px;
     text-align: center;
     white-space: pre-line;
+
+    @include below($tablet) {
+      font-size: 26px;
+    }
 
     @media (max-height: 600px) {
       font-size: 24px;
