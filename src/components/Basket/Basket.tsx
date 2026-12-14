@@ -52,8 +52,8 @@ export default function Basket() {
       <div className="basket-container">
         <div className="basket-content">
           {modalMessage && (
-            <Modal handleClick={closeModal}>
-              <p>{modalMessage}</p>
+            <Modal handleClick={closeModal} labelledBy="basket-modal-message">
+              <p id="basket-modal-message">{modalMessage}</p>
             </Modal>
           )}
           {state.items.length === 0 ? (
