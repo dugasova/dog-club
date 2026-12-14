@@ -34,13 +34,13 @@ export default function LessTalkContent() {
                 <img src={Dog} alt="shetland" />
               </div>
               <div className="decor-pow_left">
-                <img src={Pow} alt="paw print" />
+                <img src={Pow} alt="" />
               </div>
               <div className="decor-pow_top">
-                <img src={Pow} alt="paw print" />
+                <img src={Pow} alt="" />
               </div>
               <div className="decor-pow_right">
-                <img src={Pow} alt="paw print" />
+                <img src={Pow} alt="" />
               </div>
             </div>
           </div>

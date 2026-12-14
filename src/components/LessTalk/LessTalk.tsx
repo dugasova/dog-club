@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
+import Bowl from '@/assets/lesstalk/bowl.webp';
 import LesstalkImage from '@/assets/lesstalk/lesstolkleft.svg';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 const Pow = '/dogs/paw.svg';
@@ -30,14 +31,15 @@ export default function LessTalk() {
             <img src={Dog} alt="sheltland dog " />
           </div>
           <div className="lesstalk-sheltland-pow_left">
-            <img src={Pow} alt="print of dogs pow " />
+            <img src={Pow} alt="" />
           </div>
           <div className="lesstalk-sheltland-pow_top">
-            <img src={Pow} alt="print of dogs pow " />
+            <img src={Pow} alt="" />
           </div>
           <div className="lesstalk-sheltland-pow_right">
-            <img src={Pow} alt="print of dogs pow " />
+            <img src={Pow} alt="" />
           </div>
+          <img src={Bowl} alt="" className="lesstalk-sheltland__bowl" width={110} height={73} />
         </div>
       </div>
 
