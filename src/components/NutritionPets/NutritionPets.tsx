@@ -9,6 +9,7 @@ import { searchCards } from '@/utils/searchCards';
 import NutritionCard from '../NutritionCard/NutritionCard';
 import NutritionSearch from '../NutritionSearch/NutritionSearch';
 import Sorting from '../Sorting/Sorting';
+import { sortingItems } from '../Sorting/sortingItems';
 
 const SortingArrow = '/icons/sorting-arrow.svg';
 // cards shown at first and added by each "Show more"; a multiple of the 4-column grid
@@ -19,7 +20,7 @@ export default function NutritionPets() {
   const [displayCount, setDisplayCount] = useState(PAGE_SIZE);
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [search, setSearch] = useState('');
-  const { cardsData, sortOption } = useNutrition();
+  const { cardsData, sortOption, setSortOption } = useNutrition();
   const { t } = useTranslation();
 
   const translatedCards = useMemo(
@@ -70,6 +71,29 @@ export default function NutritionPets() {
             <img className="nutri-sorting__arrow" src={SortingArrow} alt="" />
           </button>
           <p className="nutri-sorting__description">{t(`sorting.options.${sortOption}`)}</p>
+          {/* tablet and up: every option is visible at once; the button and dialog above are for phones */}
+          <div className="nutri-sorting-bar">
+            <span id="nutri-sorting-label" className="nutri-sorting-bar__label">
+              {t('sorting.title')}:
+            </span>
+            <div
+              className="nutri-sorting-bar__group"
+              role="group"
+              aria-labelledby="nutri-sorting-label"
+            >
+              {sortingItems.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  className={`nutri-sorting-bar__option${item === sortOption ? ' nutri-sorting-bar__option--active' : ''}`}
+                  aria-pressed={item === sortOption}
+                  onClick={() => setSortOption(item)}
+                >
+                  {t(`sorting.options.${item}`)}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="nutri-card">
