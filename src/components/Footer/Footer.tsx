@@ -8,6 +8,8 @@ import { useTranslation } from 'react-i18next';
 
 import Dog from '@/assets/dogs/footerdog.png';
 
+import FooterForm from './FooterForm';
+
 export default function Footer() {
   const { t } = useTranslation();
   return (
@@ -65,34 +67,7 @@ export default function Footer() {
           </li>
         </ul>
       </div>
-      <div className="footer-to-contact">
-        <div className="form-group">
-          <img src="/icons/people.svg" alt="name icon" className="input-icon" />
-          <input
-            type="text"
-            id="name"
-            name="name"
-            placeholder={t('footer.form.name')}
-            required
-            className="footer-name"
-          />
-        </div>
-        <div className="form-group form-group-sms">
-          <input
-            type="text"
-            id="name"
-            name="name"
-            placeholder={t('footer.form.sms')}
-            required
-            className="footer-sms"
-          />
-        </div>
-        <button className="footer-to-contact__btn btn">{t('footer.form.contactUs')}</button>
-        <div className="experts-form-privacy">
-          <input className="experts-form-checkbox" type="checkbox" id="privacy" />
-          <label htmlFor="privacy">{t('footer.form.privacyAgree')}</label>
-        </div>
-      </div>
+      <FooterForm />
       <div className="footer-pet">
         <img src={Dog} alt="Dog" />
       </div>

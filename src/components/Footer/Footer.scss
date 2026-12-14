@@ -164,6 +164,32 @@
       margin: 0;
       padding: 0;
     }
+
+    // field (or checkbox) + its error underneath
+    &__field {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .form-group:has([aria-invalid='true']) {
+      border-color: var(--color-danger);
+    }
+
+    &__error {
+      font-family: 'Roboto', sans-serif;
+      font-size: 13px;
+      color: var(--color-danger);
+    }
+
+    &__success {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--primary-dark);
+    }
   }
 
   &-to-contact__btn {

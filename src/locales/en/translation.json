@@ -150,9 +150,14 @@
     },
     "form": {
       "name": "Your name",
-      "sms": "Your sms",
+      "message": "Your message",
       "contactUs": "Contact us",
-      "privacyAgree": "I agree to the privacy policy"
+      "privacyAgree": "I agree to the privacy policy",
+      "sending": "Sending…",
+      "success": "Thank you, {{name}}! We will reply soon.",
+      "validation": {
+        "messageRequired": "Please write a message"
+      }
     }
   },
   "sorting": {
