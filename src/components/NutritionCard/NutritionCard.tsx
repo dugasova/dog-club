@@ -18,6 +18,7 @@ const ADDED_FEEDBACK_MS = 2000;
 
 export default function NutritionCard({ card }: NutritionCardProps) {
   const { t } = useTranslation();
+  const title = t(card.desc);
 
   const { dispatch } = useCart();
   const [isAdded, setIsAdded] = useState(false);
@@ -25,7 +26,7 @@ export default function NutritionCard({ card }: NutritionCardProps) {
   const descId = `nutri-card-desc-${card.id}`;
 
   const handleAddToCart = () => {
-    dispatch({ type: 'ADD_ITEM', item: { ...card, name: card.desc } });
+    dispatch({ type: 'ADD_ITEM', item: card });
     setIsAdded(true);
   };
 
@@ -44,7 +45,7 @@ export default function NutritionCard({ card }: NutritionCardProps) {
       </p>
       <RatingStars rating={card.rating} className="nutri-card__stars" />
       <p id={descId} className="nutri-card__description">
-        {card.desc}
+        {title}
       </p>
       <p className="nutri-card__price">{formatPrice(card.price)}</p>
       <button
@@ -62,7 +63,7 @@ export default function NutritionCard({ card }: NutritionCardProps) {
         </span>
       </button>
       <span role="status" className="visually-hidden">
-        {isAdded ? t('nutrition.addedStatus', { name: card.desc }) : ''}
+        {isAdded ? t('nutrition.addedStatus', { name: title }) : ''}
       </span>
     </li>
   );
