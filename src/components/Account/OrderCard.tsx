@@ -45,7 +45,8 @@ export default function OrderCard({ order, onDelete }: OrderCardProps) {
           order.items.map((item: OrderItem, itemIndex: number) => (
             <li key={item.id ?? itemIndex} className="order-card__item-detail">
               <p>
-                {item.desc} (x{item.quantity}) - {formatPrice(item.price || 0)} {t('account.each')}
+                {t(item.desc)} (x{item.quantity}) - {formatPrice(item.price || 0)}{' '}
+                {t('account.each')}
               </p>
             </li>
           ))

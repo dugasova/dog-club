@@ -15,11 +15,13 @@ const card = {
   rating: 3,
 };
 
+const translations: Record<string, string> = { 'nutrition.desc1': 'Turkey and lamb dry food' };
+
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     // keep the interpolated name visible so tests can check it
     t: (key: string, options?: { name?: string }) =>
-      options?.name ? `${key}: ${options.name}` : key,
+      options?.name ? `${key}: ${options.name}` : (translations[key] ?? key),
   }),
 }));
 
@@ -57,10 +59,33 @@ describe('NutritionCard', () => {
 
     await user.click(screen.getByRole('button', { name: 'nutrition.buy' }));
 
+    expect(dispatch).toHaveBeenCalledWith({ type: 'ADD_ITEM', item: card });
+  });
+
+  it('shows the translated name but puts the translation key into the cart', async () => {
+    const user = userEvent.setup();
+    const keyed = { ...card, desc: 'nutrition.desc1' };
+    render(
+      <ul>
+        <NutritionCard card={keyed} />
+      </ul>,
+    );
+
+    expect(screen.getByText('Turkey and lamb dry food')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'nutrition.buy' })).toHaveAccessibleDescription(
+      'Turkey and lamb dry food',
+    );
+
+    await user.click(screen.getByRole('button', { name: 'nutrition.buy' }));
+
+    // the key, so the cart can show the name in whatever language is active later
     expect(dispatch).toHaveBeenCalledWith({
       type: 'ADD_ITEM',
-      item: { ...card, name: card.desc },
+      item: expect.objectContaining({ desc: 'nutrition.desc1' }),
     });
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'nutrition.addedStatus: Turkey and lamb dry food',
+    );
   });
 
   it('links the buy button to the product name', () => {

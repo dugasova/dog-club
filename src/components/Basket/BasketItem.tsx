@@ -13,12 +13,12 @@ interface BasketItemProps {
 
 export default function BasketItem({ item, onChangeQuantity, onRemove }: BasketItemProps) {
   const { t } = useTranslation();
+  const title = t(item.desc);
   return (
     <li className="basket-item">
-      <img src={item.imgSrc} alt={item.name} className="basket-item-image" />
+      <img src={item.imgSrc} alt={title} className="basket-item-image" />
       <div className="basket-item-details">
-        <p className="basket-item-name">{item.name}</p>
-        {item.desc !== item.name && <p>{item.desc}</p>}
+        <p className="basket-item-name">{title}</p>
         <p className="basket-item-code">
           {t('nutrition.code')}: {item.code}
         </p>
@@ -27,7 +27,7 @@ export default function BasketItem({ item, onChangeQuantity, onRemove }: BasketI
         <div className="basket-item-quantity-control">
           <button
             type="button"
-            aria-label={t('basket.decrease', { name: item.name })}
+            aria-label={t('basket.decrease', { name: title })}
             onClick={() => onChangeQuantity(item.id, item.quantity - 1)}
           >
             -
@@ -35,7 +35,7 @@ export default function BasketItem({ item, onChangeQuantity, onRemove }: BasketI
           <span aria-live="polite">{item.quantity}</span>
           <button
             type="button"
-            aria-label={t('basket.increase', { name: item.name })}
+            aria-label={t('basket.increase', { name: title })}
             onClick={() => onChangeQuantity(item.id, item.quantity + 1)}
           >
             +

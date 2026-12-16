@@ -23,17 +23,7 @@ export default function NutritionPets() {
   const { cardsData, sortOption, setSortOption } = useNutrition();
   const { t } = useTranslation();
 
-  const translatedCards = useMemo(
-    () =>
-      cardsData.map((card) => ({
-        ...card,
-        desc: t(card.desc),
-      })),
-    [cardsData, t],
-  );
-
-  // derived on every change, so it can never be out of sync with the query or the language
-  const searchList = useMemo(() => searchCards(translatedCards, search), [translatedCards, search]);
+  const searchList = useMemo(() => searchCards(cardsData, search, t), [cardsData, search, t]);
 
   const handleShowMore = () => setDisplayCount((prev) => prev + PAGE_SIZE);
   const handleShowLess = () => setDisplayCount((prev) => Math.max(PAGE_SIZE, prev - PAGE_SIZE));

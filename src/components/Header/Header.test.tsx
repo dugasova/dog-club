@@ -55,7 +55,6 @@ vi.mock('../MobileMenu/MobileMenu', () => ({
 
 const item = (overrides: Partial<CartItem> = {}): CartItem => ({
   id: 1,
-  name: 'Kibble',
   price: 10,
   imgSrc: '',
   code: 'K1',
