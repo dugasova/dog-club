@@ -15,12 +15,11 @@ let authUser: { email: string | null; uid: string } | null = null;
 
 const item = (overrides: Partial<CartItem> = {}): CartItem => ({
   id: 1,
-  name: 'Chicken kibble',
   price: 10,
   imgSrc: 'kibble.png',
   code: 'KBL-1',
   rating: 4,
-  desc: 'Tasty chicken kibble',
+  desc: 'Chicken kibble',
   quantity: 1,
   ...overrides,
 });
@@ -145,7 +144,7 @@ describe('Basket', () => {
   it('renders cart items with their details and the total price', () => {
     cartItems = [
       item({ id: 1, quantity: 2, price: 10 }),
-      item({ id: 2, name: 'Beef chunks', price: 5, quantity: 1 }),
+      item({ id: 2, desc: 'Beef chunks', price: 5, quantity: 1 }),
     ];
     render(<Basket />);
 
@@ -164,8 +163,8 @@ describe('Basket', () => {
     expect(container.querySelectorAll('.rating-stars__icon--faded')).toHaveLength(2);
   });
 
-  it('does not repeat the description when it equals the name', () => {
-    cartItems = [item({ id: 1, name: 'Same text', desc: 'Same text' })];
+  it('shows the product name once', () => {
+    cartItems = [item({ id: 1, desc: 'Same text' })];
     render(<Basket />);
 
     expect(screen.getAllByText('Same text')).toHaveLength(1);

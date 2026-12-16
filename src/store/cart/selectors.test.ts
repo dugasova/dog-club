@@ -6,7 +6,6 @@ import { selectTotalItems, selectTotalPrice } from './selectors';
 
 const item = (price: number, quantity: number): CartItem => ({
   id: price,
-  name: 'Kibble',
   price,
   imgSrc: '',
   code: 'K1',

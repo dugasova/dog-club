@@ -7,7 +7,6 @@ import { cartReducer, type CartState, cartState } from './reducer';
 
 const item = (overrides: Partial<Omit<CartItem, 'quantity'>> = {}): Omit<CartItem, 'quantity'> => ({
   id: 1,
-  name: 'Chicken kibble',
   price: 10,
   imgSrc: 'kibble.png',
   code: 'KBL-1',
