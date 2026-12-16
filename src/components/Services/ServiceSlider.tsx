@@ -33,12 +33,7 @@ export default function ServiceSlider({ items, onCardClick }: Props) {
 
   return (
     <div className="service-slider">
-      <div
-        className="service-slider__track"
-        aria-label={t('services.slides')}
-        ref={trackRef}
-        onScroll={handleScroll}
-      >
+      <div className="service-slider__track" ref={trackRef} onScroll={handleScroll}>
         {items.map((item) => (
           <button
             type="button"
@@ -54,7 +49,7 @@ export default function ServiceSlider({ items, onCardClick }: Props) {
         ))}
       </div>
 
-      <div className="service-slider__dots" role="group">
+      <div className="service-slider__dots" role="group" aria-label={t('services.slides')}>
         {items.map((item, i) => (
           <button
             type="button"
