@@ -267,25 +267,25 @@ export const servicesData = [
   {
     id: 1,
     title: 'Grooming',
-    src: '/services/grooming.jpg',
+    src: '/services/grooming.svg',
     description: 'serviceItems.grooming.description',
   },
   {
     id: 2,
     title: 'Nutrition',
-    src: '/services/nutrition.jpg',
+    src: '/services/nutrition.svg',
     description: 'serviceItems.nutrition.description',
   },
   {
     id: 3,
     title: 'Training',
-    src: '/services/training.jpg',
+    src: '/services/training.svg',
     description: 'serviceItems.training.description',
   },
   {
     id: 4,
     title: 'Bathing',
-    src: '/services/bathing.jpg',
+    src: '/services/bathing.svg',
     description: 'serviceItems.bathing.description',
   },
 ];

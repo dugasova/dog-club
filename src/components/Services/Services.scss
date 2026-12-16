@@ -70,6 +70,8 @@
     justify-content: center;
     height: 240px;
     border-radius: 20px;
+    /* white like the mobile slider cards, so icons with a white square blend in */
+    background-color: var(--primary-color);
     cursor: pointer;
 
     @include from($tablet) {
@@ -82,10 +84,14 @@
       max-width: 240px;
     }
 
+    /* one box for every icon, whatever the file size, so the cards match;
+       lifted a little so the title strip doesn't cover it */
     &_image {
-      width: 100%;
-      height: 100%;
-      object-fit: scale-down;
+      display: block;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 48px;
+      object-fit: contain;
     }
 
     &_title {
