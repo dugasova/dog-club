@@ -152,25 +152,25 @@
 }
 
 .arrow {
-  background-image: url('/icons/arrow.svg');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  position: absolute;
-  left: 0;
-  right: auto;
-  top: 20px;
-  width: 50px;
-  height: 50px;
-  z-index: 10;
+  // not in the mobile design
+  display: none;
 
   @include from($tablet) {
-    background-image: url('/icons/servicesarrowhead.svg');
-    right: 10%;
-    left: auto;
-    top: 10%;
-    width: 200px;
-    height: 200px;
+    display: block;
+    position: absolute;
+    /* sits above the end of the title and points down at it */
+    top: 8px;
+    right: 8%;
+    z-index: 10;
+    /* 199×144 in the design; shrinks with the screen down to tablet width */
+    width: clamp(120px, 15.5vw, 199px);
+    aspect-ratio: 199 / 144;
+    background: url('/icons/servicesarrowhead.svg') no-repeat center / contain;
+    pointer-events: none;
+  }
+
+  @include from($desktop) {
+    top: 40px;
   }
 }
 .services-card__button {
