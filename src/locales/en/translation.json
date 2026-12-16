@@ -224,7 +224,7 @@
   "services": {
     "moreServices": "More services",
     "slides": "Slides",
-    "slide": "Slide {{number}}"
+    "slide": "Slide {{number}} of {{total}}"
   },
   "basket": {
     "title": "Your Cart",

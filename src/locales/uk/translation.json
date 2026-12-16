@@ -224,7 +224,7 @@
   "services": {
     "moreServices": "Більше послуг",
     "slides": "Слайди",
-    "slide": "Слайд {{number}}"
+    "slide": "Слайд {{number}} з {{total}}"
   },
   "basket": {
     "title": "Ваш кошик",
