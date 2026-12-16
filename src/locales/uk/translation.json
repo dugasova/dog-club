@@ -223,9 +223,8 @@
   },
   "services": {
     "moreServices": "Більше послуг",
-    "modalTitle": "Деталі послуги",
     "slides": "Слайди",
-    "slide": "Слайд {{number}}"
+    "slide": "Слайд {{number}} з {{total}}"
   },
   "basket": {
     "title": "Ваш кошик",
