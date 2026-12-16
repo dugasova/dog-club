@@ -21,6 +21,9 @@
     font-size: 32px;
     font-weight: 400;
     margin-top: 100px;
+    /* the gap to the cards is set by the cards' margin-top alone,
+       not the browser's default heading margin (which differs for h1 and h2) */
+    margin-bottom: 0;
 
     @include from($tablet) {
       margin-top: 100px;
@@ -50,13 +53,13 @@
       justify-content: center;
       align-items: center;
       gap: 24px;
-      margin-top: 40px;
+      margin-top: 32px;
       margin-bottom: 40px;
     }
 
     @include from($desktop) {
       justify-content: space-between;
-      margin-top: 140px;
+      margin-top: 48px;
       margin-bottom: 140px;
     }
   }
@@ -69,10 +72,20 @@
     align-items: center;
     justify-content: center;
     height: 240px;
-    border-radius: 20px;
-    /* white like the mobile slider cards, so icons with a white square blend in */
+    border-radius: 12px;
     background-color: var(--primary-color);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
     cursor: pointer;
+    transition:
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+
+    @media (hover: hover) {
+      &:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        transform: translateY(-4px);
+      }
+    }
 
     @include from($tablet) {
       width: calc(50% - 36px);
@@ -84,27 +97,19 @@
       max-width: 240px;
     }
 
-    /* one box for every icon, whatever the file size, so the cards match;
-       lifted a little so the title strip doesn't cover it */
+    /* one box for every icon, whatever the file size, so the cards match */
     &_image {
       display: block;
-      width: 120px;
-      height: 120px;
-      margin: 0 auto 48px;
+      width: 100px;
+      height: 100px;
       object-fit: contain;
     }
 
     &_title {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 32px 12px 12px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
-      border-radius: 0 0 20px 20px;
+      margin: 0;
       font-family: 'Roboto';
       font-size: 20px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--primary-color-yellow);
     }
 
@@ -170,8 +175,14 @@
 }
 .services-card__button {
   all: unset;
-  display: block;
+  /* the whole card is the button: icon above, name below, both centered */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
   width: 100%;
+  height: 100%;
   cursor: pointer;
 
   &:focus-visible {
