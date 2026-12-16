@@ -54,7 +54,7 @@ export default function ServiceSlider({ items, onCardClick }: Props) {
         ))}
       </div>
 
-      <div className="service-slider__dots" role="group" aria-label={t('services.slides')}>
+      <div className="service-slider__dots" role="group">
         {items.map((item, i) => (
           <button
             type="button"
