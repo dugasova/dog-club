@@ -223,7 +223,6 @@
   },
   "services": {
     "moreServices": "More services",
-    "modalTitle": "Service Details",
     "slides": "Slides",
     "slide": "Slide {{number}}"
   },

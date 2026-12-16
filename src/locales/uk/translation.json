@@ -223,7 +223,6 @@
   },
   "services": {
     "moreServices": "Більше послуг",
-    "modalTitle": "Деталі послуги",
     "slides": "Слайди",
     "slide": "Слайд {{number}}"
   },

@@ -12,7 +12,7 @@ interface ServiceItem {
 
 interface Props {
   items: ServiceItem[];
-  onCardClick: (description: string) => void;
+  onCardClick: (item: ServiceItem) => void;
 }
 
 export default function ServiceSlider({ items, onCardClick }: Props) {
@@ -34,16 +34,16 @@ export default function ServiceSlider({ items, onCardClick }: Props) {
   return (
     <div className="service-slider">
       <div className="service-slider__track" ref={trackRef} onScroll={handleScroll}>
-        {items.map(({ id, title, src, description }) => (
+        {items.map((item) => (
           <button
             type="button"
-            key={id}
+            key={item.id}
             className="service-slider__card"
-            onClick={() => onCardClick(t(description))}
+            onClick={() => onCardClick(item)}
           >
-            <img className="service-slider__image" src={src} alt="" />
+            <img className="service-slider__image" src={item.src} alt="" />
             <h3 className="service-slider__title">
-              {t(`serviceItems.${title.toLowerCase()}.title`)}
+              {t(`serviceItems.${item.title.toLowerCase()}.title`)}
             </h3>
           </button>
         ))}
