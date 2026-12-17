@@ -1,5 +1,15 @@
 @use '../../styles/breakpoints' as *;
 
+// room above the footer for the dog that peeks over it; pages with their own
+// background can use it to stretch that background down to the footer
+:root {
+  --footer-offset: 160px;
+
+  @include from($tablet) {
+    --footer-offset: 80px;
+  }
+}
+
 // Mobile: one centered column, the dog peeks over the top edge of the footer.
 .footer {
   position: relative;
@@ -8,7 +18,7 @@
   align-items: center;
   gap: 24px;
   /* keep page content clear of the dog that peeks over the footer */
-  margin-top: 160px;
+  margin-top: var(--footer-offset);
   padding: 16px 20px 32px;
   background-color: var(--secondary-light);
   text-align: center;
@@ -231,7 +241,6 @@
       'form form';
     align-items: start;
     gap: 32px;
-    margin-top: 80px;
     padding: 32px 260px 32px 24px;
     text-align: left;
 
