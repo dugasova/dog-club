@@ -20,3 +20,11 @@ $desktop: 1024px; // 4 columns, widest layout
     @content;
   }
 }
+
+// Only for devices with a real pointer: @include hover { &:hover { ... } }
+// On touch screens :hover sticks after a tap, so hover styles must not apply there.
+@mixin hover {
+  @media (hover: hover) {
+    @content;
+  }
+}

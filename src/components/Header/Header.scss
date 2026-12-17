@@ -87,7 +87,7 @@
   }
 
   /* touch screens keep :hover after a tap, so the lift effect is mouse-only */
-  @media (hover: hover) {
+  @include hover {
     &-auth-button:hover {
       /* yellow gradient on hover */
       background-image: linear-gradient(
@@ -274,7 +274,7 @@
         cursor: pointer;
       }
 
-      @media (hover: hover) {
+      @include hover {
         &__btn:hover {
           background-color: var(--secondary-yellow-light);
         }

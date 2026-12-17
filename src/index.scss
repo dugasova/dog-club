@@ -1,3 +1,5 @@
+@use './styles/breakpoints' as *;
+
 /* variable font: one file covers every weight from 100 to 900 */
 @font-face {
   font-family: 'Roboto';
@@ -183,7 +185,7 @@ ul {
   cursor: pointer;
 }
 
-@media (hover: hover) {
+@include hover {
   .btn:hover {
     background-color: var(--secondary-yellow-light);
   }
