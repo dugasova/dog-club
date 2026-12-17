@@ -24,22 +24,6 @@ export default function TakingCareContent() {
             <h1 className="takingcare-page__title">{t('takingcare.title')}</h1>
             <p className="takingcare-page__intro">{t('takingcare.intro')}</p>
           </div>
-
-          {/* decorative icons */}
-          <div className="takingcare-page__decor">
-            <img className="decor-poodle" src={Poodle} alt="" />
-            <img className="decor-yellow" src={YellowPrint} alt="" />
-            <img className="decor-dachshund" src={Dachshund} alt="" />
-            <img className="decor-pink" src={PinkPrint} alt="" />
-            <img className="decor-purple" src={PurplePrint} alt="" />
-
-            {/* duplicates for pattern */}
-            <img className="decor-poodle" src={Poodle} alt="" />
-            <img className="decor-yellow" src={YellowPrint} alt="" />
-            <img className="decor-dachshund" src={Dachshund} alt="" />
-            <img className="decor-pink" src={PinkPrint} alt="" />
-            <img className="decor-purple" src={PurplePrint} alt="" />
-          </div>
         </header>
 
         {/* main content */}
@@ -54,6 +38,15 @@ export default function TakingCareContent() {
             <p>{t('takingcare.section2.text')}</p>
           </section>
         </article>
+      </div>
+
+      {/* decorative icons: placed in the page's empty margins, never over the text */}
+      <div className="takingcare-page__decor">
+        <img className="decor-poodle" src={Poodle} alt="" />
+        <img className="decor-yellow" src={YellowPrint} alt="" />
+        <img className="decor-purple" src={PurplePrint} alt="" />
+        <img className="decor-dachshund" src={Dachshund} alt="" />
+        <img className="decor-pink" src={PinkPrint} alt="" />
       </div>
     </div>
   );
