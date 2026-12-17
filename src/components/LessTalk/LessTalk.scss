@@ -215,6 +215,7 @@
 
   &__content {
     position: relative;
+    outline: none;
     /* fit the 9:16 video into both the width and the height of the screen,
        leaving room above it for the close button */
     width: min(560px, 95vw, calc((100vh - 112px) * 9 / 16));

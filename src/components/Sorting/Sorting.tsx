@@ -1,9 +1,10 @@
 import './Sorting.scss';
 
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type SortOption, useNutrition } from '@/context/useNutrition';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 import { sortingItems } from './sortingItems';
@@ -18,12 +19,9 @@ export default function Sorting({ onClose }: SortingProps) {
   useEscapeKey(onClose);
   const { sortOption, setSortOption } = useNutrition();
   const { t } = useTranslation();
+  const dialogRef = useRef<HTMLDivElement>(null);
   const activeOptionRef = useRef<HTMLButtonElement>(null);
-
-  // start keyboard users on the option that is already selected
-  useEffect(() => {
-    activeOptionRef.current?.focus();
-  }, []);
+  useDialogFocus(dialogRef, activeOptionRef);
 
   const handleSortItemClick = (item: SortOption) => {
     setSortOption(item);
@@ -40,6 +38,8 @@ export default function Sorting({ onClose }: SortingProps) {
     >
       <div
         className="sorting-backdrop"
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="sorting-title"
