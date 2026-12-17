@@ -5,30 +5,6 @@
   background: url('../../assets/background/firstbg.svg') no-repeat center/cover;
   padding: 80px 0 120px;
 
-  &__back {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0;
-    margin-bottom: 24px;
-    border: none;
-    background: none;
-    font-size: 18px;
-    color: var(--primary-dark);
-    cursor: pointer;
-
-    img {
-      width: 40px;
-      height: auto;
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        color: var(--primary-color-yellow);
-      }
-    }
-  }
-
   &__hero {
     display: flex;
     flex-direction: column;

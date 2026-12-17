@@ -1,7 +1,6 @@
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
-const Arrow = '/icons/arrow.svg';
 import './TakingCareContent.scss';
+
+import { useTranslation } from 'react-i18next';
 
 import Dachshund from '@/assets/dogs/dachshund.png';
 import PinkPrint from '@/assets/dogs/pinkprint.svg';
@@ -9,21 +8,15 @@ import PurplePrint from '@/assets/dogs/purpleprint.svg';
 import Poodle from '@/assets/dogs/whitepoodle.png';
 import YellowPrint from '@/assets/dogs/yellow-print.svg';
 
+import BackButton from '../BackButton/BackButton';
+
 export default function TakingCareContent() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
 
   return (
     <div className="takingcare-page">
       <div className="container">
-        {/* back arrow */}
-        <button
-          className="takingcare-page__back"
-          onClick={() => navigate(-1)}
-          aria-label={t('common.back')}
-        >
-          <img src={Arrow} alt="" />
-        </button>
+        <BackButton />
 
         {/* hero */}
         <header className="takingcare-page__hero">
@@ -58,8 +51,6 @@ export default function TakingCareContent() {
             <h2>{t('takingcare.section2.title')}</h2>
             <p>{t('takingcare.section2.text')}</p>
           </section>
-
-          {/* additional sections can be added here */}
         </article>
       </div>
     </div>
