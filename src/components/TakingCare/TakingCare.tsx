@@ -1,7 +1,7 @@
 import './TakingCare.scss';
-const Arrow = '/icons/arrow.svg';
+
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import Dachshund from '@/assets/dogs/dachshund.png';
 import Dog from '@/assets/dogs/dog.png';
@@ -10,12 +10,9 @@ import PinkPrint from '@/assets/dogs/pinkprint.svg';
 import PurplePrint from '@/assets/dogs/purpleprint.svg';
 import Poodle from '@/assets/dogs/whitepoodle.png';
 import YellowPrint from '@/assets/dogs/yellow-print.svg';
+const Arrow = '/icons/arrow.svg';
 
 export default function TakingCare() {
-  const navigate = useNavigate();
-  const handleToContent = () => {
-    navigate('/takingcare');
-  };
   const { t } = useTranslation();
   return (
     <div className="takingcare">
@@ -27,9 +24,9 @@ export default function TakingCare() {
             </div>
             <h1 className="takingcare-content_title">{t('takingcare.title')}</h1>
             <p className="takingcare-content_description">{t('takingcare.description')}</p>
-            <button className="btn" onClick={handleToContent}>
+            <Link to="/takingcare" className="btn">
               {t('takingcare.button')}
-            </button>
+            </Link>
             <div>
               <img className="takingcare-content_dog" src={Husky} alt="" />
             </div>
@@ -37,34 +34,22 @@ export default function TakingCare() {
           <div className="takingcare-content-images">
             <div className="takingcare-images">
               <div>
-                <img className="takingcare-images_dog" src={Dog} alt="Dog black" />
+                <img className="takingcare-images_dog" src={Dog} alt="" />
               </div>
               <div>
-                <img className="takingcare-images_poodle" src={Poodle} alt="Dog black" />
+                <img className="takingcare-images_poodle" src={Poodle} alt="" />
               </div>
               <div>
-                <img
-                  className="takingcare-images_yellowprint"
-                  src={YellowPrint}
-                  alt="White poodle"
-                />
+                <img className="takingcare-images_yellowprint" src={YellowPrint} alt="" />
               </div>
               <div>
-                <img className="takingcare-images_dachshund" src={Dachshund} alt="Dachshund" />
+                <img className="takingcare-images_dachshund" src={Dachshund} alt="" />
               </div>
               <div>
-                <img
-                  className="takingcare-images_pinkprint"
-                  src={PinkPrint}
-                  alt="Pink Print of paw"
-                />
+                <img className="takingcare-images_pinkprint" src={PinkPrint} alt="" />
               </div>
               <div>
-                <img
-                  className="takingcare-images_purpleprint"
-                  src={PurplePrint}
-                  alt="Pink Print of paw"
-                />
+                <img className="takingcare-images_purpleprint" src={PurplePrint} alt="" />
               </div>
             </div>
           </div>

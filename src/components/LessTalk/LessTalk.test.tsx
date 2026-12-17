@@ -1,31 +1,32 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createMemoryRouter, RouterProvider } from 'react-router-dom';
+import { describe, expect, it, vi } from 'vitest';
 
 import LessTalk from './LessTalk';
-
-const navigate = vi.fn();
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-vi.mock('react-router-dom', () => ({
-  useNavigate: () => navigate,
-}));
+// a real router, so the "Explore more" link really changes the page
+const renderSection = () => {
+  const router = createMemoryRouter([
+    { path: '/', element: <LessTalk /> },
+    { path: '/lesstalk', element: <p>lesstalk page</p> },
+  ]);
+  render(<RouterProvider router={router} />);
+  return router;
+};
 
 const openVideo = async () => {
   const user = userEvent.setup();
-  render(<LessTalk />);
+  renderSection();
   await user.click(screen.getByRole('button', { name: 'lesstalk.playVideo' }));
   return user;
 };
 
 describe('LessTalk', () => {
-  beforeEach(() => {
-    navigate.mockClear();
-  });
-
   it('opens the video in a dialog when the play button is clicked', async () => {
     await openVideo();
 
@@ -59,12 +60,15 @@ describe('LessTalk', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('navigates to the lesstalk page from the read more button', async () => {
+  it('links to the lesstalk page with "Explore more"', async () => {
     const user = userEvent.setup();
-    render(<LessTalk />);
+    const router = renderSection();
 
-    await user.click(screen.getByRole('button', { name: 'lesstalk.button' }));
+    const link = screen.getByRole('link', { name: 'lesstalk.button' });
+    expect(link).toHaveAttribute('href', '/lesstalk');
 
-    expect(navigate).toHaveBeenCalledWith('/lesstalk');
+    await user.click(link);
+    expect(router.state.location.pathname).toBe('/lesstalk');
+    expect(screen.getByText('lesstalk page')).toBeInTheDocument();
   });
 });
