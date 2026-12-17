@@ -78,17 +78,36 @@
     }
   }
 
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
   &__title {
-    font-size: 48px;
+    margin: 0;
+    font-size: 32px;
     font-weight: 400;
+    line-height: 1.25;
+    white-space: pre-line;
     color: var(--primary-dark);
+
+    @include from($tablet) {
+      font-size: 44px;
+    }
+
+    @include from($desktop) {
+      font-size: 64px;
+    }
   }
 
   &__intro {
-    font-size: 20px;
-    font-family: 'Rowdies', sans-serif;
-    color: var(--primary-dark);
-    max-width: 700px;
+    margin: 0;
+    font-size: 18px;
+
+    @include from($tablet) {
+      font-size: 20px;
+    }
   }
 
   &__body {

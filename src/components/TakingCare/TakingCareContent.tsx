@@ -20,8 +20,10 @@ export default function TakingCareContent() {
 
         {/* hero */}
         <header className="takingcare-page__hero">
-          <h1 className="takingcare-page__title">{t('takingcare.title')}</h1>
-          <p className="takingcare-page__intro">{t('takingcare.intro')}</p>
+          <div className="takingcare-page__text">
+            <h1 className="takingcare-page__title">{t('takingcare.title')}</h1>
+            <p className="takingcare-page__intro">{t('takingcare.intro')}</p>
+          </div>
 
           {/* decorative icons */}
           <div className="takingcare-page__decor">
