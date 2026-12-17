@@ -1,29 +1,22 @@
 import './LessTalkContent.scss';
 
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import Dog from '@/assets/dogs/shetland.png';
 
-const BackArrow = '/icons/arrow.svg';
+import BackButton from '../BackButton/BackButton';
+
 const Pow = '/dogs/paw.svg';
 
 export default function LessTalkContent() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  // opened directly (new tab, shared link): there is no page of ours to go back to
-  const goBack = () => (location.key === 'default' ? navigate('/') : navigate(-1));
 
   return (
     <div className="lesstalk-page">
       <div className="container">
         {/* back arrow */}
-        <button type="button" className="lesstalk-page__back" onClick={goBack}>
-          <img src={BackArrow} alt="" />
-          {t('common.back')}
-        </button>
+        <BackButton />
 
         {/* hero */}
         <header className="lesstalk-page__hero">
