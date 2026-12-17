@@ -41,4 +41,16 @@ describe('ExpertsForm', () => {
       expect(screen.getByPlaceholderText('experts.form.yourName')).toHaveValue(''),
     );
   });
+
+  it('keeps "Explore more" on Home and takes another label when given one', () => {
+    const { unmount } = render(<ExpertsForm />);
+    expect(screen.getByRole('button', { name: 'experts.form.exploreMore' })).toBeInTheDocument();
+    unmount();
+
+    render(<ExpertsForm submitLabel="Send" />);
+    expect(screen.getByRole('button', { name: 'Send' })).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'experts.form.exploreMore' }),
+    ).not.toBeInTheDocument();
+  });
 });
