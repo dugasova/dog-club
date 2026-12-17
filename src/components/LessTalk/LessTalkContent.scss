@@ -6,15 +6,26 @@
   padding: 80px 0 120px;
 
   &__back {
-    background: none;
-    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     padding: 0;
     margin-bottom: 24px;
+    border: none;
+    background: none;
+    font-size: 18px;
+    color: var(--primary-dark);
     cursor: pointer;
 
     img {
-      width: fit-content;
-      height: fit-content;
+      width: 40px;
+      height: auto;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--primary-color-yellow);
+      }
     }
   }
 
@@ -66,20 +77,32 @@
 
     .decor-pow_right {
       bottom: -10%;
-      right: -10%;
+      right: 0;
     }
   }
 
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* same sizes as the "Less talk" heading on Home; \n in the text breaks the line */
   &__title {
-    font-size: 48px;
+    margin: 0;
+    font-size: 32px;
     font-weight: 400;
+    line-height: 1.25;
+    white-space: pre-line;
     color: var(--primary-dark);
   }
 
   &__intro {
-    font-size: 20px;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
     color: var(--primary-dark);
-    max-width: 700px;
+    max-width: 600px;
   }
 
   &__body {
@@ -99,6 +122,20 @@
       }
     }
   }
+
+  /* after the article, so it doesn't become a third column on tablet+ */
+  /* same size as the "Explore more" button in the Less talk section on Home */
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    margin-top: 48px;
+    padding: 0 24px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+  }
 }
 
 @include from($tablet) {
@@ -108,11 +145,37 @@
       text-align: left;
       justify-content: space-between;
       align-items: center;
+      gap: 40px;
+    }
+
+    &__title {
+      font-size: 44px;
+    }
+
+    &__intro {
+      font-size: 20px;
     }
 
     &__body {
       flex-direction: row;
       gap: 80px;
     }
+
+    &__decor {
+      width: 280px;
+      height: 280px;
+    }
+
+    &__cta {
+      height: 52px;
+      padding: 0 32px;
+      font-size: 18px;
+    }
+  }
+}
+
+@include from($desktop) {
+  .lesstalk-page__title {
+    font-size: 64px;
   }
 }
