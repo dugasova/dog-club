@@ -55,6 +55,24 @@
     }
   }
 
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    margin-top: 48px;
+    padding: 0 24px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+
+    @include from($tablet) {
+      height: 52px;
+      padding: 0 32px;
+      font-size: 18px;
+    }
+  }
+
   &__text {
     display: flex;
     flex-direction: column;

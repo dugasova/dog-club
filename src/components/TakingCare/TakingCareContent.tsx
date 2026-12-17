@@ -1,6 +1,7 @@
 import './TakingCareContent.scss';
 
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 import Dachshund from '@/assets/dogs/dachshund.png';
 import PinkPrint from '@/assets/dogs/pinkprint.svg';
@@ -38,6 +39,10 @@ export default function TakingCareContent() {
             <p>{t('takingcare.section2.text')}</p>
           </section>
         </article>
+
+        <Link to="/services" className="takingcare-page__cta btn">
+          {t('takingcare.cta')}
+        </Link>
       </div>
 
       {/* decorative icons: placed in the page's empty margins, never over the text */}
