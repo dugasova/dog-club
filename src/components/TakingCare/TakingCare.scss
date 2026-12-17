@@ -2,7 +2,7 @@
 
 .takingcare {
   position: relative;
-  background-image: url('../../assets/background/firstbg.svg');
+  background-image: url('../../assets/background/mobile-takingcare.svg');
   max-width: 100%;
   overflow: hidden;
   background-repeat: no-repeat;
@@ -98,6 +98,8 @@
 
 @include from($tablet) {
   .takingcare {
+    background-image: url('../../assets/background/firstbg.svg');
+
     &-content {
       position: relative;
       display: flex;
@@ -164,7 +166,8 @@
         height: auto;
       }
 
-      // above the orange blob, not on it, as in the design (keeps top: -95px from mobile)
+      // above the orange blob, not on it, as in the design:
+      // top: -95px comes from the base rule (mobile overrides it with bottom)
       &_poodle {
         position: absolute;
         width: 48px;
@@ -220,7 +223,7 @@
   .takingcare {
     &-content {
       position: relative; // small images are placed relative to the text block
-      padding-bottom: 64px; // room for the row under the button
+      padding-bottom: 64px; // room for the row under the button: photos and paws stay inside it
 
       &-text {
         text-align: center;
@@ -231,7 +234,7 @@
       }
 
       &_dog {
-        bottom: 40px;
+        bottom: 24px; // 24 + 32px photo = 56px, below the button (64px)
         left: 4%;
       }
     }
@@ -242,7 +245,7 @@
 
       &_poodle {
         top: auto;
-        bottom: 40px;
+        bottom: 24px; // 24 + 32px photo = 56px, below the button (64px)
         right: 4%;
       }
 
