@@ -27,14 +27,17 @@ export default function LessTalkContent() {
 
         {/* hero */}
         <header className="lesstalk-page__hero">
-          <h1 className="lesstalk-page__title">{t('lesstalk.title')}</h1>
-          <p className="lesstalk-page__intro">{t('lesstalk.intro')}</p>
+          {/* title and intro stay together in one column, the dog goes beside them */}
+          <div className="lesstalk-page__text">
+            <h1 className="lesstalk-page__title">{t('lesstalk.title')}</h1>
+            <p className="lesstalk-page__intro">{t('lesstalk.intro')}</p>
+          </div>
 
           {/* decorative icons from homepage */}
           <div className="lesstalk-page__decor">
             <div className="decor-circle1">
               <div className="decor-circle2">
-                <img src={Dog} alt="shetland" />
+                <img src={Dog} alt="" />
               </div>
               <div className="decor-pow_left">
                 <img src={Pow} alt="" />

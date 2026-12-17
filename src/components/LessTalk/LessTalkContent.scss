@@ -77,20 +77,32 @@
 
     .decor-pow_right {
       bottom: -10%;
-      right: -10%;
+      right: 0;
     }
   }
 
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* same sizes as the "Less talk" heading on Home; \n in the text breaks the line */
   &__title {
-    font-size: 48px;
+    margin: 0;
+    font-size: 32px;
     font-weight: 400;
+    line-height: 1.25;
+    white-space: pre-line;
     color: var(--primary-dark);
   }
 
   &__intro {
-    font-size: 20px;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
     color: var(--primary-dark);
-    max-width: 700px;
+    max-width: 600px;
   }
 
   &__body {
@@ -119,11 +131,31 @@
       text-align: left;
       justify-content: space-between;
       align-items: center;
+      gap: 40px;
+    }
+
+    &__title {
+      font-size: 44px;
+    }
+
+    &__intro {
+      font-size: 20px;
     }
 
     &__body {
       flex-direction: row;
       gap: 80px;
     }
+
+    &__decor {
+      width: 280px;
+      height: 280px;
+    }
+  }
+}
+
+@include from($desktop) {
+  .lesstalk-page__title {
+    font-size: 64px;
   }
 }
