@@ -3,6 +3,10 @@
 .contacts {
   padding: 4rem 1rem;
   background-color: var(--color-bg-surface);
+  /* the grey reaches down to the footer instead of stopping above the dog's
+     space, which would leave a white strip there */
+  margin-bottom: calc(-1 * var(--footer-offset));
+  padding-bottom: calc(4rem + var(--footer-offset));
 
   &__container {
     max-width: 1200px;
@@ -12,11 +16,18 @@
     gap: 3rem;
   }
 
+  /* title and description; the gap between them is set here, not by margins */
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
   &__title {
+    margin: 0;
     font-size: 2.8rem;
     color: var(--color-text);
     text-align: center;
-    margin-bottom: 1rem;
   }
 
   &__description {
@@ -24,8 +35,13 @@
     color: var(--color-text-muted);
     text-align: center;
     max-width: 800px;
-    margin: 0 auto 2rem auto;
+    margin: 0 auto;
     line-height: 1.6;
+  }
+
+  // browsers show <address> in italics by default
+  &__address {
+    font-style: normal;
   }
 
   &__info-social {
@@ -120,66 +136,5 @@
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     max-width: 700px;
     margin: 0 auto;
-
-    .contacts__subtitle {
-      margin-bottom: 2rem;
-    }
-  }
-
-  &__form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  &__form-group {
-    display: flex;
-    flex-direction: column;
-  }
-
-  &__label {
-    margin-bottom: 0.5rem;
-    font-weight: 600;
-    color: var(--color-text);
-  }
-
-  &__input,
-  &__textarea {
-    padding: 0.8rem 1rem;
-    border: 1px solid var(--color-border);
-    border-radius: 5px;
-    font-size: 1rem;
-    width: 100%;
-    box-sizing: border-box;
-    transition: border-color 0.3s ease;
-
-    &:focus {
-      outline: none;
-      border-color: var(--primary-color-yellow);
-      box-shadow: 0 0 0 2px rgba(255, 159, 14, 0.25);
-    }
-  }
-
-  &__textarea {
-    resize: vertical;
-    min-height: 120px;
-  }
-
-  &__button {
-    background-color: var(--primary-color-yellow);
-    color: var(--primary-color);
-    padding: 1rem 1.5rem;
-    border: none;
-    border-radius: 5px;
-    font-size: 1.1rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    align-self: flex-start;
-
-    @media (hover: hover) {
-      &:hover {
-        background-color: var(--secondary-yellow-light);
-      }
-    }
   }
 }
