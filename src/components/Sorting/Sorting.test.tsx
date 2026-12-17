@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -98,6 +98,34 @@ describe('Sorting', () => {
     render(<Sorting onClose={vi.fn()} />);
 
     expect(screen.getByRole('button', { name: 'sorting.options.Cheaper first' })).toHaveFocus();
+  });
+
+  it('keeps Tab inside the list of options', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <button>before</button>
+        <Sorting onClose={vi.fn()} />
+        <button>after</button>
+      </>,
+    );
+    const options = within(screen.getByRole('dialog')).getAllByRole('button');
+
+    options[options.length - 1].focus();
+    await user.tab();
+    expect(options[0]).toHaveFocus();
+
+    await user.tab({ shift: true });
+    expect(options[options.length - 1]).toHaveFocus();
+  });
+
+  it('keeps focus in the dialog when its title is clicked', async () => {
+    const user = userEvent.setup();
+    render(<Sorting onClose={vi.fn()} />);
+
+    await user.click(screen.getByRole('heading', { name: 'sorting.title' }));
+
+    expect(screen.getByRole('dialog')).toHaveFocus();
   });
 
   it('closes on Escape', async () => {
