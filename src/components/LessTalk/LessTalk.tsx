@@ -2,7 +2,7 @@ import './LessTalk.scss';
 
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import Bowl from '@/assets/lesstalk/bowl.webp';
 import LesstalkImage from '@/assets/lesstalk/lesstolkleft.svg';
@@ -14,12 +14,8 @@ const VIDEO_ID = 'nYMRS24mATg';
 
 export default function LessTalk() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const [videoOpen, setVideoOpen] = useState(false);
 
-  const handleToLessTalkContent = () => {
-    navigate('/lesstalk');
-  };
   const closeVideo = useCallback(() => setVideoOpen(false), []);
   useEscapeKey(closeVideo);
   return (
@@ -96,9 +92,9 @@ export default function LessTalk() {
         </h2>
         <p className="lesstalk-description">{t('lesstalk.description')}</p>
         <div className="lesstalk-actions">
-          <button onClick={handleToLessTalkContent} className="lesstalk_btn btn">
+          <Link to="/lesstalk" className="lesstalk_btn btn">
             {t('lesstalk.button')}
-          </button>
+          </Link>
           <button
             className="lesstalk-sheltland__btn play"
             onClick={() => setVideoOpen(true)}
