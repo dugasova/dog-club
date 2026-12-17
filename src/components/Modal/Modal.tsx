@@ -1,8 +1,9 @@
 import './Modal.scss';
 
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 const Close = '/icons/closemodal.svg';
@@ -24,21 +25,7 @@ export default function Modal({
   useEscapeKey(handleClick);
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    // remember what opened the dialog, so focus can go back there on close
-    const opener = document.activeElement as HTMLElement | null;
-    dialogRef.current?.focus();
-
-    // the page behind the dialog shouldn't scroll
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      opener?.focus();
-    };
-  }, []);
+  useDialogFocus(dialogRef);
 
   return (
     <div
