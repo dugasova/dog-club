@@ -1,3 +1,5 @@
+@use './breakpoints' as *;
+
 @mixin auth-page-container {
   display: flex;
   justify-content: center;
@@ -41,7 +43,7 @@
       border-color 200ms ease,
       box-shadow 200ms ease;
 
-    @media (hover: hover) {
+    @include hover {
       &:hover {
         border-color: var(--menu-accent, #ffd166);
       }
@@ -81,7 +83,7 @@
   letter-spacing: 0.5px;
 
   /* touch screens keep :hover after a tap, so the lift is mouse-only */
-  @media (hover: hover) {
+  @include hover {
     &:hover:not(:disabled) {
       background: var(--secondary-yellow-light);
       transform: translateY(-2px);
@@ -111,7 +113,7 @@
     text-decoration: none;
     font-weight: 600;
 
-    @media (hover: hover) {
+    @include hover {
       &:hover {
         text-decoration: underline;
       }

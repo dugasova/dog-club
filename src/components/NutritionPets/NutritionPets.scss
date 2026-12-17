@@ -103,7 +103,7 @@
         border-left: 1px solid var(--secondary-gray);
       }
 
-      @media (hover: hover) {
+      @include hover {
         &:hover:not(.nutri-sorting-bar__option--active) {
           color: var(--primary-color-yellow);
         }
@@ -146,7 +146,7 @@
   cursor: pointer;
   transition: all 0.3s ease-in-out;
 
-  @media (hover: hover) {
+  @include hover {
     &:hover {
       background-color: transparent;
       color: var(--primary-color-yellow);

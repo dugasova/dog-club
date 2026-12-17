@@ -1,4 +1,5 @@
 @use '../../styles/auth' as auth;
+@use '../../styles/breakpoints' as *;
 
 .signup-container {
   @include auth.auth-page-container;
@@ -21,7 +22,7 @@
   font-weight: 600;
   cursor: pointer;
 
-  @media (hover: hover) {
+  @include hover {
     &:hover {
       text-decoration: underline;
     }

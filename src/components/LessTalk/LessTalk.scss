@@ -81,7 +81,7 @@
     transition:
       background-color 0.2s ease,
       transform 0.2s ease;
-    @media (hover: hover) {
+    @include hover {
       &:hover {
         background-color: var(--secondary-yellow-light);
       }
@@ -253,7 +253,7 @@
     color: var(--primary-color);
     text-decoration: underline;
 
-    @media (hover: hover) {
+    @include hover {
       &:hover {
         color: var(--primary-color-yellow);
       }

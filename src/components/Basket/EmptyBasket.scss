@@ -49,7 +49,7 @@
     margin-top: 16px;
     transition: background-color 0.2s;
 
-    @media (hover: hover) {
+    @include hover {
       &:hover {
         background-color: var(--secondary-yellow-light);
       }

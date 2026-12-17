@@ -64,7 +64,7 @@
       color: var(--primary-color-yellow);
     }
 
-    @media (hover: hover) {
+    @include hover {
       &:hover {
         color: var(--primary-color-yellow);
       }
@@ -77,7 +77,7 @@
       /* --primary-color-yellow */
     }
 
-    @media (hover: hover) {
+    @include hover {
       &:hover .sorting__img {
         filter: invert(64%) sepia(76%) saturate(1500%) hue-rotate(358deg) brightness(101%)
           contrast(103%);

@@ -31,7 +31,7 @@
         height: 20px;
         transition: transform 0.2s;
 
-        @media (hover: hover) {
+        @include hover {
           &:hover {
             transform: scale(1.1);
           }
@@ -136,7 +136,7 @@
                 border-radius: 6px;
                 transition: background-color 0.2s;
 
-                @media (hover: hover) {
+                @include hover {
                   &:hover {
                     background-color: #eae2c0;
                   }
@@ -161,7 +161,7 @@
             font-size: 14px;
             transition: background-color 0.2s;
 
-            @media (hover: hover) {
+            @include hover {
               &:hover {
                 background-color: #c0b12b75;
               }
@@ -201,7 +201,7 @@
         font-size: 16px;
         cursor: pointer;
 
-        @media (hover: hover) {
+        @include hover {
           &:hover {
             background-color: var(--primary-color-yellow);
           }
@@ -264,7 +264,7 @@
     transition: inherit;
   }
 
-  @media (hover: hover) {
+  @include hover {
     &:hover::before {
       left: 100%;
     }
@@ -280,7 +280,7 @@
       transform: rotate(180deg);
     }
 
-    @media (hover: hover) {
+    @include hover {
       &:hover {
         transform: translateY(-2px);
         box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
@@ -302,7 +302,7 @@
     color: var(--primary-color);
     box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
 
-    @media (hover: hover) {
+    @include hover {
       &:hover {
         transform: translateY(-2px);
         box-shadow: 0 6px 20px rgba(255, 152, 0, 0.6);
@@ -339,7 +339,7 @@
   position: relative;
   overflow: hidden;
 
-  @media (hover: hover) {
+  @include hover {
     &:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);

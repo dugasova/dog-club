@@ -99,7 +99,7 @@
     margin-top: 12px;
     background-color: var(--color-danger);
 
-    @media (hover: hover) {
+    @include hover {
       &:hover:not(:disabled) {
         background-color: var(--color-danger-hover);
       }
@@ -110,7 +110,7 @@
   &__cancel-button {
     background-color: var(--menu-accent);
 
-    @media (hover: hover) {
+    @include hover {
       &:hover:not(:disabled) {
         background-color: var(--primary-color-yellow);
       }
@@ -171,7 +171,7 @@
     text-decoration: none;
     transition: background-color 0.2s;
 
-    @media (hover: hover) {
+    @include hover {
       &:hover {
         background-color: var(--primary-color-yellow);
       }

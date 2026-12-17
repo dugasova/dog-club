@@ -80,7 +80,7 @@
       box-shadow 0.2s ease,
       transform 0.2s ease;
 
-    @media (hover: hover) {
+    @include hover {
       &:hover {
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
         transform: translateY(-4px);
@@ -126,7 +126,7 @@
       padding: 0;
       cursor: pointer;
 
-      @media (hover: hover) {
+      @include hover {
         &:hover {
           color: var(--secondary-yellow-light);
         }

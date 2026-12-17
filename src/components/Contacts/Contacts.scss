@@ -99,7 +99,7 @@
     text-decoration: none;
     transition: color 0.3s ease;
 
-    @media (hover: hover) {
+    @include hover {
       &:hover {
         color: var(--primary-color-yellow);
       }
@@ -121,7 +121,7 @@
       height: 36px;
       transition: transform 0.3s ease;
 
-      @media (hover: hover) {
+      @include hover {
         &:hover {
           transform: translateY(-3px);
         }

@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as *;
+
 .back-button {
   display: inline-flex;
   align-items: center;
@@ -15,7 +17,7 @@
     height: auto;
   }
 
-  @media (hover: hover) {
+  @include hover {
     &:hover {
       color: var(--primary-color-yellow);
     }
