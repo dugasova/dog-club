@@ -1,7 +1,7 @@
 import './LessTalkContent.scss';
 
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import Dog from '@/assets/dogs/shetland.png';
 
@@ -64,6 +64,9 @@ export default function LessTalkContent() {
             <p>{t('lesstalk.section2.text')}</p>
           </section>
         </article>
+        <Link to="/contact" className="lesstalk-page__cta btn">
+          {t('lesstalk.cta')}
+        </Link>
       </div>
     </div>
   );

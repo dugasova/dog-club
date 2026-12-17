@@ -122,6 +122,20 @@
       }
     }
   }
+
+  /* after the article, so it doesn't become a third column on tablet+ */
+  /* same size as the "Explore more" button in the Less talk section on Home */
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    margin-top: 48px;
+    padding: 0 24px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+  }
 }
 
 @include from($tablet) {
@@ -150,6 +164,12 @@
     &__decor {
       width: 280px;
       height: 280px;
+    }
+
+    &__cta {
+      height: 52px;
+      padding: 0 32px;
+      font-size: 18px;
     }
   }
 }
