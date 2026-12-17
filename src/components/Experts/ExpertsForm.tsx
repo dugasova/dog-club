@@ -4,7 +4,12 @@ import { useTranslation } from 'react-i18next';
 
 import ContactForm from '../ContactForm/ContactForm';
 
-export default function ExpertsForm() {
+interface ExpertsFormProps {
+  /** button text; Home keeps "Explore more" */
+  submitLabel?: string;
+}
+
+export default function ExpertsForm({ submitLabel }: ExpertsFormProps) {
   const { t } = useTranslation();
 
   return (
@@ -13,7 +18,7 @@ export default function ExpertsForm() {
       <p className="experts-description">{t('experts.description')}</p>
       <ContactForm
         formClassName="experts-form"
-        submitLabel={t('experts.form.exploreMore')}
+        submitLabel={submitLabel ?? t('experts.form.exploreMore')}
         submitClassName="experts-form-btn btn"
       />
     </div>
