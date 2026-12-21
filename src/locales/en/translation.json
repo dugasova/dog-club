@@ -147,7 +147,9 @@
       "comment": "Amazing Products & Delivery on time."
     },
     "previous": "Previous customers",
-    "next": "Next customers"
+    "next": "Next customers",
+    "slides": "Reviews",
+    "slide": "Review {{number}} of {{total}}"
   },
   "contacts": {
     "title": "Get in Touch With Us",

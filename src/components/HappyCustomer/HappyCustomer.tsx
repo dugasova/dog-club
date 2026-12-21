@@ -3,7 +3,6 @@ import './HappyCustomer.scss';
 import { useState } from 'react';
 const Sliderarrow = '/icons/sliderarrow.svg';
 import { useTranslation } from 'react-i18next';
-import { RxDotFilled } from 'react-icons/rx';
 
 import { CUSTOMERS } from '@/data';
 
@@ -72,15 +71,25 @@ export default function HappyCustomer() {
         </button>
       </div>
 
-      <div className="happy-customer__dots-wrapper">
-        {CUSTOMERS.map((_, idx) => (
-          <RxDotFilled
-            size={30}
-            key={idx}
-            className={`happy-customer__dot ${idx >= index && idx < index + visibleCount ? 'active' : ''}`}
-            onClick={() => setIndex(Math.min(idx, maxIndex))}
-          />
-        ))}
+      <div
+        className="happy-customer__dots-wrapper"
+        role="group"
+        aria-label={t('happycustomers.slides')}
+      >
+        {CUSTOMERS.map((customer, idx) => {
+          const isVisible = idx >= index && idx < index + visibleCount;
+
+          return (
+            <button
+              type="button"
+              key={customer.id}
+              aria-label={t('happycustomers.slide', { number: idx + 1, total: CUSTOMERS.length })}
+              aria-current={isVisible ? 'true' : undefined}
+              className={`happy-customer__dot${isVisible ? ' happy-customer__dot--active' : ''}`}
+              onClick={() => setIndex(Math.min(idx, maxIndex))}
+            />
+          );
+        })}
       </div>
     </section>
   );
