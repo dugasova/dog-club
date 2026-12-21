@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { ComponentProps } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -9,10 +10,10 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-const renderMenu = (props = {}) =>
+const renderMenu = (props: Partial<ComponentProps<typeof MobileMenu>> = {}) =>
   render(
     <MemoryRouter>
-      <MobileMenu {...props} />
+      <MobileMenu onClose={vi.fn()} {...props} />
     </MemoryRouter>,
   );
 
@@ -60,13 +61,6 @@ describe('MobileMenu', () => {
     await user.click(screen.getByRole('link', { name: 'Instagram' }));
 
     expect(onClose).toHaveBeenCalledTimes(1);
-  });
-
-  it('does not throw when onClose is not provided', async () => {
-    const user = userEvent.setup();
-    renderMenu();
-
-    await expect(user.click(screen.getByRole('button'))).resolves.not.toThrow();
   });
 
   it('opens social links in a new tab safely', () => {

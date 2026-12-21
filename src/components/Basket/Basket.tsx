@@ -1,7 +1,7 @@
 import './Basket.scss';
 
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import { useCart } from '@/context/useCart';
 import { selectTotalPrice } from '@/store/cart/selectors';
@@ -17,19 +17,10 @@ const ArrowIcon = '/icons/servicearrow.svg';
 
 export default function Basket() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { state, dispatch } = useCart();
   const { checkout, isSubmitting, modalMessage, closeModal } = useCheckout();
 
   const totalPrice = selectTotalPrice(state);
-
-  const handleGoToHome = () => {
-    navigate('/');
-  };
-
-  const handleGoToPurchases = () => {
-    navigate('/happy-customer');
-  };
 
   const handleRemoveItem = (id: number) => {
     dispatch({ type: 'REMOVE_ITEM', id });
@@ -87,22 +78,14 @@ export default function Basket() {
               </h3>
 
               <div className="cart-footer__navigate">
-                <button
-                  type="button"
-                  className="cart-footer__navigate-btn btn-home"
-                  onClick={handleGoToHome}
-                >
+                <Link to="/" className="cart-footer__navigate-btn btn-home">
                   <img src={ArrowIcon} alt="" />
                   {t('basket.goToHome')}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleGoToPurchases}
-                  className="cart-footer__navigate-btn btn-purchases"
-                >
+                </Link>
+                <Link to="/happy-customer" className="cart-footer__navigate-btn btn-purchases">
                   <img src={ArrowIcon} alt="" />
                   {t('basket.goToPurchases')}
-                </button>
+                </Link>
                 <button
                   type="button"
                   className="checkout-btn"

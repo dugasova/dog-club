@@ -1,34 +1,44 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 
 import EmptyBasket from './EmptyBasket';
-
-const navigate = vi.fn();
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-vi.mock('react-router-dom', () => ({
-  useNavigate: () => navigate,
-}));
+const renderEmptyBasket = () => {
+  const router = createMemoryRouter(
+    [
+      { path: '/basket', element: <EmptyBasket /> },
+      { path: '/happy-customer', element: <p>shop page</p> },
+    ],
+    { initialEntries: ['/basket'] },
+  );
+  render(<RouterProvider router={router} />);
+  return router;
+};
 
 describe('EmptyBasket', () => {
   it('renders the empty basket message', () => {
-    render(<EmptyBasket />);
+    renderEmptyBasket();
 
     expect(screen.getByRole('heading', { name: 'empty.title' })).toBeInTheDocument();
     expect(screen.getByText('empty.empty')).toBeInTheDocument();
     expect(screen.getByText('empty.desc')).toBeInTheDocument();
   });
 
-  it('navigates to the happy customers page when the button is clicked', async () => {
+  it('links to the shop page', async () => {
     const user = userEvent.setup();
-    render(<EmptyBasket />);
+    const router = renderEmptyBasket();
 
-    await user.click(screen.getByRole('button', { name: 'basket.goToPurchases' }));
+    const link = screen.getByRole('link', { name: 'basket.goToPurchases' });
+    expect(link).toHaveAttribute('href', '/happy-customer');
 
-    expect(navigate).toHaveBeenCalledWith('/happy-customer');
+    await user.click(link);
+    expect(router.state.location.pathname).toBe('/happy-customer');
+    expect(screen.getByText('shop page')).toBeInTheDocument();
   });
 });
