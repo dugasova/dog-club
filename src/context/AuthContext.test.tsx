@@ -66,6 +66,16 @@ describe('AuthContextProvider', () => {
       expect(mockSetDoc).toHaveBeenCalledWith(docRef, { savedFood: [] });
     });
 
+    it('names the document with the email Firebase stores, not the one typed in the form', async () => {
+      // Firebase lowers the case of the email; the security rules compare with that form
+      mockCreateUser.mockResolvedValue({ user: { uid: 'user-1', email: 'anna@mail.com' } });
+      const { result } = renderAuth();
+
+      await act(() => result.current.signUp('Anna@Mail.com', 'secret123'));
+
+      expect(mockDoc).toHaveBeenCalledWith({}, 'users', 'anna@mail.com');
+    });
+
     it('rejects when creating the Firestore document fails', async () => {
       mockSetDoc.mockRejectedValue(new Error('firestore unavailable'));
       const { result } = renderAuth();
