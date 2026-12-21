@@ -1,12 +1,27 @@
+// inside the site the page sits between the header and the footer,
+// so it fills part of the screen, not all of it
 .error-container {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 100vh;
-}
-.error {
-  align-self: center;
-  color: var(--primary-color-yellow);
+  gap: 24px;
+  min-height: 60vh;
+  padding: 48px 24px;
   text-align: center;
-  margin-top: 50px;
+}
+
+.error-title {
+  margin: 0;
+  color: var(--primary-color-yellow);
+}
+
+.error-text {
+  max-width: 480px;
+  margin: 0;
+  font-size: 18px;
+}
+
+.error-home {
+  text-decoration: none;
 }
