@@ -1,5 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { CartItem } from '@/types';
@@ -15,21 +16,10 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-vi.mock('react-router-dom', () => ({
+// the real router, so links work; only navigate() is replaced
+vi.mock('react-router-dom', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('react-router-dom')>()),
   useNavigate: () => navigate,
-  Link: ({
-    children,
-    to,
-    className,
-  }: {
-    children: React.ReactNode;
-    to: string;
-    className?: string;
-  }) => (
-    <a href={to} className={className}>
-      {children}
-    </a>
-  ),
 }));
 
 vi.mock('@/context/useCart', () => ({
@@ -64,7 +54,8 @@ const item = (overrides: Partial<CartItem> = {}): CartItem => ({
   ...overrides,
 });
 
-const renderHeader = () => render(<Header onContactUsClick={vi.fn()} />);
+const renderHeader = (onContactUsClick = vi.fn()) =>
+  render(<Header onContactUsClick={onContactUsClick} />, { wrapper: MemoryRouter });
 
 describe('Header', () => {
   beforeEach(() => {
@@ -87,13 +78,13 @@ describe('Header', () => {
     expect(screen.queryByText(/^\d+$/)).not.toBeInTheDocument();
   });
 
-  it('navigates to /basket when the basket button is clicked', async () => {
-    const user = userEvent.setup();
+  it('links to the basket, named by its label rather than the icon', () => {
     renderHeader();
 
-    await user.click(screen.getByRole('button', { name: 'header.basket' }));
-
-    expect(navigate).toHaveBeenCalledWith('/basket');
+    const basket = screen.getByRole('link', { name: 'header.basket' });
+    expect(basket).toHaveAttribute('href', '/basket');
+    // the icon is decorative, so the name isn't read twice
+    expect(basket.querySelector('img')).toHaveAttribute('alt', '');
   });
 
   it('links the logo to the home page', () => {
@@ -101,12 +92,12 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: 'DogClub — home' })).toHaveAttribute('href', '/');
   });
 
-  it('shows login and signup buttons when logged out', () => {
+  it('shows login and signup links when logged out', () => {
     authUser = null;
     renderHeader();
 
-    expect(screen.getByRole('button', { name: 'header.login' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'header.signup' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'header.login' })).toHaveAttribute('href', '/login');
+    expect(screen.getByRole('link', { name: 'header.signup' })).toHaveAttribute('href', '/signup');
     expect(screen.queryByRole('button', { name: 'header.logout' })).not.toBeInTheDocument();
   });
 
@@ -119,25 +110,7 @@ describe('Header', () => {
       '/account',
     );
     expect(screen.getByRole('button', { name: 'header.logout' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'header.login' })).not.toBeInTheDocument();
-  });
-
-  it('navigates to /login when the login button is clicked', async () => {
-    const user = userEvent.setup();
-    renderHeader();
-
-    await user.click(screen.getByRole('button', { name: 'header.login' }));
-
-    expect(navigate).toHaveBeenCalledWith('/login');
-  });
-
-  it('navigates to /signup when the signup button is clicked', async () => {
-    const user = userEvent.setup();
-    renderHeader();
-
-    await user.click(screen.getByRole('button', { name: 'header.signup' }));
-
-    expect(navigate).toHaveBeenCalledWith('/signup');
+    expect(screen.queryByRole('link', { name: 'header.login' })).not.toBeInTheDocument();
   });
 
   it('calls logOut and navigates to / when the logout button is clicked', async () => {
@@ -155,7 +128,7 @@ describe('Header', () => {
   it('calls onContactUsClick when the contact button is clicked', async () => {
     const onContactUsClick = vi.fn();
     const user = userEvent.setup();
-    render(<Header onContactUsClick={onContactUsClick} />);
+    renderHeader(onContactUsClick);
 
     await user.click(screen.getByRole('button', { name: 'header.contactUs' }));
 
@@ -165,7 +138,7 @@ describe('Header', () => {
   it('has a contact button in the mobile menu that closes the menu and opens the form', async () => {
     const onContactUsClick = vi.fn();
     const user = userEvent.setup();
-    render(<Header onContactUsClick={onContactUsClick} />);
+    renderHeader(onContactUsClick);
 
     await user.click(screen.getByRole('button', { name: 'header.openMenu' }));
     const mobileMenu = screen.getByTestId('mobile-menu');
@@ -178,12 +151,15 @@ describe('Header', () => {
   it('opens the mobile menu when the hamburger button is clicked', async () => {
     const user = userEvent.setup();
     renderHeader();
+    const hamburger = screen.getByRole('button', { name: 'header.openMenu' });
 
     expect(screen.queryByTestId('mobile-menu')).not.toBeInTheDocument();
+    expect(hamburger).toHaveAttribute('aria-expanded', 'false');
 
-    await user.click(screen.getByRole('button', { name: 'header.openMenu' }));
+    await user.click(hamburger);
 
     expect(screen.getByTestId('mobile-menu')).toBeInTheDocument();
+    expect(hamburger).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('closes the mobile menu when MobileMenu calls onClose', async () => {
@@ -205,21 +181,20 @@ describe('Header', () => {
     await user.click(screen.getByRole('button', { name: 'header.openMenu' }));
     const menu = within(screen.getByTestId('mobile-menu'));
 
-    expect(menu.getByRole('button', { name: 'header.login' })).toBeInTheDocument();
-    expect(menu.getByRole('button', { name: 'header.signup' })).toBeInTheDocument();
+    expect(menu.getByRole('link', { name: 'header.login' })).toBeInTheDocument();
+    expect(menu.getByRole('link', { name: 'header.signup' })).toBeInTheDocument();
     expect(menu.getByTestId('lang-btn')).toBeInTheDocument();
   });
 
-  it('closes the mobile menu and navigates when login is chosen in it', async () => {
+  it('closes the mobile menu when login is chosen in it', async () => {
     const user = userEvent.setup();
     renderHeader();
 
     await user.click(screen.getByRole('button', { name: 'header.openMenu' }));
     await user.click(
-      within(screen.getByTestId('mobile-menu')).getByRole('button', { name: 'header.login' }),
+      within(screen.getByTestId('mobile-menu')).getByRole('link', { name: 'header.login' }),
     );
 
-    expect(navigate).toHaveBeenCalledWith('/login');
     expect(screen.queryByTestId('mobile-menu')).not.toBeInTheDocument();
   });
 });

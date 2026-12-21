@@ -59,7 +59,9 @@
     display: none;
 
     @include from($tablet) {
-      display: block;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
     }
   }
 
@@ -167,25 +169,36 @@
       opacity: 0.4;
       cursor: default;
     }
+  }
 
-    &__dot {
-      margin-top: 20px;
+  // the button is a 30px tap target, the visible dot is drawn by ::before
+  &__dot {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
 
-      font-size: 34px;
-      color: var(--light-gray);
-      cursor: pointer;
-      margin: 0 4px;
-      transition: color 0.2s ease;
+    &::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--secondary-gray);
+      transition: background-color 0.2s ease;
+    }
+
+    &--active::before {
+      background-color: var(--primary-color-yellow);
     }
   }
 }
 
 .btn__right {
   transform: rotate(180deg);
-}
-
-.active {
-  color: var(--primary-color-yellow);
 }
 
 @include below($nav) {

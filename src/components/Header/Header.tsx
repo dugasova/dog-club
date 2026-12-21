@@ -29,10 +29,6 @@ export default function Header({ onContactUsClick }: HeaderProps) {
 
   const navigate = useNavigate();
 
-  const handleBasketClick = () => {
-    navigate('/basket');
-  };
-
   const handleLogout = async () => {
     try {
       await navigate('/', { flushSync: true });
@@ -41,9 +37,6 @@ export default function Header({ onContactUsClick }: HeaderProps) {
       console.error(error);
     }
   };
-
-  const goToLogin = () => navigate('/login');
-  const goToSignup = () => navigate('/signup');
 
   const totalItems = selectTotalItems(state);
 
@@ -67,24 +60,12 @@ export default function Header({ onContactUsClick }: HeaderProps) {
       </div>
     ) : (
       <div className="header-auth">
-        <button
-          onClick={() => {
-            onAction?.();
-            goToLogin();
-          }}
-          className="header-auth-button"
-        >
+        <Link to="/login" className="header-auth-button" onClick={onAction}>
           {t('header.login')}
-        </button>
-        <button
-          onClick={() => {
-            onAction?.();
-            goToSignup();
-          }}
-          className="header-auth-button"
-        >
+        </Link>
+        <Link to="/signup" className="header-auth-button" onClick={onAction}>
           {t('header.signup')}
-        </button>
+        </Link>
       </div>
     );
 
@@ -101,21 +82,19 @@ export default function Header({ onContactUsClick }: HeaderProps) {
           <LanguageButton />
           <div className="header-controls">
             <div className="header-basket">
-              <button
-                className="header-basket"
-                aria-label={t('header.basket')}
-                onClick={handleBasketClick}
-              >
-                <img src={BasketImg} alt={t('header.basket')} />
+              <Link to="/basket" className="header-basket" aria-label={t('header.basket')}>
+                <img src={BasketImg} alt="" />
                 {totalItems > 0 && <span className="header-basket__count">{totalItems}</span>}
-              </button>
+              </Link>
               <button className="header-basket__btn" onClick={onContactUsClick}>
                 {t('header.contactUs')}
               </button>
             </div>
             <button
+              type="button"
               className="header-hamburger"
               aria-label={t('header.openMenu')}
+              aria-expanded={mobileOpen}
               onClick={() => setMobileOpen(true)}
             >
               <img src={Hamburger} alt="" />
