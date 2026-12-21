@@ -1,0 +1,23 @@
+// Security rules for Cloud Firestore.
+// Not deployed from here: paste them into Firebase Console → Firestore → Rules and press Publish.
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(email) {
+      return request.auth != null && request.auth.token.email == email;
+    }
+
+    // one document per user, named by their email: { savedFood: [orders] }
+    match /users/{email} {
+      allow read: if isOwner(email);
+      // sign-up creates it; checkout and deleting an order update it
+      allow create, update: if isOwner(email)
+        && request.resource.data.keys().hasOnly(['savedFood'])
+        && request.resource.data.savedFood is list;
+    }
+
+    // everything else is denied: Firestore allows only what a rule above allows
+  }
+}

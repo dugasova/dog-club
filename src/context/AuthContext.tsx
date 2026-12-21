@@ -17,7 +17,9 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
   async function signUp(email: string, password: string) {
     const credential = await createUserWithEmailAndPassword(auth, email, password);
     const { createUserDocument } = await import('../services/orders');
-    await createUserDocument(email);
+    // Firebase stores the email in lower case: "Anna@Mail.com" becomes "anna@mail.com".
+    // The document must use that form, because the rules compare it with the signed-in email.
+    await createUserDocument(credential.user.email ?? email);
     return credential;
   }
 
