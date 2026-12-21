@@ -1,4 +1,16 @@
 {
+  "pageTitles": {
+    "services": "Послуги",
+    "nutrition": "Корм для тварин",
+    "contact": "Контакти",
+    "basket": "Кошик",
+    "account": "Обліковий запис",
+    "login": "Вхід",
+    "signup": "Реєстрація",
+    "takingcare": "Догляд",
+    "lesstalk": "Прогулянки",
+    "notFound": "Сторінку не знайдено"
+  },
   "auth": {
     "errors": {
       "emailInUse": "Цей email вже зареєстровано. Спробуйте увійти.",

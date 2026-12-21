@@ -1,4 +1,16 @@
 {
+  "pageTitles": {
+    "services": "Services",
+    "nutrition": "Pet food",
+    "contact": "Contact",
+    "basket": "Cart",
+    "account": "Account",
+    "login": "Log in",
+    "signup": "Sign up",
+    "takingcare": "Taking care",
+    "lesstalk": "Walks",
+    "notFound": "Page not found"
+  },
   "auth": {
     "errors": {
       "emailInUse": "This email is already registered. Try logging in.",
