@@ -13,6 +13,10 @@ const resources = {
     translation: translationUK,
   },
 };
+// screen readers and the browser read the page with the rules of this language
+i18n.on('languageChanged', () => {
+  document.documentElement.lang = i18n.resolvedLanguage ?? 'en';
+});
 
 i18n
   .use(LanguageDetector)

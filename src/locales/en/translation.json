@@ -1,4 +1,16 @@
 {
+  "pageTitles": {
+    "services": "Services",
+    "nutrition": "Pet food",
+    "contact": "Contact",
+    "basket": "Cart",
+    "account": "Account",
+    "login": "Log in",
+    "signup": "Sign up",
+    "takingcare": "Taking care",
+    "lesstalk": "Walks",
+    "notFound": "Page not found"
+  },
   "auth": {
     "errors": {
       "emailInUse": "This email is already registered. Try logging in.",
@@ -251,5 +263,10 @@
   },
   "rating": {
     "label": "Rating: {{rating}} out of {{max}}"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you're looking for doesn't exist or has moved.",
+    "home": "Go to home page"
   }
 }
