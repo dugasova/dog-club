@@ -167,16 +167,13 @@
       opacity: 0.4;
       cursor: default;
     }
+  }
 
-    &__dot {
-      margin-top: 20px;
-
-      font-size: 34px;
-      color: var(--light-gray);
-      cursor: pointer;
-      margin: 0 4px;
-      transition: color 0.2s ease;
-    }
+  &__dot {
+    margin: 0 4px;
+    color: var(--secondary-gray);
+    cursor: pointer;
+    transition: color 0.2s ease;
   }
 }
 

@@ -25,7 +25,7 @@ export default function LessTalk() {
         <div className="lesstalk-sheltland__circle1">
           <img src={LesstalkImage} alt="" />
           <div className="lesstalk-sheltland__circle2">
-            <img src={Dog} alt="sheltland dog " />
+            <img src={Dog} alt="" />
           </div>
           <div className="lesstalk-sheltland-pow_left">
             <img src={Pow} alt="" />
